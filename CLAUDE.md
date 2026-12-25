@@ -19,7 +19,7 @@ Réponds en français, dans un langage professionnel, précis, opérationnel.
 
 Dans une session cloud, `prive/` disparaît avec la machine. La copie durable est le dossier Google Drive privé **« PEP Football Intelligence »**.
 
-- Début de travail : si `prive/` est vide, cherche ce dossier et rapatrie le référentiel et les matchs utiles.
+- Début de travail : si `prive/` est vide, cherche ce dossier et rapatrie la dernière version de `modele-de-jeu` (vers `prive/referentiel/modele-de-jeu.md`), de `fiches-direct` et de `index` (vers `prive/memoire/fiches-direct.md` et `index.csv`), puis les matchs utiles.
 - Fin de travail : liste les fichiers à conserver et demande l'accord avant de les déposer sur Drive. Le connecteur ne modifie pas le contenu d'un fichier existant : dépose une nouvelle version numérotée et prends toujours la plus récente.
 
 ## Référentiel (ordre de priorité)
