@@ -32,6 +32,14 @@ Dans une session cloud, `prive/` disparaît avec la machine. La copie durable es
 
 Ne modifie jamais le référentiel sans validation explicite : propose le texte avant / après et attends. Une section marquée « À VALIDER » ne compte pas comme référence : dis-le quand tu t'appuies dessus.
 
+## Mémoire tactique
+
+`prive/memoire/fiches-direct.md` : réponses courtes par problème de match. `prive/memoire/index.csv` : bibliothèque de vidéos et schémas de l'entraîneur. Recherche : `pep.py memoire pressing 343`.
+
+- Consulte-la avant `/plan-de-match`, `/scouting`, `/seance`. Cite la fiche `[F03]` ou le document `[M121]`.
+- `vu=non` signifie que seul le titre est connu : ouvre le document avant de t'appuyer dessus.
+- Un schéma d'équipe professionnelle illustre une idée. Il ne prouve pas qu'elle fonctionne à notre niveau.
+
 ## Règles de preuve
 
 - Aucune statistique, aucun horodatage, aucun comportement inventé. Toute observation est une ligne de `observations.csv` ; tout rapport cite ses observations : `[O12]`.
@@ -79,6 +87,7 @@ L'entraîneur autorise le recours aux agents quand il lance une commande du tabl
 | `/microcycle` | semaine d'entraînement |
 | `/analyse-gps` | données physiques |
 | `/bilan` | évolution sur plusieurs matchs |
+| `/direct` | réponse immédiate à un problème pendant un match |
 
 Règle d'orchestration : un seul agent écrit un fichier donné ; `controleur` passe avant toute remise ; un point qu'il refuse est corrigé ou retiré, pas reformulé.
 
@@ -96,6 +105,7 @@ python3 outils/pep.py gps FICHIER.csv
 python3 outils/pep.py fiabilite DOSSIER_ENTRAINEUR DOSSIER_AGENT
 python3 outils/pep.py playlist DOSSIER_MATCH VIDEO --nom pressing --ids O3,O7
 python3 outils/pep.py rapport DOSSIER_MATCH RAPPORT.md
+python3 outils/pep.py memoire pressing 343
 python3 -m unittest discover tests
 ```
 

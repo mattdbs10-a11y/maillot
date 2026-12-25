@@ -15,6 +15,7 @@ Ouvre le dépôt dans Claude Code, puis :
 5. `/joueur`, `/presentation-joueurs`, `/playlist` : accompagner les joueurs.
 6. `/seance`, `/microcycle`, `/analyse-gps` : entraîner.
 7. `/bilan` : évolution sur plusieurs matchs.
+8. `/direct` : pendant un match, décrire le problème (« ils sortent à trois, on ne les presse pas ») et recevoir une réponse de quatre lignes tirée de la mémoire tactique.
 
 Sur Mac : voir `modeles/installation-mac.md`. Avant de se fier aux comptages : `modeles/fiabilite.md`.
 

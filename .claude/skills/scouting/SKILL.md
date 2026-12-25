@@ -8,4 +8,5 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
 2. `analyste-video` code `equipe=adverse`, y compris les coups de pied arrêtés.
 3. `scout-adverse` écrit `scouting.md`.
 4. `controleur`, corrections, puis `redacteur`.
-5. Propose `/plan-de-match`.
+5. Associe à chaque tendance adverse prouvée la fiche de mémoire correspondante (`pep.py memoire`).
+6. Propose `/plan-de-match`.

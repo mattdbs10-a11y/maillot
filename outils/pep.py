@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -458,6 +459,53 @@ def cmd_rapport(a):
           "(Contrôle des références, pas de la justesse tactique.)")
 
 
+def normaliser(t):
+    """Minuscules, sans accents, systèmes collés : « 3-4-3 » et « 3:4:3 » donnent « 343 »."""
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"(?<=\d)[-:.+](?=\d)", "", t)
+
+
+def cmd_memoire(a):
+    """Cherche dans les fiches de match puis dans l'index de la bibliothèque."""
+    d = Path(a.dossier) if a.dossier else RACINE / "prive" / "memoire"
+    fiches, index = d / "fiches-direct.md", d / "index.csv"
+    if not fiches.exists() and not index.exists():
+        raise Erreur(f"mémoire absente ({d}) : la récupérer sur Drive, voir CLAUDE.md")
+    vides = {"les", "des", "une", "nous", "ils", "elles", "sur", "avec", "pas", "contre", "dans", "est", "que", "qui"}
+    mots = {m for m in re.findall(r"\w+", normaliser(" ".join(a.mots))) if (len(m) > 2 or (m.isdigit() and len(m) == 2)) and m not in vides}
+    if not mots:
+        raise Erreur("donner au moins un mot utile (3 lettres ou plus)")
+
+    def score(texte):
+        # Préfixe de 5 lettres : « presser » retrouve « pressing ». Un système doit être exact.
+        dispo = re.findall(r"\w+", normaliser(texte))
+        return sum(any(x == m or (not m.isdigit() and x.startswith(m[:5])) for x in dispo) for m in mots)
+
+    trouvees = []
+    if fiches.exists():
+        for bloc in re.split(r"(?m)^(?=#{1,2} )", fiches.read_text(encoding="utf-8")):
+            if bloc.startswith("## "):
+                n = score(" ".join(l for l in bloc.splitlines() if l.startswith(("## ", "mots"))))
+                if n:
+                    trouvees.append((n, bloc.strip()))
+    trouvees.sort(key=lambda x: -x[0])
+    for _, bloc in trouvees[:a.max]:
+        print(bloc + "\n")
+    docs = []
+    if index.exists():
+        with open(index, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                n = score(f"{r['titre']} {r['theme']} {r['adversaire']}")
+                if n:
+                    docs.append((n, r))
+    docs.sort(key=lambda x: (-x[0], x[1]["vu"] != "oui"))
+    for _, r in docs[:a.docs]:
+        etat = "" if r["vu"] == "oui" else " (titre seul, contenu non vérifié)"
+        print(f"{r['id']} {r['type']} : {r['titre']}{etat}\n  {r['lien']}")
+    if not trouvees:
+        print("Aucune fiche : la mémoire ne contient pas de réponse écrite à ce problème.")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
@@ -509,6 +557,11 @@ def main(argv=None):
     c.add_argument("reference")
     c.add_argument("agent")
     c.add_argument("--tolerance", type=float, default=2)
+    c = cmd("memoire", cmd_memoire, "cherche une réponse dans la mémoire tactique")
+    c.add_argument("mots", nargs="+")
+    c.add_argument("--max", type=int, default=2, help="nombre de fiches")
+    c.add_argument("--docs", type=int, default=5, help="nombre de documents")
+    c.add_argument("--dossier")
     a = p.parse_args(argv)
     try:
         a.f(a)

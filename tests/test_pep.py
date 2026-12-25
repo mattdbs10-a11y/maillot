@@ -127,6 +127,21 @@ class Video(Base):
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=320x180:r=25:d=20",
                         "-pix_fmt", "yuv420p", str(self.v)], check=True)
 
+    def test_memoire(self):
+        (self.d / "fiches-direct.md").write_text(
+            "# PRESSING\n\n## F01 Contre 4-3-3\nmots : pressing 433\n- A : un\n\n"
+            "## F02 Sortie à trois\nmots : pressing 343 piston\n- A : deux\n\n# FIN\nhors fiche\n", encoding="utf-8")
+        (self.d / "index.csv").write_text(
+            "id,theme,adversaire,type,titre,vu,lien\nM001,pressing,343,video,Clip,non,http://x\n", encoding="utf-8")
+        code, s = self.pep("memoire", "presser", "3-4-3", "--max", 1, "--dossier", self.d)
+        self.assertEqual(code, 0, s)
+        self.assertIn("F02", s)
+        self.assertNotIn("F01", s)
+        self.assertNotIn("hors fiche", s)
+        self.assertIn("contenu non vérifié", s)
+        self.assertIn("Aucune fiche", self.pep("memoire", "corner", "--dossier", self.d)[1])
+        self.assertEqual(self.pep("memoire", "433", "--dossier", self.d / "absent")[0], 1)
+
     def test_planche_playlist_bornes(self):
         code, s = self.pep("planche", self.v, "--debut", "4", "--fin", "18", "--pas", "2",
                            "--colonnes", 2, "--lignes", 2, "--sortie", self.d / "p")
