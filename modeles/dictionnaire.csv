@@ -1,0 +1,19 @@
+code,phase,libelle,opportunite,critere,contre_exemple,principes
+OFF_01,org_off,Fixation d'un adversaire,Porteur avec espace devant lui et un adversaire proche,Un adversaire s'engage vers le porteur et une option se libère à l'image,Simple proximité sans déplacement de l'adversaire,P2
+OFF_02,org_off,Fixation d'une ligne,Circulation devant une ligne adverse visible en entier,La ligne se déplace vers le ballon et un espace s'ouvre derrière ou à l'opposé,Ligne immobile,P2 P5
+OFF_03,org_off,Troisième homme,Passe vers un joueur dos au jeu ou sous pression avec un partenaire proche,A joue B puis C reçoit face au jeu grâce à B,A joue directement C,P3
+OFF_04,org_off,Réception entre les lignes,Partenaire placé entre deux lignes adverses pendant notre possession,Réception contrôlée entre deux lignes adverses identifiées,Réception devant la première ligne,P4 P5
+OFF_05,org_off,Création d'un homme libre,Première ligne adverse engagée sur notre construction,Un joueur accessible reçoit sans pression immédiate après un déplacement visible,Joueur éloigné et inaccessible,P1 P2
+OFF_06,org_off,Renversement après fixation,Bloc adverse regroupé côté ballon,Le ballon change de côté après le déplacement du bloc adverse,Passe latérale sans déplacement adverse,P5
+OFF_07,org_off,Attraction du pressing,Construction basse avec adversaire à distance,Des adversaires avancent vers la zone du ballon et le jeu sort de cette zone,Pression subie sans sortie,P1
+OFF_08,org_off,Franchissement d'une ligne,Porteur face à une ligne adverse organisée,Ballon contrôlé au-delà de la ligne,Passe au-delà de la ligne mais perdue,P1 P2 P3
+OFF_09,org_off,Supériorité positionnelle,Zone définie avec joueurs des deux équipes visibles,Joueur orienté vers l'avant et accessible dans le dos ou entre des adversaires,Supériorité numérique seule,P4
+DEF_01,org_def,Déclenchement du pressing,Déclencheur visible selon le modèle de jeu,Au moins deux joueurs accélèrent vers le porteur et ses solutions,Course isolée,P9
+DEF_02,org_def,Pressing désynchronisé,Pressing engagé par au moins un joueur,Le premier presse sans soutien ni fermeture des appuis visibles,Décalage prévu avec couverture,P9
+DEF_03,org_def,Rupture de compacité,Bloc entièrement visible en phase défensive,Une distance entre lignes ou joueurs dépasse le repère validé,Bloc étiré sans repère fixé avant le codage,P8
+DEF_04,org_def,Couverture absente,Duel ou sortie d'un défenseur,Aucun partenaire visible dans la zone derrière l'intervention,Partenaire possiblement hors champ,P8 P10
+DEF_05,org_def,Protection de l'axe,Porteur adverse face à notre bloc,Passe centrale fermée par un placement ou une course visible,Passe centrale non tentée sans fermeture visible,P8
+TRA_01,trans_def,Contre-pressing,Toute perte de balle dans le jeu,Au moins deux joueurs vont vers le porteur dans le délai fixé avant le codage,Replacement sans pression,P7
+TRA_02,trans_off,Projection à la récupération,Toute récupération contrôlée,Course ou passe vers l'avant juste après la récupération,Ballon non contrôlé,
+TRA_03,org_off|trans_def,Déséquilibre préventif,Possession haute avec arrière-garde visible,Avant la perte : adversaires libres dans l'espace que personne ne protège,Joueurs hors champ,P10
+CPA_01,cpa_off|cpa_def,Organisation sur coup de pied arrêté,Tout coup de pied arrêté filmé avant son exécution,Placements et réactions conformes au plan prévu,Plan supposé d'après les images,

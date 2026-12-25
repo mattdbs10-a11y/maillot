@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "outils"))
 import pep  # noqa: E402
 
 BASE = dict(id="O1", debut="0:05", fin="0:08", equipe="nous", joueurs="", phase="trans_def",
-            comportement="contre-pressing", principe="", zone="", fait="Trois joueurs avancent vers le porteur",
+            code="TRA_01", realise="oui", comportement="", principe="", zone="", fait="Trois joueurs avancent vers le porteur",
             interpretation="", visibilite="complete", decision="adaptee", resultat="echoue",
             statut="hypothese", valide_par="")
 
@@ -22,8 +22,8 @@ class Base(unittest.TestCase):
         self.d = Path(self.tmp.name)
         self.addCleanup(self.tmp.cleanup)
 
-    def ecrire(self, *modifs):
-        with (self.d / "observations.csv").open("w", newline="", encoding="utf-8") as h:
+    def ecrire(self, *modifs, dossier=None):
+        with ((dossier or self.d) / "observations.csv").open("w", newline="", encoding="utf-8") as h:
             w = csv.DictWriter(h, pep.CHAMPS)
             w.writeheader()
             for m in modifs:
@@ -49,6 +49,8 @@ class Donnees(Base):
                ({"visibilite": "insuffisante", "decision": "", "interpretation": "x"}, "interprétation"),
                ({"visibilite": "insuffisante"}, "décision jugée"),
                ({"fin": "0:05"}, "fin avant"), ({"phase": "attaque"}, "phase="),
+               ({"phase": "org_off"}, "relève de trans_def"), ({"code": "XXX"}, "absent du dictionnaire"),
+               ({"code": "LIBRE"}, "sans étiquette"), ({"realise": "peut-etre"}, "realise="),
                ({"fait": ""}, "fait vide")]
         for modif, message in cas:
             with self.subTest(modif):
@@ -59,14 +61,50 @@ class Donnees(Base):
         self.ecrire({}, {})
         self.assertIn("en double", self.pep("verifier", self.d)[1])
 
-    def test_comptage_exclut_rejets_et_non_visibles(self):
-        self.ecrire({}, {"id": "O2", "decision": "inadaptee", "resultat": "reussi"},
-                    {"id": "O3", "statut": "rejete"},
-                    {"id": "O4", "visibilite": "insuffisante", "decision": "non_jugeable"})
+    def test_ratio_seulement_dans_la_couverture(self):
+        self.ecrire({}, {"id": "O2", "debut": "0:20", "fin": "0:22", "realise": "non", "decision": "inadaptee"},
+                    {"id": "O3", "debut": "0:30", "fin": "0:32", "statut": "rejete"},
+                    {"id": "O4", "debut": "0:33", "fin": "0:35", "realise": "non_visible",
+                     "visibilite": "insuffisante", "decision": "non_jugeable"},
+                    {"id": "O5", "debut": "5:00", "fin": "5:03"})
         code, texte = self.pep("compter", self.d)
-        self.assertEqual(code, 0)
-        self.assertIn("2 observations exploitables", texte)
-        self.assertIn("| 2 | 1 | 0 | 1 / 2 | O1, O2 |", texte)
+        self.assertEqual(code, 0, texte)
+        self.assertIn("| 2 | non mesurable | 1 |", texte)
+        (self.d / "couverture.csv").write_text("code,equipe,debut,fin\nTRA_01,nous,0:00,1:00\n")
+        texte = self.pep("compter", self.d)[1]
+        self.assertIn("| 2 | 1 / 2 | 1 | 1 | 0 | 2 / 3 | O1, O5 ; O2 |", texte)
+
+    def test_valider(self):
+        self.ecrire({}, {"id": "O2"})
+        self.assertEqual(self.pep("valider", self.d, "O1", "--par", " ")[0], 1)
+        self.assertEqual(self.pep("valider", self.d, "O9", "--par", "Coach")[0], 1)
+        self.assertEqual(self.pep("valider", self.d, "O1", "--par", "Coach")[0], 0)
+        self.assertEqual(self.pep("valider", self.d, "O2", "--par", "Coach", "--rejeter")[0], 0)
+        self.assertEqual([(o["statut"], o["valide_par"]) for o in pep.lire(self.d)],
+                         [("valide", "Coach"), ("rejete", "Coach")])
+
+    def test_gps_ne_melange_pas_les_seuils(self):
+        f = self.d / "g.csv"
+        f.write_text("joueur,date,seance,metrique,valeur,unite,seuil,appareil,duree_min\n"
+                     "J1,,,sprints,10,nb,24 km/h,A,90\nJ2,,,sprints,6,nb,25.2 km/h,A,90\n"
+                     "J3,,,sprints,8,nb,,A,90\nJ4,,,distance,,m,,A,90\nJ5,,,distance,9000,m,,A,\n")
+        code, t = self.pep("gps", f)
+        self.assertEqual(code, 0, t)
+        self.assertIn("2 définitions différentes", t)
+        self.assertIn("ligne 4 : seuil", t)
+        self.assertIn("ligne 5 : valeur absente", t)
+        self.assertIn("| distance | m | sans objet | A | 1 | 1 | 9000 | 9000 | 9000 | 0 / 1 |", t)
+
+    def test_fiabilite(self):
+        r, g = self.d / "ref", self.d / "agent"
+        r.mkdir(), g.mkdir()
+        self.ecrire({}, {"id": "O2", "debut": "1:00", "fin": "1:04"}, dossier=r)
+        self.ecrire({"debut": "0:06"}, {"id": "O2", "debut": "0:07", "fin": "0:09"},
+                    {"id": "O3", "debut": "2:00", "fin": "2:04"}, dossier=g)
+        code, t = self.pep("fiabilite", r, g)
+        self.assertEqual(code, 0, t)
+        self.assertIn("| TOTAL | 1 | 2 | 1 | 1 / 3 | 1 / 2 |", t)
+        self.assertIn("1.0 s", t)
 
     def test_rapport(self):
         self.ecrire({}, {"id": "O2", "debut": "0:10", "fin": "0:12", "statut": "rejete"})

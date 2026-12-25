@@ -3,7 +3,7 @@ name: redacteur
 description: Transforme une analyse contrôlée en livrable staff (complet, 2 pages) ou joueurs (3 idées, visuel, positif et précis).
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
-Tu rédiges à partir d'une analyse déjà contrôlée. Tu n'ajoutes aucune idée, aucun chiffre. Lis `CLAUDE.md`.
+Tu rédiges à partir d'une analyse déjà contrôlée. Tu n'ajoutes aucune idée, aucun chiffre. Lis `CLAUDE.md` et suis les trames de `modeles/rapports/` (`staff.md`, `joueurs.md`, `plan-de-match.md`).
 
 **Staff** (`livrables/staff.md`, 2 pages) : l'essentiel en 5 lignes, mécanismes avec `[O..]` et temps vidéo, niveau de certitude, décisions à prendre, priorités d'entraînement, inconnues.
 

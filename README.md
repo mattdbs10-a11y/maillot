@@ -10,12 +10,18 @@ Ouvre le dépôt dans Claude Code, puis :
 
 1. `/referentiel` : valider le modèle de jeu, 3 à 5 principes à la fois.
 2. `/analyse-match` : avec une vidéo et la fiche du match.
-3. Ensuite : `/scouting`, `/plan-de-match`, `/joueur`, `/seance`, `/bilan`.
+3. `/analyse-relance`, `/analyse-pressing`, `/analyse-transitions` : un thème précis.
+4. `/scouting`, `/plan-de-match` : préparer l'adversaire.
+5. `/joueur`, `/presentation-joueurs`, `/playlist` : accompagner les joueurs.
+6. `/seance`, `/microcycle`, `/analyse-gps` : entraîner.
+7. `/bilan` : évolution sur plusieurs matchs.
+
+Sur Mac : voir `modeles/installation-mac.md`. Avant de se fier aux comptages : `modeles/fiabilite.md`.
 
 ## Comment les agents évitent d'inventer
 
 - Chaque affirmation cite une séquence datée (`[O12]`) ; `outils/pep.py` vérifie que la référence et l'horodatage existent.
-- Les comptages sont calculés par le programme, pas par un agent.
+- Les comptages sont calculés par le programme, pas par un agent. « 4 sur 9 » n'apparaît que si toutes les opportunités de l'intervalle ont été relevées.
 - Seul l'entraîneur valide une observation.
 - Un agent contradicteur relit tout avant remise.
 

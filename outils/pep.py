@@ -15,23 +15,40 @@ from collections import defaultdict
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-CHAMPS = ["id", "debut", "fin", "equipe", "joueurs", "phase", "comportement", "principe",
+CHAMPS = ["id", "debut", "fin", "equipe", "joueurs", "phase", "code", "realise", "comportement", "principe",
           "zone", "fait", "interpretation", "visibilite", "decision", "resultat",
           "statut", "valide_par"]
 PHASES = {"org_off", "org_def", "trans_off", "trans_def", "cpa_off", "cpa_def"}
 VALEURS = {
     "equipe": {"nous", "adverse"},
+    "realise": {"oui", "non", "non_visible"},
     "phase": PHASES,
     "visibilite": {"complete", "partielle", "insuffisante"},
     "decision": {"adaptee", "discutable", "inadaptee", "non_jugeable", ""},
     "resultat": {"reussi", "echoue", "neutre", "non_visible", ""},
     "statut": {"hypothese", "valide", "rejete"},
 }
-POLICE = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+POLICES = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf"]
+
+
+COUVERTURE = ["code", "equipe", "debut", "fin"]
+GPS = ["joueur", "date", "seance", "metrique", "valeur", "unite", "seuil", "appareil", "duree_min"]
 
 
 class Erreur(Exception):
     pass
+
+
+def dictionnaire():
+    """Dictionnaire commun, complété ou remplacé par la version privée de l'entraîneur."""
+    d = {}
+    for f in (RACINE / "modeles" / "dictionnaire.csv", RACINE / "prive" / "referentiel" / "dictionnaire.csv"):
+        if f.is_file():
+            for l in lire_csv(f, ["code", "phase", "libelle", "opportunite", "critere", "contre_exemple"]):
+                if set(l["phase"].split("|")) - PHASES:
+                    raise Erreur(f"{f.name} : phase inconnue pour {l['code']}")
+                d[l["code"]] = l
+    return d
 
 
 def secondes(texte):
@@ -72,25 +89,43 @@ def infos_video(video):
             "images_par_s": round(n / q, 2) if q else None}
 
 
-def lire(dossier):
-    f = Path(dossier) / "observations.csv"
-    if not f.is_file():
+def lire_csv(f, champs):
+    if not Path(f).is_file():
         raise Erreur(f"fichier absent : {f}")
-    with f.open(encoding="utf-8-sig", newline="") as h:
+    with Path(f).open(encoding="utf-8-sig", newline="") as h:
         r = csv.DictReader(h)
-        manquants = [c for c in CHAMPS if c not in (r.fieldnames or [])]
+        manquants = [c for c in champs if c not in (r.fieldnames or [])]
         if manquants:
-            raise Erreur("colonnes manquantes : " + ", ".join(manquants))
+            raise Erreur(f"{Path(f).name}, colonnes manquantes : " + ", ".join(manquants))
         lignes = []
         for n, ligne in enumerate(r, 2):
             if None in ligne or None in ligne.values():
-                raise Erreur(f"ligne {n} : nombre de colonnes incorrect (texte avec virgule sans guillemets ?)")
+                raise Erreur(f"{Path(f).name} ligne {n} : nombre de colonnes incorrect "
+                             "(texte avec virgule sans guillemets ?)")
             lignes.append({k: v.strip() for k, v in ligne.items()})
         return lignes
 
 
+def lire(dossier):
+    return lire_csv(Path(dossier) / "observations.csv", CHAMPS)
+
+
+def couverture(dossier):
+    """Intervalles où TOUTES les opportunités d'un code ont été relevées (seule base d'un ratio)."""
+    f = Path(dossier) / "couverture.csv"
+    if not f.is_file():
+        return []
+    dico, res = dictionnaire(), []
+    for l in lire_csv(f, COUVERTURE):
+        a, b = secondes(l["debut"]), secondes(l["fin"])
+        if l["code"] not in dico or l["equipe"] not in VALEURS["equipe"] or b <= a:
+            raise Erreur(f"couverture.csv : ligne invalide {l}")
+        res.append((l["code"], l["equipe"], a, b))
+    return res
+
+
 def controler(lignes, duree=None):
-    pb, vus = [], set()
+    pb, vus, dico = [], set(), dictionnaire()
     for o in lignes:
         i = o["id"] or "(sans id)"
         if not re.fullmatch(r"O\d+", o["id"]):
@@ -101,9 +136,17 @@ def controler(lignes, duree=None):
         for champ, permis in VALEURS.items():
             if o[champ] not in permis:
                 pb.append(f"{i} : {champ}={o[champ]!r}, attendu {sorted(v for v in permis if v)}")
-        for champ in ("fait", "comportement"):
-            if not o[champ]:
-                pb.append(f"{i} : {champ} vide")
+        if not o["fait"]:
+            pb.append(f"{i} : fait vide")
+        if o["code"] == "LIBRE":
+            if not o["comportement"]:
+                pb.append(f"{i} : code LIBRE sans étiquette dans comportement")
+        elif o["code"] not in dico:
+            pb.append(f"{i} : code {o['code']!r} absent du dictionnaire (sinon LIBRE)")
+        elif o["phase"] in PHASES and o["phase"] not in dico[o["code"]]["phase"].split("|"):
+            pb.append(f"{i} : {o['code']} relève de {dico[o['code']]['phase']}, pas de {o['phase']}")
+        if o["visibilite"] == "insuffisante" and o["realise"] in ("oui", "non"):
+            pb.append(f"{i} : realise={o['realise']} alors que la visibilité est insuffisante")
         try:
             a, b = secondes(o["debut"]), secondes(o["fin"])
             if b <= a:
@@ -122,7 +165,8 @@ def controler(lignes, duree=None):
 
 
 def exploitables(lignes):
-    return [o for o in lignes if o["statut"] != "rejete" and o["visibilite"] != "insuffisante"]
+    return [o for o in lignes if o["statut"] != "rejete" and o["realise"] != "non_visible"
+            and o["visibilite"] != "insuffisante"]
 
 
 def observations_sures(dossier, duree=None):
@@ -131,6 +175,26 @@ def observations_sures(dossier, duree=None):
     if pb:
         raise Erreur("observations invalides :\n- " + "\n- ".join(pb))
     return lignes
+
+
+def cmd_diagnostic(a):
+    ok = True
+    print(f"Python {sys.version.split()[0]} : {'OK' if sys.version_info >= (3, 11) else 'trop ancien (3.11 requis)'}")
+    ok &= sys.version_info >= (3, 11)
+    for outil in ("ffmpeg", "ffprobe"):
+        present = shutil.which(outil)
+        print(f"{outil} : {present or 'ABSENT'}")
+        ok &= bool(present)
+    if shutil.which("ffmpeg"):
+        filtres = lancer(["ffmpeg", "-hide_banner", "-filters"])
+        manque = [f for f in ("drawtext", "tile", "select") if not re.search(rf"\s{f}\s", filtres)]
+        print("filtres ffmpeg : " + ("OK" if not manque else "MANQUANTS : " + ", ".join(manque)))
+        ok &= not manque
+    print(f"dictionnaire : {len(dictionnaire())} codes")
+    for f in ("modele-de-jeu.md", "fiabilite.md"):
+        print(f"prive/referentiel/{f} : {'présent' if (RACINE / 'prive/referentiel' / f).is_file() else 'absent'}")
+    if not ok:
+        raise Erreur("installation incomplète")
 
 
 # --- commandes ---------------------------------------------------------------
@@ -157,7 +221,7 @@ def cmd_planche(a):
         t += a.pas
     if len(temps) > a.max_images:
         raise Erreur(f"{len(temps)} images demandées (max {a.max_images}) : réduis l'intervalle ou augmente --pas")
-    police = f"fontfile={POLICE}:" if Path(POLICE).exists() else ""
+    police = next((f"fontfile={f}:" for f in POLICES if Path(f).exists()), "")
     for n in range(0, len(temps), par_planche):
         lot = temps[n:n + par_planche]
         t0 = lot[0]
@@ -185,6 +249,8 @@ def cmd_nouveau(a):
     shutil.copy(RACINE / "modeles" / "fiche-match.md", d / "fiche.md")
     with (d / "observations.csv").open("w", encoding="utf-8", newline="") as h:
         csv.writer(h).writerow(CHAMPS)
+    with (d / "couverture.csv").open("w", encoding="utf-8", newline="") as h:
+        csv.writer(h).writerow(COUVERTURE)
     print(d)
 
 
@@ -198,23 +264,126 @@ def cmd_verifier(a):
           + ("" if a.video else " (bornes non vérifiées : pas de --video)"))
 
 
+def etiquette(o, dico):
+    return f"LIBRE : {o['comportement']}" if o["code"] == "LIBRE" else f"{o['code']} {dico[o['code']]['libelle']}"
+
+
 def cmd_compter(a):
-    """Récurrence : toujours « X sur N observations codées », jamais une fréquence de match."""
-    groupes, total = defaultdict(list), 0
+    """« X réalisés sur N opportunités » seulement là où toutes les opportunités ont été relevées."""
+    dico, groupes, total = dictionnaire(), defaultdict(list), 0
     for d in a.dossiers:
-        for o in exploitables(observations_sures(d)):
+        zones = couverture(d)
+        for o in observations_sures(d):
+            if o["statut"] == "rejete":
+                continue
             total += 1
-            groupes[(o["equipe"], o["phase"], o["comportement"])].append((Path(d).name, o))
-    print(f"{total} observations exploitables, {len(a.dossiers)} match(s). "
-          "Comptages limités aux séquences codées : ce ne sont pas des fréquences de match.\n")
-    print("| Équipe | Phase | Comportement | N | Matchs | Validées | Décisions adaptées / jugées | Références |")
-    print("|---|---|---|---|---|---|---|---|")
-    for (e, p, c), v in sorted(groupes.items(), key=lambda x: (-len(x[1]), x[0])):
-        jugees = [o for _, o in v if o["decision"] not in ("", "non_jugeable")]
-        ok = sum(o["decision"] == "adaptee" for o in jugees)
-        refs = ", ".join(f"{m}:{o['id']}" if len(a.dossiers) > 1 else o["id"] for m, o in v)
-        print(f"| {e} | {p} | {c} | {len(v)} | {len({m for m, _ in v})} | "
-              f"{sum(o['statut'] == 'valide' for _, o in v)} | {ok} / {len(jugees)} | {refs} |")
+            x = secondes(o["debut"])
+            couvert = any(c == o["code"] and e == o["equipe"] and t0 <= x <= t1 for c, e, t0, t1 in zones)
+            groupes[(o["equipe"], etiquette(o, dico))].append((Path(d).name, o, couvert))
+    print(f"{total} observations non rejetées, {len(a.dossiers)} match(s). « Sur opportunités » : uniquement "
+          "dans les intervalles déclarés dans couverture.csv. Ailleurs, un nombre d'occurrences n'est pas une fréquence.\n")
+    print("| Équipe | Comportement | Réalisés vus | Sur opportunités (couvert) | Non visibles | Matchs | "
+          "Validées | Décisions adaptées / jugées | Références (réalisés ; non réalisés) |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for (e, c), v in sorted(groupes.items(), key=lambda x: (-len(x[1]), x[0])):
+        vus = [(m, o, k) for m, o, k in v if o in exploitables([o])]
+        oui = [(m, o) for m, o, _ in vus if o["realise"] == "oui"]
+        non = [(m, o) for m, o, _ in vus if o["realise"] == "non"]
+        cz = [o for _, o, k in vus if k]
+        ratio = f"{sum(o['realise'] == 'oui' for o in cz)} / {len(cz)}" if cz else "non mesurable"
+        jugees = [o for _, o, _ in vus if o["decision"] not in ("", "non_jugeable")]
+
+        def refs(z):
+            return ", ".join(f"{m}:{o['id']}" if len(a.dossiers) > 1 else o["id"] for m, o in z) or "-"
+        print(f"| {e} | {c} | {len(oui)} | {ratio} | {len(v) - len(vus)} | {len({m for m, _, _ in v})} | "
+              f"{sum(o['statut'] == 'valide' for _, o, _ in v)} | "
+              f"{sum(o['decision'] == 'adaptee' for o in jugees)} / {len(jugees)} | {refs(oui)} ; {refs(non)} |")
+
+
+def cmd_valider(a):
+    """Inscrit la décision de l'entraîneur ; à lancer seulement après son accord sur ces observations."""
+    if not a.par.strip():
+        raise Erreur("--par : nom de l'entraîneur obligatoire")
+    lignes = observations_sures(a.dossier)
+    voulus = set(a.ids.split(","))
+    absents = voulus - {o["id"] for o in lignes}
+    if absents:
+        raise Erreur("observations absentes : " + ", ".join(sorted(absents)))
+    for o in lignes:
+        if o["id"] in voulus:
+            o["statut"], o["valide_par"] = ("rejete" if a.rejeter else "valide"), a.par.strip()
+    f = Path(a.dossier) / "observations.csv"
+    tmp = f.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as h:
+        w = csv.DictWriter(h, list(lignes[0]))
+        w.writeheader()
+        w.writerows(lignes)
+    tmp.replace(f)
+    print(f"{len(voulus)} observation(s) : {'rejetée(s)' if a.rejeter else 'validée(s)'} par {a.par.strip()}")
+
+
+def mediane(v):
+    v, n = sorted(v), len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
+
+def cmd_gps(a):
+    """Résume des mesures GPS sans jamais mélanger deux définitions."""
+    groupes, refus = defaultdict(list), []
+    for n, l in enumerate(lire_csv(a.fichier, GPS), 2):
+        manque = [c for c in ("joueur", "metrique", "unite", "appareil") if not l[c]]
+        if re.search(r"sprint|haute|intens|hsr|accel|accél|décél|decel", l["metrique"], re.I) and not l["seuil"]:
+            manque.append("seuil")
+        if manque:
+            refus.append(f"ligne {n} : {', '.join(manque)} inconnu(e)")
+        elif not l["valeur"]:
+            refus.append(f"ligne {n} : valeur absente (inconnue, pas zéro)")
+        else:
+            if not re.fullmatch(r"-?\d+([.,]\d+)?", l["valeur"]):
+                raise Erreur(f"ligne {n} : valeur illisible {l['valeur']!r}")
+            groupes[(l["metrique"], l["unite"], l["seuil"] or "sans objet", l["appareil"])].append(
+                (float(l["valeur"].replace(",", ".")), l))
+    print("| Métrique | Unité | Seuil | Appareil | Mesures | Joueurs | Min | Médiane | Max | Durée renseignée |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    for (m, u, se, ap), v in sorted(groupes.items()):
+        x = [i for i, _ in v]
+        print(f"| {m} | {u} | {se} | {ap} | {len(v)} | {len({l['joueur'] for _, l in v})} | {min(x):g} | "
+              f"{mediane(x):g} | {max(x):g} | {sum(bool(l['duree_min']) for _, l in v)} / {len(v)} |")
+    par_metrique = defaultdict(int)
+    for k in groupes:
+        par_metrique[k[0]] += 1
+    for m in sorted(k for k, n in par_metrique.items() if n > 1):
+        print(f"\nATTENTION : « {m} » a {par_metrique[m]} définitions différentes. Ne pas comparer ni additionner.")
+    if refus:
+        print("\nExclues du calcul :\n- " + "\n- ".join(refus))
+
+
+def cmd_fiabilite(a):
+    """Compare le codage d'un agent à un codage humain de référence sur les mêmes intervalles."""
+    ref = [o for o in observations_sures(a.reference) if o["realise"] == "oui"]
+    test = [o for o in observations_sures(a.agent) if o["realise"] == "oui"]
+    paires = sorted((abs(secondes(r["debut"]) - secondes(t["debut"])), i, j)
+                    for i, r in enumerate(ref) for j, t in enumerate(test)
+                    if (r["code"], r["equipe"]) == (t["code"], t["equipe"])
+                    and (r["code"] != "LIBRE" or r["comportement"] == t["comportement"])
+                    and abs(secondes(r["debut"]) - secondes(t["debut"])) <= a.tolerance)
+    pris_r, pris_t = {}, set()
+    for ecart, i, j in paires:
+        if i not in pris_r and j not in pris_t:
+            pris_r[i] = ecart
+            pris_t.add(j)
+    print(f"Tolérance ± {a.tolerance:g} s sur le début. Valable seulement si les deux codages couvrent les mêmes intervalles.\n")
+    print("| Code | Trouvés | Inventés | Manqués | Précision | Rappel |")
+    print("|---|---|---|---|---|---|")
+    for c in sorted({o["code"] for o in ref + test}) + ["TOTAL"]:
+        def dans(o):
+            return c == "TOTAL" or o["code"] == c
+        vp = sum(dans(ref[i]) for i in pris_r)
+        fp, fn = sum(map(dans, test)) - vp, sum(map(dans, ref)) - vp
+        print(f"| {c} | {vp} | {fp} | {fn} | {f'{vp} / {vp + fp}' if vp + fp else 'N/A'} | "
+              f"{f'{vp} / {vp + fn}' if vp + fn else 'N/A'} |")
+    if pris_r:
+        print(f"\nÉcart médian sur le début : {mediane(pris_r.values()):.1f} s")
 
 
 def cmd_playlist(a):
@@ -229,8 +398,8 @@ def cmd_playlist(a):
         lignes = [connus[i] for i in voulus]
     if a.phase:
         lignes = [o for o in lignes if o["phase"] == a.phase]
-    if a.comportement:
-        lignes = [o for o in lignes if o["comportement"] == a.comportement]
+    if a.code:
+        lignes = [o for o in lignes if o["code"] == a.code]
     if a.valides:
         lignes = [o for o in lignes if o["statut"] == "valide"]
     if not lignes:
@@ -243,7 +412,7 @@ def cmd_playlist(a):
     d.mkdir(parents=True)
     md = [f"# Playlist : {a.nom}", "", "| # | Obs. | Vidéo | Phase | Comportement | Fait | Statut |",
           "|---|---|---|---|---|---|---|"]
-    clips = []
+    clips, dico = [], dictionnaire()
     for n, o in enumerate(lignes, 1):
         x = max(0, secondes(o["debut"]) - a.marge)
         y = min(duree, secondes(o["fin"]) + a.marge)
@@ -253,7 +422,7 @@ def cmd_playlist(a):
                 "-c:a", "aac", "-ar", "48000", "-ac", "2", clip])
         clips.append(clip)
         md.append(f"| {n} | {o['id']} | {o['debut']} – {o['fin']} | {o['phase']} | "
-                  f"{o['comportement']} | {o['fait'].replace('|', '/')} | {o['statut']} |")
+                  f"{etiquette(o, dico)} ({o['realise']}) | {o['fait'].replace('|', '/')} | {o['statut']} |")
     (d / "playlist.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     liste = d / "liste.txt"
     liste.write_text("".join(f"file '{c.name}'\n" for c in clips), encoding="utf-8")
@@ -297,6 +466,7 @@ def main(argv=None):
         c = s.add_parser(nom, help=aide)
         c.set_defaults(f=f)
         return c
+    cmd("diagnostic", cmd_diagnostic, "vérifie l'installation")
     c = cmd("infos", cmd_infos, "durée et format d'une vidéo")
     c.add_argument("video")
     c = cmd("planche", cmd_planche, "mosaïques d'images horodatées")
@@ -322,12 +492,23 @@ def main(argv=None):
     c.add_argument("--nom", required=True)
     c.add_argument("--ids", help="O3,O1,O7 (ordre conservé)")
     c.add_argument("--phase", choices=sorted(PHASES))
-    c.add_argument("--comportement")
+    c.add_argument("--code")
     c.add_argument("--valides", action="store_true")
     c.add_argument("--marge", type=float, default=3)
     c = cmd("rapport", cmd_rapport, "vérifie les preuves citées dans un rapport")
     c.add_argument("dossier")
     c.add_argument("rapport")
+    c = cmd("valider", cmd_valider, "inscrit la validation (ou le rejet) de l'entraîneur")
+    c.add_argument("dossier")
+    c.add_argument("ids")
+    c.add_argument("--par", required=True)
+    c.add_argument("--rejeter", action="store_true")
+    c = cmd("gps", cmd_gps, "résume des données GPS par définition compatible")
+    c.add_argument("fichier")
+    c = cmd("fiabilite", cmd_fiabilite, "compare codage agent et codage humain")
+    c.add_argument("reference")
+    c.add_argument("agent")
+    c.add_argument("--tolerance", type=float, default=2)
     a = p.parse_args(argv)
     try:
         a.f(a)

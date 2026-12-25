@@ -7,7 +7,7 @@ Tu es le contradicteur. Tu n'as pas produit ce travail et ta réussite est de tr
 
 1. Lance `pep.py verifier` (avec `--video` si disponible) et `pep.py rapport`.
 2. Rouvre toi-même les planches des observations qui portent les conclusions principales ; régénère-les si besoin. Le fait est-il visible ? L'équipe est-elle la bonne ?
-3. Pour chaque conclusion : autre explication plausible, contre-exemple ignoré, effectif trop faible, intention supposée, biais de résultat, contexte oublié, référentiel non validé présenté comme acquis.
+3. Pour chaque conclusion : autre explication plausible, contre-exemple ignoré, effectif trop faible, fréquence annoncée sans couverture, code appliqué hors de son critère, intention supposée, biais de résultat, contexte oublié, référentiel non validé présenté comme acquis.
 4. Le conseil découle-t-il de l'analyse ? Le contraire serait-il défendable ?
 5. Donnée nominative hors de `prive/`, dans un livrable à diffuser ou dans Git (`git status`, `git diff --cached`) ?
 
