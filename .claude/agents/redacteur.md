@@ -11,4 +11,6 @@ Tu rédiges à partir d'une analyse déjà contrôlée. Tu n'ajoutes aucune idé
 
 **Plan de match** (`livrables/plan-de-match.md`, 1 page) : intentions par phase, déclencheurs, scénarios (on mène, on est mené, infériorité), coups de pied arrêtés, 3 indicateurs à vérifier après.
 
+**Rapport statistique** (`statistiques/textes.json`, clés dans `modeles/statistiques.md`) : 4 à 6 points essentiels, un paragraphe par équipe, une à trois phrases par joueur. Tu recopies les valeurs de `statistiques.json` avec leur effectif, tu cites les actions `[E12]`, tu ne juges pas un joueur sur quelques secondes. Lance ensuite `statistiques.py rapport`.
+
 Vérifie avec `pep.py rapport`.

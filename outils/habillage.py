@@ -154,6 +154,7 @@ def cmd_preparer(a):
     (d / "images").mkdir(parents=True, exist_ok=True)
     for vieux in (d / "images").glob("*.jpg"):
         vieux.unlink()
+    (d / "camera.npz").unlink(missing_ok=True)
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(x), "-t", str(y - x), "-i", str(v), "-vf",
                         f"fps={FPS},scale='min(2560,iw)':-2", "-q:v", "2", str(d / "images" / "%05d.jpg")], capture_output=True, text=True)
     n = nb_images(d)
@@ -193,7 +194,12 @@ def cmd_image(a):
 # ---------------------------------------------------------------- caméra
 
 def camera(d, n, i0, masques):
-    """Matrice image i -> image d'ancrage, par points fixes du décor."""
+    """Matrice image i -> image d'ancrage, par points fixes du décor. Gardée en mémoire : corriger un joueur ne la change pas."""
+    cache, cle = Path(d) / "camera.npz", json.dumps([n, i0, masques])
+    if cache.exists():
+        z = np.load(cache)
+        if str(z["cle"]) == cle:
+            return list(z["C"]), int(z["faible"])
     sift = cv2.SIFT_create(3000, contrastThreshold=.02)
     bf = cv2.BFMatcher()
 
@@ -234,7 +240,9 @@ def camera(d, n, i0, masques):
     P = np.array([ap(cles[k], coins).ravel() for k in ks])
     P = np.stack([np.interp(range(n), ks, P[:, j]) for j in range(8)], 1)
     P = lisser(P, 1.8)
-    return [cv2.getPerspectiveTransform(coins, p.reshape(4, 2).astype(np.float32)) for p in P], faible
+    C = [cv2.getPerspectiveTransform(coins, p.reshape(4, 2).astype(np.float32)) for p in P]
+    np.savez(cache, C=np.array(C), faible=faible, cle=cle)
+    return C, faible
 
 
 def lisser(x, s):
@@ -340,10 +348,13 @@ def suivre(d, r):
         exiger(-3 < x < X + 3 and -3 < y < Y + 3, f"{j['id']} tombe hors du terrain ({x:.0f}, {y:.0f} m) : pied ou repères à revoir")
     ref, propre, gazon = teintes(charger(d, i0), pieds, taille(W2I[i0], w0), camp)
 
+    fond = np.zeros(m, bool)
+
     def pas(f, i, w, dec):
         q, p = taille(W2I[i], w), ap(W2I[i], w)
         torse = p - np.stack([-dec[:, 0] * q, dec[:, 1] * q], 1)
         w2, conf = w.copy(), np.zeros(m)
+        fond[:] = False
         hh, ww = f.shape[:2]
         for k in range(m):
             if ref[camp[k]] is None:
@@ -361,6 +372,7 @@ def suivre(d, r):
             o = max(2, int(.07 * Q))  # efface les lignes du terrain, plus fines qu'un torse
             masque = cv2.morphologyEx(masque.astype(np.uint8), cv2.MORPH_OPEN, np.ones((o, o), np.uint8))
             yy, xx = np.mgrid[c:e, a:b]
+            fond[k] = masque.sum() > .3 * Q * Q  # bien plus qu'un torse : le décor a la couleur du maillot
             # bancs, panneaux et public ont parfois la couleur du maillot : les pieds doivent rester sur le terrain
             g = I2W[i] @ np.stack([(xx - dec[k, 0] * Q).ravel(), (yy + dec[k, 1] * Q).ravel(), np.ones(xx.size)])
             gx, gy = (g[0] / g[2]).reshape(xx.shape), (g[1] / g[2]).reshape(xx.shape)
@@ -393,7 +405,7 @@ def suivre(d, r):
     rec = {}
     for c in r.get("recalages", []):
         rec.setdefault(numero(r, c["t"], n), []).append((ids.index(c["id"]), c["pied"]))
-    T, F = np.zeros((n, m, 2)), np.zeros((n, m))
+    T, F, A = np.zeros((n, m, 2)), np.zeros((n, m)), np.zeros((n, m), bool)
     T[i0], F[i0] = w0, np.maximum(c0, CONF_MIN)
     lim = VITESSE_MAX / FPS
     sauts = []
@@ -418,7 +430,7 @@ def suivre(d, r):
                     F[z, k] = max(F[z, k], CONF_MIN)
                 w[k], v[k], c[k], dernier[k] = vrai, 0, CONF_MIN, i
                 propre[k].append(teinte_propre(charger(d, i), p, taille(W2I[i], vrai[None])[0], ref[camp[k]], ref[1 - camp[k]]))
-            T[i], F[i] = w, c
+            T[i], F[i], A[i] = w, c, fond
     T = np.stack([lisser(T[:, k], 3.) for k in range(m)], 1)
     alertes = []
     dehors = (T[..., 0] < -1.5) | (T[..., 0] > X + 1.5) | (T[..., 1] < -1.5) | (T[..., 1] > Y + 1.5)
@@ -440,7 +452,7 @@ def suivre(d, r):
             if pr.sum() >= .3 * FPS:
                 sauts.append((ids[z], ids[k], r["debut"] + int(np.argmax(pr)) / FPS))
     np.savez(Path(d) / "suivi.npz", T=T, F=F, W2I=np.array(W2I), ids=ids, camp=camp, empreinte=empreinte(r))
-    return dict(T=T, F=F, W2I=W2I, ids=ids, camp=camp, n=n, solidite=solidite, err=err, alertes=alertes, confus=sauts)
+    return dict(T=T, F=F, W2I=W2I, ids=ids, camp=camp, n=n, solidite=solidite, err=err, alertes=alertes, confus=sauts, decor=[(ids[k], A[:, k].mean()) for k in range(m) if A[:, k].mean() > .25])
 
 
 def cmd_suivre(a):
@@ -476,6 +488,9 @@ def cmd_suivre(a):
         print(f"PERDU : {i} de {hms(x)} à {hms(y)}. Ajouter un recalage dans cet intervalle.")
     for i, j, t in s["confus"]:
         print(f"CONFUSION possible : {i} et {j} superposés vers {hms(t)}.")
+    if s["decor"]:
+        print("DÉCOR de la couleur du maillot autour de " + ", ".join(f"{i} ({100 * q:.0f} % du temps)" for i, q in s["decor"]) +
+              " : ces anneaux peuvent glisser sans être signalés perdus. Les vérifier de près.")
     print(f"Regarder {d}/controle.jpg : la ligne magenta doit couvrir la ligne médiane, chaque anneau être aux pieds du bon joueur.")
     if not s["alertes"] and not s["confus"]:
         print("Aucune perte signalée. Cela ne prouve pas que chaque anneau est sur le bon joueur.")

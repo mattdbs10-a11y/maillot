@@ -70,7 +70,7 @@ L'entraîneur autorise le recours aux agents quand il lance une commande du tabl
 |---|---|---|
 | `analyste-video` | code les séquences visibles | `observations.csv` |
 | `analyste-tactique` | interprète avec la grille | `analyse.md` |
-| `analyste-donnees` | comptages, tracking, GPS | `donnees.md` |
+| `analyste-donnees` | comptages, tracking, GPS | `donnees.md`, `statistiques/` |
 | `scout-adverse` | adversaire | `scouting.md` |
 | `analyste-individuel` | un joueur | `prive/joueurs/<id>/` |
 | `methodologue` | situations d'entraînement | `seances/` |
@@ -95,6 +95,7 @@ L'entraîneur autorise le recours aux agents quand il lance une commande du tabl
 | `/memoire-seances` | ce qui a déjà été travaillé |
 | `/diagramme-papier` | croquis transformé en schéma propre |
 | `/microcycle` | semaine d'entraînement |
+| `/statistiques` | rapport chiffré des deux équipes et de chaque joueur |
 | `/analyse-gps` | données physiques |
 | `/bilan` | évolution sur plusieurs matchs |
 | `/direct` | réponse immédiate à un problème pendant un match |
@@ -120,7 +121,8 @@ python3 outils/seances.py validate|save FICHIER.json
 python3 outils/seances.py history | search THEME | show ID
 python3 outils/schema.py render SCHEMA.json SORTIE.svg
 python3 outils/habillage.py preparer|image|suivre|rendre DOSSIER
+python3 outils/statistiques.py nouveau|positions|calculer|rapport DOSSIER
 python3 -m unittest discover tests
 ```
 
-`modeles/codage.md` : règles de codage. `modeles/dictionnaire.csv` : codes. `modeles/rapports/` : trames à suivre. `modeles/fiabilite.md` : test de confiance. `modeles/habillage.md` : vidéo habillée. `modeles/installation-mac.md` : usage sur Mac. `modeles/pitch-replay.md` dit quand et comment utiliser la vue 2D.
+`modeles/codage.md` : règles de codage. `modeles/dictionnaire.csv` : codes. `modeles/rapports/` : trames à suivre. `modeles/fiabilite.md` : test de confiance. `modeles/habillage.md` : vidéo habillée. `modeles/statistiques.md` : statistiques de match. `modeles/installation-mac.md` : usage sur Mac. `modeles/pitch-replay.md` dit quand et comment utiliser la vue 2D.

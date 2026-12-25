@@ -62,3 +62,6 @@ Chaque effet accepte `couleur`, sauf `bloc`.
 - `bloc` ne mesure que les joueurs suivis. Leur nombre est affiché : avec moins de dix, ce n'est pas le bloc entier.
 - Les distances supposent les dimensions indiquées dans `terrain`. Ce sont des ordres de grandeur, pas des données GPS.
 - Demi-espaces : bande entre le bord de la grande surface et celui de la petite. C'est une convention, modifiable avec `zone`.
+
+## Décor de la couleur du maillot
+`suivre` affiche « DÉCOR » quand des panneaux, un banc ou le public ont la couleur du maillot derrière un joueur. Son anneau peut alors glisser **sans être signalé perdu** : zoome sur lui toutes les 2 secondes et ajoute des recalages. Relancer `suivre` après une correction prend quelques secondes, car le calcul de caméra est gardé (`camera.npz`).
