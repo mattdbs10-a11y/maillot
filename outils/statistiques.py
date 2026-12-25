@@ -345,7 +345,7 @@ LIGNES = [("possession", "Possession"), ("bloc_avec", "Hauteur du bloc avec ball
           ("tirs_non_cadres", "Tirs non cadrés"), ("tirs_contres", "Tirs contrés"), ("centres", "Centres"), ("duels", "Duels joués"), ("duels_gagnes", "Duels gagnés"),
           ("recuperations", "Récupérations"), ("distance_m", "Distance totale"), ("sprints", "Sprints")]
 INDIV = [("duree_suivie_s", "Temps suivi"), ("hauteur_moyenne", "Distance moyenne à son but"), ("hauteur_avec_ballon", "… son équipe a le ballon"),
-         ("hauteur_sans_ballon", "… l'adversaire a le ballon")] + LIGNES[4:] + [("vitesse_max_kmh", "Vitesse max. (moyenne sur 1 s)")]
+         ("hauteur_sans_ballon", "… l'adversaire a le ballon")] + LIGNES[4:] + [("vitesse_max_kmh", "Vitesse max. sur 1 s")]
 
 
 def txt(s, c, m):
@@ -607,7 +607,7 @@ def cmd_rapport(a):
         exiger(x in ids, f"textes.json cite {x}, absent de evenements.csv")
     nom, k = {e: html.escape(m["equipes"][e]["nom"]) for e in EQ}, S["couverture"]
     pt = lambda e: f'<i class="pt" style="background:{COUL[e]}"></i>'
-    o = [f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{html.escape(m["titre"] or "Rapport statistique")}</title><style>{CSS}</style></head><body>']
+    o = [f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{html.escape(m["titre"] or "Rapport statistique")}</title><style>{CSS}.serre td,.serre th{padding-top:2px;padding-bottom:2px}</style></head><body>']
     o.append(f'<h1>{html.escape(m["titre"] or "Rapport statistique")}</h1><p class="sous">{html.escape(T.get("sous_titre", ""))}</p>')
     act = f"{d1(k['actions_s'])} s de jeu codées" if k["actions_s"] else "durée codée non déclarée, comptes minimums"
     o.append(f'<div class="alerte"><p><b>Ce que couvre ce rapport :</b> {act}, {k["actions"]} actions, positions suivies sur {d1(k["positions_s"])} s au plus par joueur.</p>{paragraphes(T.get("avertissement"))}</div>')
@@ -655,7 +655,7 @@ def cmd_rapport(a):
             o.append("</div></div>")
     N = [j for j in J if not j["identifie"] and not j["role"]]
     if N:
-        o.append('<h2 class="page">Joueurs sans numéro lu</h2><p class="sous">Suivis et comptés dans les totaux de leur équipe, sans être identifiés.</p><table><thead><tr><th>Joueur</th><th>Suivi</th><th>Position moyenne</th><th>Distance</th><th>Passes réussies</th><th>Duels gagnés</th><th>Récup.</th></tr></thead>')
+        o.append('<h2 class="page">Joueurs sans numéro lu</h2><p class="sous">Suivis et comptés dans les totaux de leur équipe, sans être identifiés.</p><table class="serre"><thead><tr><th>Joueur</th><th>Suivi</th><th>Position moyenne</th><th>Distance</th><th>Passes réussies</th><th>Duels gagnés</th><th>Récup.</th></tr></thead>')
         for j in N:
             o.append(f"<tr><th>{pt(j['equipe'])}{nom[j['equipe']]} · {html.escape(j['role'] or j['joueur'])}</th>" + "".join(f"<td>{html.escape(txt(j, c, m))}</td>" for c in ("duree_suivie_s", "hauteur_moyenne", "distance_m", "passes_reussies", "duels_gagnes", "recuperations")) + "</tr>")
         o.append("</table>")
