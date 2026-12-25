@@ -1,6 +1,6 @@
 # PEP Football Intelligence
 
-Une équipe de huit agents Claude Code pour l'analyse de match, le scouting, les rapports individuels et l'entraînement.
+Une équipe de neuf agents Claude Code pour l'analyse de match, le scouting, les rapports individuels et l'entraînement.
 
 **Ce dépôt est public : il contient la méthode et les outils, jamais les données d'équipe.** Celles-ci restent dans `prive/` (ignoré par Git) et dans un dossier Google Drive privé.
 
@@ -13,7 +13,7 @@ Ouvre le dépôt dans Claude Code, puis :
 3. `/analyse-relance`, `/analyse-pressing`, `/analyse-transitions` : un thème précis.
 4. `/scouting`, `/plan-de-match` : préparer l'adversaire.
 5. `/joueur`, `/presentation-joueurs`, `/playlist` : accompagner les joueurs.
-6. `/seance`, `/microcycle`, `/analyse-gps` : entraîner.
+6. `/seance`, `/microcycle`, `/adapter-seance`, `/debrief-seance`, `/memoire-seances`, `/diagramme-papier`, `/analyse-gps` : entraîner, avec le coach adjoint.
 7. `/bilan` : évolution sur plusieurs matchs.
 8. `/direct` : pendant un match, décrire le problème (« ils sortent à trois, on ne les presse pas ») et recevoir une réponse de quatre lignes tirée de la mémoire tactique.
 

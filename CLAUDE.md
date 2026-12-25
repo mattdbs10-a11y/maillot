@@ -19,7 +19,7 @@ Réponds en français, dans un langage professionnel, précis, opérationnel.
 
 Dans une session cloud, `prive/` disparaît avec la machine. La copie durable est le dossier Google Drive privé **« PEP Football Intelligence »**.
 
-- Début de travail : si `prive/` est vide, cherche ce dossier et rapatrie la dernière version de `modele-de-jeu` (vers `prive/referentiel/modele-de-jeu.md`), de `fiches-direct` et de `index` (vers `prive/memoire/fiches-direct.md` et `index.csv`), puis les matchs utiles.
+- Début de travail : si `prive/` est vide, cherche ce dossier et rapatrie la dernière version de `modele-de-jeu` (vers `prive/referentiel/modele-de-jeu.md`), de `fiches-direct` et de `index` (vers `prive/memoire/fiches-direct.md` et `index.csv`), de `methodologie` (vers `prive/referentiel/methodologie.md`) et de `historique-seances` (vers `prive/seances/historique.sqlite3`), puis les matchs utiles.
 - Fin de travail : liste les fichiers à conserver et demande l'accord avant de les déposer sur Drive. Le connecteur ne modifie pas le contenu d'un fichier existant : dépose une nouvelle version numérotée et prends toujours la plus récente.
 
 ## Référentiel (ordre de priorité)
@@ -39,6 +39,10 @@ Ne modifie jamais le référentiel sans validation explicite : propose le texte 
 - Consulte-la avant `/plan-de-match`, `/scouting`, `/seance`. Cite la fiche `[F03]` ou le document `[M121]`.
 - `vu=non` signifie que seul le titre est connu : ouvre le document avant de t'appuyer dessus.
 - Un schéma d'équipe professionnelle illustre une idée. Il ne prouve pas qu'elle fonctionne à notre niveau.
+
+## Mémoire des séances
+
+Une séance est `draft`, `validated` (accord de l'entraîneur) ou `completed` (retour de terrain). Seul `completed` prouve qu'elle a eu lieu. Aucun agent ne passe une séance en `validated` ou `completed` sans parole explicite de l'entraîneur.
 
 ## Règles de preuve
 
@@ -70,6 +74,7 @@ L'entraîneur autorise le recours aux agents quand il lance une commande du tabl
 | `scout-adverse` | adversaire | `scouting.md` |
 | `analyste-individuel` | un joueur | `prive/joueurs/<id>/` |
 | `methodologue` | situations d'entraînement | `seances/` |
+| `coach-adjoint` | séance complète, semaine, mémoire des séances, schémas | `prive/seances/<id>/` |
 | `controleur` | cherche ce qui est faux ou non prouvé | verdict, ne corrige pas |
 | `redacteur` | version staff, version joueurs | `livrables/` |
 
@@ -83,7 +88,11 @@ L'entraîneur autorise le recours aux agents quand il lance une commande du tabl
 | `/joueur` | rapport individuel |
 | `/presentation-joueurs` | support pour le groupe |
 | `/playlist` | clips et montage |
-| `/seance` | situations d'entraînement |
+| `/seance` | séance complète ou situation, avec schémas |
+| `/adapter-seance` | changement d'effectif, d'espace ou de durée |
+| `/debrief-seance` | prévu et réalisé, mise à jour de l'historique |
+| `/memoire-seances` | ce qui a déjà été travaillé |
+| `/diagramme-papier` | croquis transformé en schéma propre |
 | `/microcycle` | semaine d'entraînement |
 | `/analyse-gps` | données physiques |
 | `/bilan` | évolution sur plusieurs matchs |
@@ -106,6 +115,9 @@ python3 outils/pep.py fiabilite DOSSIER_ENTRAINEUR DOSSIER_AGENT
 python3 outils/pep.py playlist DOSSIER_MATCH VIDEO --nom pressing --ids O3,O7
 python3 outils/pep.py rapport DOSSIER_MATCH RAPPORT.md
 python3 outils/pep.py memoire pressing 343
+python3 outils/seances.py validate|save FICHIER.json
+python3 outils/seances.py history | search THEME | show ID
+python3 outils/schema.py render SCHEMA.json SORTIE.svg
 python3 -m unittest discover tests
 ```
 

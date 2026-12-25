@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "title": "Fixer puis progresser • 1 atelier sur 2",
+  "view": "perspective",
+  "objects": [
+    {
+      "id": "C0",
+      "kind": "cone",
+      "at": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "cone",
+      "at": [
+        100,
+        0
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "cone",
+      "at": [
+        0,
+        100
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "cone",
+      "at": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "G0",
+      "kind": "goal",
+      "at": [
+        23,
+        0
+      ],
+      "faces": "down",
+      "width": 7
+    },
+    {
+      "id": "G1",
+      "kind": "goal",
+      "at": [
+        77,
+        0
+      ],
+      "faces": "down",
+      "width": 7
+    },
+    {
+      "id": "G2",
+      "kind": "goal",
+      "at": [
+        23,
+        100
+      ],
+      "faces": "up",
+      "width": 7
+    },
+    {
+      "id": "G3",
+      "kind": "goal",
+      "at": [
+        77,
+        100
+      ],
+      "faces": "up",
+      "width": 7
+    },
+    {
+      "id": "white1",
+      "kind": "player",
+      "at": [
+        18,
+        65
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white2",
+      "kind": "player",
+      "at": [
+        48,
+        82
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white3",
+      "kind": "player",
+      "at": [
+        84,
+        55
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white4",
+      "kind": "player",
+      "at": [
+        45,
+        20
+      ],
+      "color": "white"
+    },
+    {
+      "id": "black1",
+      "kind": "player",
+      "at": [
+        30,
+        43
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black2",
+      "kind": "player",
+      "at": [
+        65,
+        40
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black3",
+      "kind": "player",
+      "at": [
+        52,
+        65
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black4",
+      "kind": "player",
+      "at": [
+        76,
+        77
+      ],
+      "color": "black"
+    },
+    {
+      "id": "J",
+      "kind": "joker",
+      "at": [
+        50,
+        47
+      ],
+      "color": "yellow",
+      "label": "J"
+    },
+    {
+      "id": "GK",
+      "kind": "player",
+      "at": [
+        50,
+        5
+      ],
+      "color": "blue",
+      "label": "G"
+    },
+    {
+      "id": "B",
+      "kind": "ball",
+      "at": [
+        81,
+        55
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "kind": "pass",
+      "points": [
+        [
+          80,
+          55
+        ],
+        [
+          53,
+          48
+        ]
+      ],
+      "label": "1"
+    },
+    {
+      "kind": "pass",
+      "points": [
+        [
+          49,
+          44
+        ],
+        [
+          44,
+          23
+        ]
+      ],
+      "label": "2"
+    },
+    {
+      "kind": "run",
+      "points": [
+        [
+          18,
+          61
+        ],
+        [
+          27,
+          28
+        ]
+      ],
+      "label": ""
+    },
+    {
+      "kind": "pass",
+      "points": [
+        [
+          43,
+          18
+        ],
+        [
+          26,
+          5
+        ]
+      ],
+      "label": "3"
+    }
+  ],
+  "zones": []
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "DEMO-TRAIN-001",
+  "mode": "demo",
+  "status": "draft",
+  "planned_date": "2026-01-01",
+  "category": "Seniors régional (fictif)",
+  "theme": "Jouer vers l'avant sous pression",
+  "objective": "Attirer une pression puis trouver un partenaire accessible derrière la première ligne sans perdre l'équilibre.",
+  "match_day": "MD-3 fictif",
+  "pitch": "Demi-terrain (dimensions à mesurer)",
+  "equipment": "Ballons, chasubles, coupelles, 2 buts adaptés, 8 mini-buts pour B1 ou 8 portes matérialisées (à confirmer)",
+  "field_players": 18,
+  "goalkeepers": 2,
+  "planned_minutes": 90,
+  "assumptions": [
+    "Exemple fictif, matériel et espace à confirmer.",
+    "Dominantes proposées sans mesures GPS.",
+    "Repos individuel à adapter."
+  ],
+  "prior_sessions": [],
+  "alternance": "Variation de densité : espace réduit et échanges fréquents, espace plus grand et projections, jeu plus ouvert. Charge réelle non connue; ajuster au MD et séance précédente.",
+  "systemic": "Opposition active, interactions perception-décision-action, orientation au jeu, transition à la perte et alternatives de progression.",
+  "format_rationale": "Deux situations et un jeu, pas de circuit technique imposé. Activation intégrée progressive au premier bloc.",
+  "transfer": "Vérifier sur jeu ouvert si les joueurs fixent avant de progresser; ne pas comptabiliser un comportement hors champ.",
+  "actual": null,
+  "blocks": [
+    {
+      "id": "B1",
+      "title": "Fixer puis trouver la cible libre",
+      "format": "situation",
+      "objective": "Attirer puis identifier une sortie disponible.",
+      "active_minutes": 15,
+      "recovery_minutes": 3,
+      "transition_minutes": 2,
+      "space": "Deux rectangles parallèles proposés de 22 x 16 m chacun, à ajuster",
+      "groups": [
+        {
+          "copies": 2,
+          "field": 9,
+          "gk": 1,
+          "jokers": 1,
+          "role": "4 blancs vs 4 noirs + 1 joker intérieur + 1 gardien neutre appui ext. par rectangle"
+        }
+      ],
+      "dominant": "Coordination, densité d'interactions, intensité progressive",
+      "rules": "4v4 avec joker et gardien neutres. Pour marquer, progresser vers un des deux mini-buts adverses (ou portes). Après récupération, attaquer direction opposée. Joker joue avec possesseur; gardien appui dans la zone de fond au départ; alterner sens et joker.",
+      "coaching": "Prise d'information avant recevoir; attirer sans enfermer; orienter corps et offrir soutien derrière pression.",
+      "rotation": "Deux ateliers simultanés de 10; tous actifs, joker tourne à chaque série.",
+      "criterion": "Sur opportunités visibles, noter accès à une cible derrière la pression / opportunités de progression.",
+      "easier": "Agrandir ou libérer gardien appui",
+      "harder": "Réduire espace uniquement si lecture et sécurité conservées",
+      "contingency": "Si absence d'un gardien, utiliser appui champ en rotation après nouveau comptage.",
+      "transfer": "Créer avantage avant jouer vers l'avant.",
+      "diagram": "modeles/seances/diagram-b1.json"
+    },
+    {
+      "id": "B2",
+      "title": "Sortir de la pression et attaquer l'espace",
+      "format": "situation",
+      "objective": "Franchir la ligne adverse et exploiter la progression.",
+      "active_minutes": 27,
+      "recovery_minutes": 5,
+      "transition_minutes": 3,
+      "space": "Espace directionnel 50 x 38 m proposé, adapter à terrain",
+      "groups": [
+        {
+          "copies": 1,
+          "field": 18,
+          "gk": 2,
+          "jokers": 0,
+          "role": "9v9 + 1 gardien par équipe"
+        }
+      ],
+      "dominant": "Déplacements plus amples, relations interlignes, projections contextualisées",
+      "rules": "9v9 + 2 gardiens; chaque équipe attaque son but. Relances alternées; valoriser verbalement une progression après fixation, sans obligation de passe au joker. Ballon perdu : protéger axe/profondeur ou presser selon contexte.",
+      "coaching": "Créer des lignes de passe; décider entre jeu court et profondeur; couverture à la perte.",
+      "rotation": "Équipes stables, rôles à alterner selon objectif; récupération collective entre séries.",
+      "criterion": "Observer progression maîtrisée après fixation et protection à la perte, avec contre-exemples.",
+      "easier": "Relance avec espace supplémentaire",
+      "harder": "Varier l'organisation du pressing adverse",
+      "contingency": "Si terrain réduit, refaire dimensions et effectifs en sous-groupes",
+      "transfer": "Relations collectives à la relance et à la perte.",
+      "diagram": "modeles/seances/diagram-b2.json"
+    },
+    {
+      "id": "B3",
+      "title": "Jeu libre avec observation ciblée",
+      "format": "jeu",
+      "objective": "Vérifier si les comportements émergent sans bonification.",
+      "active_minutes": 30,
+      "recovery_minutes": 3,
+      "transition_minutes": 2,
+      "space": "Même rectangle ou espace disponible élargi après validation",
+      "groups": [
+        {
+          "copies": 1,
+          "field": 18,
+          "gk": 2,
+          "jokers": 0,
+          "role": "9v9 + 1 gardien par équipe"
+        }
+      ],
+      "dominant": "Jeu ouvert, variabilité décisionnelle, régulation selon état du groupe",
+      "rules": "Jeu directionnel libre avec buts. Observer sans interrompre systématiquement. Pause courte pour questionner un exemple.",
+      "coaching": "Repérer quand progresser et quand assurer; questionner plutôt qu'imposer.",
+      "rotation": "Tous actifs, rotations de rôles selon besoin.",
+      "criterion": "Nombre de progressions maîtrisées rapporté aux opportunités visibles; pas de seuil inventé.",
+      "easier": "Rappel d'information en pause",
+      "harder": "Modifier comportement défensif sans règle artificielle",
+      "contingency": "En effectif modifié, équilibrer équipes et réduire le terrain proportionnellement après vérification.",
+      "transfer": "Vérification en contexte plus représentatif.",
+      "diagram": "modeles/seances/diagram-b3.json"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "title": "Sortir de la pression — 9v9 + 2 gardiens",
+  "view": "perspective",
+  "objects": [
+    {
+      "id": "C0",
+      "kind": "cone",
+      "at": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "cone",
+      "at": [
+        100,
+        0
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "cone",
+      "at": [
+        0,
+        100
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "cone",
+      "at": [
+        100,
+        100
+      ]
+    },
+    {
+      "id": "G1",
+      "kind": "goal",
+      "at": [
+        50,
+        0
+      ],
+      "faces": "down",
+      "width": 10
+    },
+    {
+      "id": "G2",
+      "kind": "goal",
+      "at": [
+        50,
+        100
+      ],
+      "faces": "up",
+      "width": 10
+    },
+    {
+      "id": "white1",
+      "kind": "player",
+      "at": [
+        18,
+        76
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white2",
+      "kind": "player",
+      "at": [
+        42,
+        80
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white3",
+      "kind": "player",
+      "at": [
+        61,
+        80
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white4",
+      "kind": "player",
+      "at": [
+        82,
+        76
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white5",
+      "kind": "player",
+      "at": [
+        30,
+        58
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white6",
+      "kind": "player",
+      "at": [
+        51,
+        53
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white7",
+      "kind": "player",
+      "at": [
+        70,
+        58
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white8",
+      "kind": "player",
+      "at": [
+        29,
+        27
+      ],
+      "color": "white"
+    },
+    {
+      "id": "white9",
+      "kind": "player",
+      "at": [
+        72,
+        28
+      ],
+      "color": "white"
+    },
+    {
+      "id": "black1",
+      "kind": "player",
+      "at": [
+        20,
+        17
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black2",
+      "kind": "player",
+      "at": [
+        48,
+        18
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black3",
+      "kind": "player",
+      "at": [
+        64,
+        19
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black4",
+      "kind": "player",
+      "at": [
+        84,
+        17
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black5",
+      "kind": "player",
+      "at": [
+        28,
+        42
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black6",
+      "kind": "player",
+      "at": [
+        58,
+        39
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black7",
+      "kind": "player",
+      "at": [
+        83,
+        42
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black8",
+      "kind": "player",
+      "at": [
+        43,
+        64
+      ],
+      "color": "black"
+    },
+    {
+      "id": "black9",
+      "kind": "player",
+      "at": [
+        66,
+        66
+      ],
+      "color": "black"
+    },
+    {
+      "id": "GK1",
+      "kind": "player",
+      "at": [
+        50,
+        94
+      ],
+      "color": "white",
+      "label": "G"
+    },
+    {
+      "id": "GK2",
+      "kind": "player",
+      "at": [
+        50,
+        6
+      ],
+      "color": "black",
+      "label": "G"
+    },
+    {
+      "id": "B",
+      "kind": "ball",
+      "at": [
+        45,
+        78
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "kind": "pass",
+      "points": [
+        [
+          44,
+          77
+        ],
+        [
+          48,
+          56
+        ]
+      ],
+      "label": "1"
+    },
+    {
+      "kind": "pass",
+      "points": [
+        [
+          52,
+          49
+        ],
+        [
+          69,
+          32
+        ]
+      ],
+      "label": "2"
+    },
+    {
+      "kind": "run",
+      "points": [
+        [
+          72,
+          28
+        ],
+        [
+          78,
+          10
+        ]
+      ],
+      "label": ""
+    }
+  ],
+  "zones": []
+}
