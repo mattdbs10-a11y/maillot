@@ -593,7 +593,7 @@ def liste(x):
 CSS = """@page{size:A4;margin:14mm 13mm 15mm}*{box-sizing:border-box}body{font:10.5pt/1.45 Inter,Arial,sans-serif;color:#1c211b;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media screen{body{max-width:900px;margin:24px auto;padding:0 20px}}h1{font-size:25pt;line-height:1.1;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:15pt;margin:22px 0 8px;letter-spacing:-.01em;break-after:avoid}h3{font-size:11.5pt;margin:12px 0 5px;break-after:avoid}
 p{margin:0 0 7px}ul{margin:0 0 8px;padding-left:17px}li{margin:0 0 4px}.sous{color:#5c665a}.page{break-before:page}.deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}.deux>*{min-width:0}
-table{border-collapse:collapse;width:100%;font-size:9pt;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4.5px 7px;border-bottom:1px solid #dfe4dc;vertical-align:top}th{font-weight:600;color:#3c443b}thead th{border-bottom:1.5px solid #8d978a}tr{break-inside:avoid}
+table{border-collapse:collapse;width:100%;font-size:9pt;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4.5px 7px;border-bottom:1px solid #dfe4dc;vertical-align:top}th{font-weight:600;color:#3c443b}thead th{border-bottom:1.5px solid #8d978a}tr{break-inside:avoid}.serre td,.serre th{padding-top:2px;padding-bottom:2px}
 .pt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.barre{display:flex;gap:2px;height:22px;margin:4px 0}.barre div{display:flex;align-items:center;justify-content:center;font-size:8.5pt;font-weight:600;min-width:0;border-radius:3px}
 .leg{font-size:8.5pt;color:#3c443b;display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:6px}.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.nm,.vide{color:#6a7467}.alerte{background:#f6f1e3;padding:10px 13px;border-radius:6px;margin:12px 0}.alerte p:last-child{margin:0}
 .fiche{break-inside:avoid;border-top:1.5px solid #8d978a;padding-top:8px;margin-top:16px;display:grid;grid-template-columns:36% 1fr;gap:4px 18px}.fiche h3{grid-column:1/-1;margin:0;font-size:13pt}.val{columns:2;column-gap:16px;font-size:8.3pt;font-variant-numeric:tabular-nums}.val div{break-inside:avoid;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #dfe4dc;padding:3px 0}.val b{font-weight:600;text-align:right;white-space:nowrap}.val b.nm{font-weight:400}.fiche .com{font-size:9.3pt;margin-top:6px}svg{display:block}.petit{font-size:8.5pt}"""
@@ -603,11 +603,11 @@ def cmd_rapport(a):
     d, m, ev, po, pos, S = calculer(a.dossier)
     T = json.loads((d / "textes.json").read_text(encoding="utf-8")) if (d / "textes.json").exists() else {}
     ids = {e["id"] for e in ev}
-    for x in re.findall(r"\bE\d+\b", json.dumps(T)):
+    for x in re.findall(r"\bE\d+\b", json.dumps(T, ensure_ascii=False)):
         exiger(x in ids, f"textes.json cite {x}, absent de evenements.csv")
     nom, k = {e: html.escape(m["equipes"][e]["nom"]) for e in EQ}, S["couverture"]
     pt = lambda e: f'<i class="pt" style="background:{COUL[e]}"></i>'
-    o = [f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{html.escape(m["titre"] or "Rapport statistique")}</title><style>{CSS}.serre td,.serre th{padding-top:2px;padding-bottom:2px}</style></head><body>']
+    o = [f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{html.escape(m["titre"] or "Rapport statistique")}</title><style>{CSS}</style></head><body>']
     o.append(f'<h1>{html.escape(m["titre"] or "Rapport statistique")}</h1><p class="sous">{html.escape(T.get("sous_titre", ""))}</p>')
     act = f"{d1(k['actions_s'])} s de jeu codées" if k["actions_s"] else "durée codée non déclarée, comptes minimums"
     o.append(f'<div class="alerte"><p><b>Ce que couvre ce rapport :</b> {act}, {k["actions"]} actions, positions suivies sur {d1(k["positions_s"])} s au plus par joueur.</p>{paragraphes(T.get("avertissement"))}</div>')

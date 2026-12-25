@@ -47,6 +47,17 @@ class Statistiques(unittest.TestCase):
         self.assertIsNone(s["passes_reussies"]["pct"])  # 4 cas : pas de pourcentage
         self.assertEqual(s["possession"]["pct"], 60)
 
+    def test_rapport_complet_et_action_inconnue_refusee(self):
+        self.calc()
+        st.main(["calculer", str(self.d)])
+        (self.d / "textes.json").write_text(json.dumps({"essentiel": ["Tir cadré [E9]."]}))
+        self.assertEqual(st.main(["rapport", str(self.d)]), 0)
+        h = (self.d / "rapport.html").read_text()
+        for x in ("Tir cadré [E9].", "Fiches individuelles", "non mesurable"):
+            self.assertIn(x, h)
+        (self.d / "textes.json").write_text(json.dumps({"essentiel": ["Inventé [E99]."]}))
+        self.assertEqual(st.main(["rapport", str(self.d)]), 1)
+
     def test_duels_et_hauteur_dans_les_deux_sens(self):
         S = self.calc()
         a, b = S["equipes"]["nous"], S["equipes"]["adverse"]
