@@ -10,5 +10,6 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
 4. **Analyser.** `analyste-donnees` (`donnees.md`) puis `analyste-tactique` (`analyse.md`).
 5. **Contrôler.** `controleur`. Corrige ou retire chaque BLOQUANT, puis repasse le contrôle.
 6. **Livrer.** `redacteur` en version staff ; version joueurs, playlists et séance si demandées. Envoie les fichiers.
+   Vidéo habillée (arrêts sur image, tracés, mini-terrain) : **seulement sur demande de l'entraîneur**. À la remise, dis en une ligne qu'elle n'est pas incluse et qu'il peut la demander.
 
 Dis toujours : minutes réellement examinées, pas d'image, hors champ, nombre de points validés par l'entraîneur.
