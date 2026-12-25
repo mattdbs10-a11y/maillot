@@ -103,7 +103,12 @@ def render(d):
             out.append(f'<ellipse cx="{x:.2f}" cy="{y:.2f}" rx="7" ry="3.5" fill="#b52924"/><path d="M{x-3:.2f} {y:.2f}L{x:.2f} {y-10:.2f}L{x+3:.2f} {y:.2f}Z" fill="#c73a2b"/>')
         elif k=='ball':
             out.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="6" fill="#fff" stroke="#1b231a"/><circle cx="{x:.2f}" cy="{y:.2f}" r="2.5" fill="#1b231a"/>')
-    out.append('<g font-family="Arial,sans-serif" font-size="15" fill="#30442c"><circle cx="92" cy="708" r="8" fill="#fff" stroke="#53634d"/><text x="108" y="713">Équipe A</text><circle cx="232" cy="708" r="8" fill="#141914"/><text x="248" y="713">Équipe B</text><circle cx="372" cy="708" r="8" fill="#e9ce36"/><text x="388" y="713">Joker</text><path d="M492 708H533" stroke="#577346" stroke-width="3"/><text x="542" y="713">Passe</text><path d="M632 708H673" stroke="#577346" stroke-width="3" stroke-dasharray="7 5"/><text x="682" y="713">Course</text><path d="M780 708q5 -7 10 0t10 0t10 0t10 0" fill="none" stroke="#577346" stroke-width="3"/><text x="829" y="713">Dribble</text></g>')
+    legende='<g font-family="Arial,sans-serif" font-size="15" fill="#30442c"><circle cx="92" cy="708" r="8" fill="#fff" stroke="#53634d"/><text x="108" y="713">Équipe A</text><circle cx="232" cy="708" r="8" fill="#141914"/><text x="248" y="713">Équipe B</text><circle cx="372" cy="708" r="8" fill="#e9ce36"/><text x="388" y="713">Joker</text><path d="M492 708H533" stroke="#577346" stroke-width="3"/><text x="542" y="713">Passe</text><path d="M632 708H673" stroke="#577346" stroke-width="3" stroke-dasharray="7 5"/><text x="682" y="713">Course</text><path d="M780 708q5 -7 10 0t10 0t10 0t10 0" fill="none" stroke="#577346" stroke-width="3"/><text x="829" y="713">Dribble</text></g>'
+    joker='<circle cx="372" cy="708" r="8" fill="#e9ce36"/><text x="388" y="713">Joker</text>'
+    if any(o['kind']=='joker' for o in d['objects']):remplace=joker
+    elif any(o.get('color')=='blue' for o in d['objects']):remplace='<circle cx="372" cy="708" r="8" fill="#3679c5"/><text x="388" y="713">Gardien</text>'
+    else:remplace=''
+    out.append(legende.replace(joker,remplace))
     out.append('</svg>')
     return '\n'.join(out)
 def main():

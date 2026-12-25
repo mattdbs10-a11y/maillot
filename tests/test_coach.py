@@ -62,6 +62,10 @@ class CoachTests(unittest.TestCase):
     def test_diagram_xml(self):
         self.assertGreater(diagram.validate(self.d)['objects'],5)
         ET.fromstring(diagram.render(self.d))
+    def test_legende_sans_joker_absent(self):
+        self.assertIn(">Joker<",diagram.render(self.d))
+        self.d["objects"]=[o for o in self.d["objects"] if o["kind"]!="joker"]
+        self.assertNotIn(">Joker<",diagram.render(self.d))
     def test_diagram_bad_coordinate(self):
         self.d['objects'][0]['at']=[101,0]
         with self.assertRaises(ValueError):diagram.validate(self.d)
