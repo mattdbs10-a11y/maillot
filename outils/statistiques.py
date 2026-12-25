@@ -25,7 +25,7 @@ EQ = ("nous", "adverse")
 RESULTATS = {"passe": {"reussi", "rate", "non_visible"}, "centre": {"reussi", "rate", "non_visible"},
              "tir": {"cadre", "non_cadre", "contre", "non_visible"}, "duel": {"gagne", "perdu", "non_visible"},
              "recuperation": {""}, "perte": {""}}
-REGLES = {"passe_longue_m": 10, "sens_passe_m": 2, "sprint_kmh": 25, "sprint_s": 1, "bloc_min_joueurs": 8,
+REGLES = {"passe_longue_m": 25, "sens_passe_m": 2, "sprint_kmh": 25, "sprint_s": 1, "bloc_min_joueurs": 8,
           "duree_min_s": 5, "pourcentage_min": 10}
 NM = None
 

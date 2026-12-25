@@ -15,7 +15,7 @@ class Statistiques(unittest.TestCase):
     def setUp(self):
         self.t = tempfile.TemporaryDirectory()
         self.d = Path(self.t.name)
-        (self.d / "match.json").write_text(json.dumps({"titre": "Essai", "equipes": {"nous": {"nom": "A"}, "adverse": {"nom": "B"}},
+        (self.d / "match.json").write_text(json.dumps({"titre": "Essai", "regles": {"passe_longue_m": 10}, "equipes": {"nous": {"nom": "A"}, "adverse": {"nom": "B"}},
             "periodes": [{"debut": 0, "fin": 50, "nous_attaque": "droite"}, {"debut": 50, "fin": 100, "nous_attaque": "gauche"}], "evenements_couverts": [[0, 100]]}))
         self.ev = [
             "E1,10,11,nous,6,passe,reussi,8,,30,30,45,30,complete,",      # 15 m vers l'avant
@@ -57,6 +57,9 @@ class Statistiques(unittest.TestCase):
             self.assertIn(x, h)
         (self.d / "textes.json").write_text(json.dumps({"essentiel": ["Inventé [E99]."]}))
         self.assertEqual(st.main(["rapport", str(self.d)]), 1)
+
+    def test_seuil_de_passe_longue_par_defaut(self):
+        self.assertEqual(st.REGLES["passe_longue_m"], 25)
 
     def test_duels_et_hauteur_dans_les_deux_sens(self):
         S = self.calc()

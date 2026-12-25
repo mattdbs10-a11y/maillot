@@ -22,7 +22,7 @@ Sans la seconde, les mesures de position sont « non mesurables ». Sans la prem
 - `textes.json`, écrit par `redacteur` : `sous_titre`, `avertissement`, `essentiel` (liste), `equipes` (`nous`, `adverse`), `joueurs` (`"nous:7"`), `limites`, `questions`.
 
 ## Définitions par défaut (réglables dans `regles`)
-- Passe longue : plus de 10 m. Courte : 10 m ou moins.
+- Passe longue : plus de 25 m. Courte : 25 m ou moins. Seuil choisi par l'entraîneur, modifiable pour un match : `"regles": {"passe_longue_m": 30}` dans `match.json`.
 - Vers l'avant ou l'arrière : au moins 2 m gagnés ou perdus. Entre les deux : latérale.
 - Hauteur : distance à son propre but. Bloc : moyenne des joueurs de champ, avec au moins 8 joueurs suivis.
 - Hauteur de possession : point de départ des passes, centres et tirs.
