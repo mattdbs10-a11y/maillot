@@ -88,6 +88,7 @@ L'entraîneur autorise le recours aux agents quand il lance une commande du tabl
 | `/joueur` | rapport individuel |
 | `/presentation-joueurs` | support pour le groupe |
 | `/playlist` | clips et montage |
+| `/habillage` | vidéo avec tracés en mouvement, seulement sur demande |
 | `/seance` | séance complète ou situation, avec schémas |
 | `/adapter-seance` | changement d'effectif, d'espace ou de durée |
 | `/debrief-seance` | prévu et réalisé, mise à jour de l'historique |
@@ -118,7 +119,8 @@ python3 outils/pep.py memoire pressing 343
 python3 outils/seances.py validate|save FICHIER.json
 python3 outils/seances.py history | search THEME | show ID
 python3 outils/schema.py render SCHEMA.json SORTIE.svg
+python3 outils/habillage.py preparer|image|suivre|rendre DOSSIER
 python3 -m unittest discover tests
 ```
 
-`modeles/codage.md` : règles de codage. `modeles/dictionnaire.csv` : codes. `modeles/rapports/` : trames à suivre. `modeles/fiabilite.md` : test de confiance. `modeles/installation-mac.md` : usage sur Mac. `modeles/pitch-replay.md` dit quand et comment utiliser la vue 2D.
+`modeles/codage.md` : règles de codage. `modeles/dictionnaire.csv` : codes. `modeles/rapports/` : trames à suivre. `modeles/fiabilite.md` : test de confiance. `modeles/habillage.md` : vidéo habillée. `modeles/installation-mac.md` : usage sur Mac. `modeles/pitch-replay.md` dit quand et comment utiliser la vue 2D.

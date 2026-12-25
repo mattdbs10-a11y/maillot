@@ -12,7 +12,7 @@ Ouvre le dépôt dans Claude Code, puis :
 2. `/analyse-match` : avec une vidéo et la fiche du match.
 3. `/analyse-relance`, `/analyse-pressing`, `/analyse-transitions` : un thème précis.
 4. `/scouting`, `/plan-de-match` : préparer l'adversaire.
-5. `/joueur`, `/presentation-joueurs`, `/playlist` : accompagner les joueurs.
+5. `/joueur`, `/presentation-joueurs`, `/playlist` : accompagner les joueurs. `/habillage` : vidéo avec tracés en mouvement, sur demande (`modeles/habillage.md`).
 6. `/seance`, `/microcycle`, `/adapter-seance`, `/debrief-seance`, `/memoire-seances`, `/diagramme-papier`, `/analyse-gps` : entraîner, avec le coach adjoint.
 7. `/bilan` : évolution sur plusieurs matchs.
 8. `/direct` : pendant un match, décrire le problème (« ils sortent à trois, on ne les presse pas ») et recevoir une réponse de quatre lignes tirée de la mémoire tactique.
