@@ -108,7 +108,14 @@ def render(d):
     if any(o['kind']=='joker' for o in d['objects']):remplace=joker
     elif any(o.get('color')=='blue' for o in d['objects']):remplace='<circle cx="372" cy="708" r="8" fill="#3679c5"/><text x="388" y="713">Gardien</text>'
     else:remplace=''
-    out.append(legende.replace(joker,remplace))
+    legende=legende.replace(joker,remplace)
+    if d.get('equipes'):
+        # equipes : {couleur: nom}, deux au plus, à la place de « Équipe A / Équipe B »
+        noms=list(d['equipes'].items())
+        require(0<len(noms)<=2 and all(c in COLORS and isinstance(n,str) for c,n in noms),'equipes : 1 ou 2 couleurs connues avec un nom')
+        debut,fin=legende.index('<circle'),legende.index(remplace) if remplace else legende.index('<path')
+        legende=legende[:debut]+''.join(f'<circle cx="{92+140*i}" cy="708" r="8" fill="{COLORS[c]}" stroke="#53634d"/><text x="{108+140*i}" y="713">{escape(n[:14])}</text>' for i,(c,n) in enumerate(noms))+legende[fin:]
+    out.append(legende)
     out.append('</svg>')
     return '\n'.join(out)
 def main():

@@ -66,6 +66,10 @@ class CoachTests(unittest.TestCase):
         self.assertIn(">Joker<",diagram.render(self.d))
         self.d["objects"]=[o for o in self.d["objects"] if o["kind"]!="joker"]
         self.assertNotIn(">Joker<",diagram.render(self.d))
+    def test_legende_avec_noms_des_equipes(self):
+        self.d["equipes"]={"red":"Rouges","white":"Blancs"}
+        r=diagram.render(self.d);ET.fromstring(r)
+        self.assertIn(">Rouges<",r);self.assertNotIn("Équipe A",r)
     def test_diagram_bad_coordinate(self):
         self.d['objects'][0]['at']=[101,0]
         with self.assertRaises(ValueError):diagram.validate(self.d)
