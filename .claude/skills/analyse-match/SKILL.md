@@ -1,0 +1,14 @@
+---
+name: analyse-match
+description: Analyse complète d'un match à partir de la vidéo, avec l'équipe d'agents. Codage, analyse tactique, contrôle, rapport staff. À utiliser quand l'entraîneur demande d'analyser un match ou une vidéo.
+---
+Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
+
+1. **Cadrer.** Localise la vidéo (`prive/`, ou Drive). Crée le match avec `pep.py nouveau`. Remplis `fiche.md` avec ce que l'entraîneur a donné ; pose en une fois les questions indispensables : couleurs, sens d'attaque, score, 3 questions prioritaires. Si le modèle de jeu est absent ou « À VALIDER », continue et signale-le.
+2. **Coder.** `pep.py infos`. Annonce la couverture prévue : un match entier se code par échantillon ou par phases, pas image par image. Au-delà de 30 minutes, lance 2 à 4 `analyste-video` en parallèle, chacun avec un intervalle et **son propre dossier** (`parts/1/observations.csv`, ids O100+, O200+, ...). Fusionne toi-même, harmonise les étiquettes, puis `pep.py verifier --video`.
+3. **Valider les faits clés.** Montre à l'entraîneur les 5 à 10 séquences qui porteront l'analyse et les ambiguës. S'il ne répond pas, tout reste `hypothese`.
+4. **Analyser.** `analyste-donnees` (`donnees.md`) puis `analyste-tactique` (`analyse.md`).
+5. **Contrôler.** `controleur`. Corrige ou retire chaque BLOQUANT, puis repasse le contrôle.
+6. **Livrer.** `redacteur` en version staff ; version joueurs, playlists et séance si demandées. Envoie les fichiers.
+
+Dis toujours : minutes réellement examinées, pas d'image, hors champ, nombre de points validés par l'entraîneur.

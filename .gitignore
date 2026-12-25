@@ -1,0 +1,9 @@
+# Dépôt PUBLIC : aucune donnée d'équipe, de joueur ou de match ne doit y entrer.
+/prive/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.m4v
+__pycache__/
+/externe/
