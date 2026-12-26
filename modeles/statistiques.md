@@ -11,7 +11,7 @@
 Sans la seconde, les mesures de position sont « non mesurables ». Sans la première, il n'y a ni passe ni tir. Rien n'est estimé à la place.
 
 ## Fichiers
-- `match.json` : équipes, terrain en mètres, `periodes` (`nous_attaque` : gauche ou droite de l'image, à changer à la mi-temps), `evenements_couverts` (intervalles où **toutes** les actions sont codées), `roles` (`"nous:LD": "latéral droit"`), `physique_exclus` (`["nous:LD"]` : position utilisable, mais distance et sprints trop incertains), `individuel` (`["nous"]` : seuls nos numéros lus sont détaillés, l'adversaire reste collectif ; absent : tous les joueurs), `regles`.
+- `match.json` : équipes, terrain en mètres, `periodes` (`nous_attaque` : gauche ou droite de l'image, à changer à la mi-temps), `evenements_couverts` (intervalles où **toutes** les actions sont codées), `roles` (`"nous:LD": "latéral droit"`), `physique_exclus` (`["nous:LD"]` : position utilisable, mais distance et sprints trop incertains), `individuel` (`["nous"]` : seuls nos numéros lus sont détaillés, l'adversaire reste collectif ; absent : tous les joueurs), `gardiens` (`["nous:1"]`, exclus de l'occupation et de la carte des joueurs de champ), `equipes.nous.couleur` (`"#1f3a7a"`, facultatif : couleur du maillot dans le rapport), `regles`.
 - `evenements.csv` : `id,t,t_fin,equipe,joueur,type,resultat,destinataire,adversaire,x,y,x2,y2,visibilite,note`
   - `equipe` : `nous` ou `adverse`. `joueur` : numéro lu ; sinon un repère, jamais un numéro supposé.
   - `passe`, `centre` : `reussi`, `rate`, `non_visible`. `tir` : `cadre`, `non_cadre`, `contre`, `non_visible`. `duel` : `gagne`, `perdu`, `non_visible`, écrit une seule fois. `recuperation`, `perte` : vide.

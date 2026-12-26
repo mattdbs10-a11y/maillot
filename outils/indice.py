@@ -251,7 +251,7 @@ def noter(R, reps, poste, brut, minutes, ballons, jugements=None):
 def empreinte(d):
     """Lie les notes aux données et aux postes qui les ont produites."""
     m = json.loads((Path(d) / "match.json").read_text(encoding="utf-8"))
-    return hashlib.sha256((Path(d) / "analytique.json").read_bytes() + json.dumps([m.get(k) for k in ("minutes", "postes", "evenements_couverts")], sort_keys=True).encode()).hexdigest()[:16]
+    return hashlib.sha256((Path(d) / "analytique.json").read_bytes() + json.dumps([m.get(k) for k in ("minutes", "postes", "evenements_couverts") + (("duree_officielle_min",) if m.get("duree_officielle_min") else ())], sort_keys=True).encode()).hexdigest()[:16]
 
 
 def lire(d):
@@ -304,7 +304,8 @@ def noter_match(d, qui=None):
     R, reps = reglage(), charger_reperes()
     S, m, T = lire(d)
     J = lire_jugements(d, R)
-    duree = sum(b - a for a, b in m.get("evenements_couverts") or []) / 60
+    # vidéo sans temps morts : « minutes » et la durée sont alors en minutes officielles, comme les repères
+    duree = m.get("duree_officielle_min") or sum(b - a for a, b in m.get("evenements_couverts") or []) / 60
     trop = [k for k, t in m.get("minutes", {}).items() if duree and float(t) > duree + 1]
     exiger(not trop, f"minutes : {', '.join(trop)} dépasse(nt) les {duree:.0f} min codées")
     out = {}
@@ -344,7 +345,7 @@ def fiche(d, c, o, m):
         corps += "<div class=g2>" + L("Trois points forts" if min([q["note"] for q in o["forces"]], default=0) >= 6 else "Ses trois meilleurs indicateurs", o["forces"]) + L("Trois axes de progression", o["axes"]) + "</div>"
     corps += f"<section class=txt><h2>{'Justification' if n is not None else 'Pas de note'}</h2><p>{html.escape((X['accroche'] + ' ' if X.get('accroche') else '') + o['justification'])}</p></section></div>"
     I = [[q["nom"], q["note"], q["poids"]] for q in o.get("dimensions", {}).values()]
-    F.page(Path(d) / "fiches" / f"pfpi-{e}-{re.sub(r'[^A-Za-z0-9]', '_', j)}", f"PFPI {j}", {"nous": "#c8372d", "adverse": "#2a78d6"}[e], f"<div class=page>{corps}</div>", {"indice": I})
+    F.page(Path(d) / "fiches" / f"pfpi-{e}-{re.sub(r'[^A-Za-z0-9]', '_', j)}", f"PFPI {j}", m["equipes"][e].get("couleur") or {"nous": "#c8372d", "adverse": "#2a78d6"}[e], f"<div class=page>{corps}</div>", {"indice": I})
 
 
 def calibrer(base, par):

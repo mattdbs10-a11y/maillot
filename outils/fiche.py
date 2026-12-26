@@ -32,12 +32,12 @@ CHAMPS = {"accroche": str, "essentiel": list, "forces": list, "axes": list, "lim
 BLOC = (35., 45.)  # hauteur moyenne du bloc adverse, en mètres : bas, médian, haut. Convention proposée.
 PEU = 20  # ballons joués sous lesquels la fiche s'intitule « premières observations »
 # famille, [(clé, nom court)]
-PROFIL = [("Avec ballon", [("touches", "Ballons joués"), ("successful_passes", "Passes réussies"), ("offers_received", "Ballons reçus")]),
+PROFIL = [("Avec ballon", [("touches", "Actions et réceptions"), ("successful_passes", "Passes réussies"), ("offers_received", "Ballons reçus")]),
           ("Progression", [("progressive_passes", "Passes progressives"), ("line_breaking_passes", "Lignes cassées"), ("progressive_carries", "Conduites progressives")]),
           ("Défense", [("ball_recoveries", "Récupérations"), ("interceptions", "Interceptions"), ("pressures", "Pressions")]),
           ("Attaque", [("total_shots", "Tirs"), ("key_passes", "Passes avant tir"), ("box_touches", "Ballons dans la surface")])]
 # nom, mode, clés, sens (1 : plus haut souhaitable, -1 : plus bas, 0 : à lire avec le contexte)
-SUIVI = [("Ballons joués", "90", ["touches"], 0), ("Passes réussies (%)", "part", ["successful_passes", "total_passes"], 0), ("Passes progressives", "90", ["progressive_passes"], 1), ("Lignes cassées", "90", ["line_breaking_passes"], 1),
+SUIVI = [("Actions et réceptions", "90", ["touches"], 0), ("Passes réussies (%)", "part", ["successful_passes", "total_passes"], 0), ("Passes progressives", "90", ["progressive_passes"], 1), ("Lignes cassées", "90", ["line_breaking_passes"], 1),
          ("Récupérations", "90", ["ball_recoveries"], 1), ("Pertes", "90", ["turnovers"], -1), ("Pressions", "90", ["pressures"], 0), ("Tirs et passes avant tir", "90", ["total_shots", "key_passes"], 1), ("Distance par minute (m)", "brut", ["distance_per_minute"], 0)]
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
@@ -150,7 +150,7 @@ def joueur(d, qui, public="staff"):
         import roles
         role = roles.bibliotheque()["roles"].get(role, {}).get("nom", role)
     num = v.get("successful_passes"), v.get("total_passes")
-    C = [(nb(v.get("touches")), "ballons joués", "relevé"), (f"{nb(num[0])} / {nb(num[1])}", "passes réussies", "relevé"), (nb(v.get("line_breaking_passes")), "lignes cassées", "estimé"), (nb(v.get("ball_recoveries")), "récupérations", "relevé"), (nb(v.get("distance_per_minute"), 0), "mètres par minute", "estimé")]
+    C = [(nb(v.get("touches")), "actions et réceptions", "relevé"), (f"{nb(num[0])} / {nb(num[1])}", "passes réussies", "relevé"), (nb(v.get("line_breaking_passes")), "lignes cassées", "estimé"), (nb(v.get("ball_recoveries")), "récupérations", "relevé"), (nb(v.get("distance_per_minute"), 0), "mètres par minute", "estimé")]
     peu = n < PEU
     corps = tete(j, ("N° " if j.isdigit() else "") + j + (f", {role}" if role else ""), D["eq"][e], x.m.get("titre", ""), f"{nb(minutes[j], 0)} min jouées et codées" if minutes.get(j) else f"{suivi / 60:.1f} min suivies à l'image".replace(".", ","))
     corps += "<div class=corps>"
@@ -198,7 +198,7 @@ def equipe(d):
     V = {(o["equipe"], o["cle"]): o["valeur"] for o in x.out if not o["joueur"]}
     L = [("Possession (%)", "possession_percentage"), ("Passes réussies", "successful_passes"), ("Passes progressives", "progressive_passes"), ("Lignes cassées", "line_breaking_passes"), ("Entrées dernier tiers", "final_third_entries"), ("Tirs", "total_shots"), ("xG", "expected_goals_xg"), ("Récupérations", "recoveries"), ("Pressions", "pressures"), ("Largeur (m)", "team_width"), ("Hauteur de la dernière ligne (m)", "defensive_line_height")]
     f = lambda k: [V.get((e, k)) if isinstance(V.get((e, k)), (int, float)) else None for e in B_EQ]
-    miroir = [[n, *f(k)] for n, k in L if any(q is not None for q in f(k))]
+    miroir = [[n, *f(k)] for n, k in L if all(q is not None for q in f(k))]  # une seule équipe mesurée : pas de comparaison
     ph = {e: phases(x, e) for e in B_EQ}
     N = ["Face à un bloc haut", "Face à un bloc médian", "Face à un bloc bas", "Juste après récupération", "Bloc adverse non lisible"]
     zones = {}
@@ -209,6 +209,11 @@ def equipe(d):
                 z[min(2, max(0, int(q["a"][1] // (M.Y / 3))))][min(2, max(0, int(q["a"][0] // 35)))] += 1
         zones[e] = {"n": int(z.sum()), "z": (100 * z / z.sum()).round(1).tolist() if z.sum() else None}
     q30 = lambda e, k: ph[e][0].get(k, 0) if ph[e][1] >= 30 else None  # sous 30 s de ballon, une répartition ne veut rien dire
+    ind = x.m.get("individuel", list(B_EQ))
+    if "individuel" in x.m:  # seuls les numéros lus de ces équipes ont une place
+        import statistiques as st
+        D["pos"] = {k: q for k, q in D["pos"].items() if st.montre(x.m, *k.split(":", 1))}
+        D["J"] = {e: [n for n in N_ if st.montre(x.m, e, n)] for e, N_ in D["J"].items()}
     F = {"miroir": miroir, "phases": [[k, q30("nous", k), q30("adverse", k)] for k in N if any(k in ph[e][0] for e in B_EQ)], "zones": zones}
     T = textes(d / "fiches/textes.json", "equipe", {q["id"] for q in x.ev})
     note = " ; ".join(f"{D['eq'][e]} : {ph[e][1]:.0f} s de ballon" for e in B_EQ)
@@ -220,7 +225,7 @@ def equipe(d):
     corps += "<div class=g2>" + fig("miroir", "Face à face") + fig("phases", "Le ballon, face à quel bloc ?", f"Part du temps de possession, estimée. {note}. Bloc haut : centre à {BLOC[1]:.0f} m ou plus de son but ; bas : moins de {BLOC[0]:.0f} m.") + "</div>"
     corps += blocs(T, ["essentiel", "axes"])
     for id, t, s in (("places", "Places moyennes", "Place moyenne de chaque joueur suivi, estimée par la vidéo. « ? » : numéro non lu ; un même joueur peut alors apparaître deux fois."), ("zones", "Où se jouent les ballons", "Part des actions par zone. L'équipe attaque vers la droite."), ("lignes", "Passes qui cassent une ligne", "Estimé par les positions adverses."), ("reseaux", "Réseau de passes", "")):
-        corps += f"<section class=fig><h2>{t}</h2>{f'<p>{s}</p>' if s else ''}<div class=g2><div data-f='{id}' data-e=nous></div><div data-f='{id}' data-e=adverse></div></div></section>"
+        corps += f"<section class=fig><h2>{t}</h2>{f'<p>{s}</p>' if s else ''}<div class=g2>{''.join(f"<div data-f='{id}' data-e={e}></div>" for e in B_EQ if e in ind or id not in ('places', 'reseaux'))}</div></section>"
     corps += blocs(T, ["forces", "objectif", "limites"]) + f"<div class=pied><p>{NOTE}{SOURCE if any(q[0] == 'xG' for q in miroir) else ''}</p></div></div>"
     page(d / "fiches/equipes", x.m.get("titre", "Équipes"), "#1b2330", f"<div class=page>{corps}</div>", F, D)
     return F

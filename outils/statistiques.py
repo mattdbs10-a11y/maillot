@@ -127,6 +127,18 @@ def charger(d):
     return d, m, ev, po, pos, ph
 
 
+def couleurs(m):
+    """Couleur du maillot, facultative dans match.json ; rouge et bleu par défaut."""
+    for e in EQ:
+        c = m["equipes"][e].get("couleur", DEFAUT[e])
+        exiger(re.fullmatch(r"#[0-9a-fA-F]{6}", c), f"match.json : couleur de {e} attendue sous la forme #1f3a7a")
+        COUL[e] = c
+
+
+def gardien(m, k):
+    return ":".join(k) in m.get("gardiens", [])
+
+
 def montre(m, eq, j):
     """« individuel » dans match.json : équipes dont on sort les joueurs. Alors, seuls les numéros lus sont détaillés."""
     if "individuel" not in m:
@@ -320,9 +332,10 @@ def calculer(d):
         s["bloc"] = blocs(m, eq, pos, po)
         h = [hauteur(m, eq, e["t"], a[0]) for e in ev if e["equipe"] == eq and e["type"] in ("passe", "centre", "tir") for a in [localiser(e, pos)[0]] if a is not None]
         s["hauteur_possession"] = moyenne(h)
-        A = [a for (e, _), a in pos.items() if e == eq]
+        A = [a for k, a in pos.items() if k[0] == eq]
+        C = [a for k, a in pos.items() if k[0] == eq and not gardien(m, k)]
         if A:
-            s["tiers"] = tiers(m, eq, np.concatenate(A))
+            s["tiers"] = tiers(m, eq, np.concatenate(C)) if C else NM
             J = [mesurer_joueur(m, k, a, po, ph) for k, a in pos.items() if k[0] == eq]
             V = [j for j in J if j["distance_m"] is not None]
             s.update(distance_m=round(sum(j["distance_m"] for j in V)) if V else NM, sprints=sum(j["sprints"] or 0 for j in V) if V else NM, joueurs_suivis=len(J), joueurs_mesures=len(V),
@@ -511,7 +524,8 @@ def cmd_positions(a):
 # ---------------------------------------------------------------- rapport
 
 TIRETS = 'stroke-dasharray="1.6 1.1"'
-COUL = {"nous": "#c8372d", "adverse": "#2a78d6"}
+DEFAUT = {"nous": "#c8372d", "adverse": "#2a78d6"}
+COUL = dict(DEFAUT)
 
 
 def terrain(contenu, m, w=100, fleche=True, fond="#f3f6f1"):
@@ -617,6 +631,7 @@ def cmd_rapport(a):
     ids = {e["id"] for e in ev}
     for x in re.findall(r"\bE\d+\b", json.dumps(T, ensure_ascii=False)):
         exiger(x in ids, f"textes.json cite {x}, absent de evenements.csv")
+    couleurs(m)
     nom, k = {e: html.escape(m["equipes"][e]["nom"]) for e in EQ}, S["couverture"]
     pt = lambda e: f'<i class="pt" style="background:{COUL[e]}"></i>'
     o = [f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{html.escape(m["titre"] or "Rapport statistique")}</title><style>{CSS}</style></head><body>']
@@ -640,7 +655,7 @@ def cmd_rapport(a):
     for e in EQ:
         s = S["equipes"][e]
         o.append(f'<h2 class="page">{pt(e)}{nom[e]}</h2>{paragraphes(T.get("equipes", {}).get(e))}')
-        A = [a for (q, _), a in pos.items() if q == e]
+        A = [a for k, a in pos.items() if k[0] == e and not gardien(m, k)]
         o.append('<div class="deux"><div><h3>Hauteurs moyennes, depuis son but</h3>' + carte_hauteurs(m, e, s) + "</div><div><h3>Carte de chaleur des joueurs de champ</h3>" + (thermique(m, e, A) if A else '<p class="nm">Non mesurable</p>') + "</div></div>")
         o.append("<h3>Occupation du terrain par les joueurs</h3>" + tiers_html(e, s["tiers"]))
         if s["passes"] + s["centres"]:

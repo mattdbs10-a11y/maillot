@@ -108,6 +108,19 @@ class Statistiques(unittest.TestCase):
         with self.assertRaises(st.Erreur):
             self.calc()
 
+    def test_couleur_du_maillot(self):
+        self.calc()
+        f = self.d / "match.json"
+        m = json.loads(f.read_text())
+        m["equipes"]["nous"]["couleur"] = "#1f3a7a"
+        f.write_text(json.dumps(m))
+        self.assertEqual(st.main(["rapport", str(self.d)]), 0)
+        self.assertIn("#1f3a7a", (self.d / "rapport.html").read_text())
+        m["equipes"]["nous"]["couleur"] = "bleu"
+        f.write_text(json.dumps(m))
+        self.assertNotEqual(st.main(["rapport", str(self.d)]), 0)
+        st.COUL.update(st.DEFAUT)
+
     def test_adversaire_sans_detail_individuel(self):
         self.ev += ["E11,34,35,nous,?,passe,rate,,,50,30,55,30,partielle,"]
         avant = self.calc()

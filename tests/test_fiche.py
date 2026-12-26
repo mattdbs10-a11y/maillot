@@ -87,7 +87,7 @@ class Fiches(unittest.TestCase):
             self.c.execute("DELETE FROM matchs WHERE date='2027-02-25'")
         r = {s["nom"]: s for s in F.mois(self.c, "J07", "2027-02", sortie=self.r / "s")["suivi"]}
         self.assertEqual((r["Récupérations"]["etat"], r["Récupérations"]["nb"]), ("en hausse", 3))
-        self.assertEqual(r["Ballons joués"]["etat"], "stable")
+        self.assertEqual(r["Actions et réceptions"]["etat"], "stable")
         self.assertIn("moins de 45 minutes", (self.r / "s/mois-2027-02.html").read_text(encoding="utf-8"))
 
     def test_mois_sans_match(self):

@@ -323,6 +323,7 @@ def donnees(x):
         lig.append(q)
     bandes = {"systeme": {e: v for e, v in x.series.get("systeme", {}).items()}, "possessions": [(p["debut"], p["fin"], p["equipe"]) for p in x.po], "score": getattr(x, "etats", [])}
     aller = {"perte": [[round(p["t"], 1), q] for q in EQ for p in x.pertes[q]], "cpa": [[e["t"], e["equipe"]] for e in x.ev if e["Q"].get("cpa")]}
+    st.couleurs(x.m)
     return {"titre": x.m.get("titre", ""), "eq": {e: x.m["equipes"][e]["nom"] for e in EQ}, "coul": st.COUL if isinstance(st.COUL, dict) else {"nous": "#c8372d", "adverse": "#2a78d6"}, "joueurs": [[e, j, r] for e, j, r in x.liste], "J": x.J, "E": E, "t": [round(float(x.t[i]), 2) for i in I],
             "poss": [{"nous": 1, "adverse": 2}.get(x.poss[i], 0) for i in I], "pos": pos, "vit": vit, "fant": fant, "ecart": ecart, "ball": [None if not np.isfinite(x.ball[i, 0]) else [int(round(10 * q)) for q in x.oriente("nous", i, x.ball[i])] for i in I], "lig": lig, "S": S, "G": grilles, "R": dict(Re), "N": dict(En),
             "D": [dict(d, options=[dict(o, p=round(o["p"], 3), valeur=round(o["valeur"], 4), gain=round(o["gain"], 4), danger=round(o["danger"], 4)) for o in d["options"]]) for d in x.D], "M": mes, "bandes": bandes, "aller": aller, "moments": [[m["t"], m["type"], m["detail"]] for m in x.moments],

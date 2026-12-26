@@ -97,6 +97,7 @@ def identites(dossier, numeros):
     exiger(all(i in J for i in v), "identifiant absent de mon-equipe.json : " + ", ".join(str(i) for i in v if i not in J))
     exiger(len(v) == len(set(v)), "un même joueur est relié à deux numéros dans ce match")
     couv = sum(b - a for a, b in m.get("evenements_couverts") or []) / 60
+    couv = m.get("duree_officielle_min") or couv
     trop = [k for k, t in m.get("minutes", {}).items() if couv and float(t) > couv + 1]
     exiger(not trop, f"minutes : {', '.join(trop)} dépasse(nt) les {couv:.0f} min codées. Indiquer les minutes jouées pendant la partie codée, sinon les valeurs pour 90 minutes sont fausses.")
     return q
