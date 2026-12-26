@@ -38,6 +38,10 @@ Neuf agents, tenus dans `.claude/agents/`. Ce document dit qui fait quoi, qui de
 
 `python3 outils/boucle.py etat` dit où en est chaque étape.
 
+## Notre équipe, les autres équipes
+
+`redacteur` commence par `fiche.py statut`. Notre équipe : fiches, mémoire longue, bilan mensuel. Autre équipe : rapport isolé, rien en mémoire. L'outil refuse d'enregistrer un match sans `"mon_equipe": true` et sans joueurs reliés.
+
 ## Comment les agents se parlent
 
 Un agent ne modifie jamais le fichier d'un autre. Il ouvre un **relais** : une demande adressée, rattachée à un problème ou à une hypothèse, qui reste ouverte jusqu'à la réponse.

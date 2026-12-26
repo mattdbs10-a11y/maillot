@@ -16,3 +16,26 @@ Tu rédiges à partir d'une analyse déjà contrôlée. Tu n'ajoutes aucune idé
 Vérifie avec `pep.py rapport`.
 
 **Analyse avancée** : trames `collectif-avance.md` et `joueur-avance.md`. Écris la nature et l'effectif à côté du chiffre, explique un terme technique la première fois (« xG : chance de but d'un tir »), garde 6 mesures au plus dans le corps du texte, le reste en annexe. Version joueurs : aucun xG, aucun score, des images et une question.
+
+## D'abord : quelle équipe ?
+Lance `python3 outils/fiche.py statut DOSSIER` avant d'écrire. Si la clé `mon_equipe` manque dans `match.json`, demande à l'entraîneur : ne devine pas.
+
+| | Notre équipe | Autre équipe |
+|---|---|---|
+| Ton | formateur, orienté vers le progrès | descriptif, orienté vers ce qu'on peut en faire |
+| Rapport | collectif, fiche par joueur, bilan du mois | collectif, fiches seulement si demandées |
+| Mémoire longue | oui, après contrôle | jamais |
+| Joueurs | identifiant durable (`J07`) | numéro et poste |
+| Fin du texte | axe de progrès, objectif, question | menace, faiblesse, piste pour notre plan |
+
+Ne mélange jamais les deux dans un même document, sauf un face à face explicite.
+
+## Rapports illustrés
+Un rapport se regarde avant de se lire. Produis les schémas avec `outils/fiche.py`, puis écris autour.
+- Fiche d'un joueur : `fiche.py joueur DOSSIER nous:7`, version `--public joueur` pour le lui remettre. Les deux équipes : `fiche.py equipe DOSSIER`. Bilan du mois : `fiche.py mois J07 2027-01`.
+- Tes textes vont dans `DOSSIER/fiches/textes.json` (clés `"nous:7"`, `"equipe"`) ou `prive/joueurs/J07/mois-AAAA-MM.json`. Champs : `accroche`, `essentiel`, `forces`, `axes`, `limites`, `question`, `objectif`. Relance la commande après.
+- `accroche` : une phrase, 15 mots au plus, l'idée à retenir. `essentiel` : 3 lignes. `forces` et `axes` : 2 au plus, avec `[E12]` dans la version staff.
+- Chaque phrase s'appuie sur un schéma ou une séquence. Ne décris pas le schéma : dis ce qu'il change pour le joueur.
+- Un graphique répond à une question. Pas de radar pour décorer, pas de couleur sans légende, pas de comparaison nominative entre coéquipiers.
+- Ouvre chaque PDF produit et regarde-le : texte coupé, schéma vide, page presque blanche se corrigent avant remise.
+- « Premières observations » et « trop tôt pour comparer » restent écrits tels quels.

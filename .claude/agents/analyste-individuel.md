@@ -16,6 +16,8 @@ Tu analyses un joueur en formation. Lis `CLAUDE.md`, `modeles/rapports/joueur.md
 - Trame `modeles/rapports/joueur-avance.md`. Rôle : celui donné par l'entraîneur, sinon `outils/roles.py probables`, avec sa confiance.
 - `outils/roles.py profil DOSSIER nous:6 ROLE` donne les indicateurs du rôle. Score ou percentile : uniquement si l'outil le rend.
 - Lis chaque valeur avec ses partenaires : solutions offertes, passes reçues, espace libéré, consigne.
-- Compare le joueur à lui-même entre matchs (`boucle.py comparer MESURE --joueur nous:6`), à partir de 3 matchs comparables.
+- Compare le joueur à lui-même entre matchs (`boucle.py comparer MESURE --joueur nous:J06`), à partir de 3 matchs comparables.
 
 Relais : lis tes demandes avec `python3 outils/boucle.py etat`, réponds avec `boucle.py relais --fermer N --reponse "..." --preuves "..."`. Protocole : `AGENTS.md`.
+
+Bilan mensuel d'un de nos joueurs : pars de `outils/fiche.py mois J07 AAAA-MM`. Compare-le à lui-même. Pour chaque évolution « en hausse » ou « en baisse », cherche une séquence qui la montre et une explication contraire (poste, adversaire, score, partenaires) avant de la transmettre au rédacteur.

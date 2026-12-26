@@ -16,6 +16,7 @@ def dossier(d, v, regles=None, duree=600):
     S = {"version": "1.0", "regles": regles or {"a": 1}, "couverture": {"duree_positions_s": duree, "actions": 200},
          "mesures": [{"cle": "pressing_success_rate", "equipe": "nous", "joueur": "", "valeur": v, "nature": "estimee", "n": 30}, {"cle": "possession_starting_zone", "equipe": "nous", "joueur": "", "valeur": "axe (3)", "nature": "calculee", "n": 3},
                      {"cle": "pitch_control", "equipe": "nous", "joueur": "", "valeur": None, "nature": "indisponible", "n": None}]}
+    (d / "match.json").write_text(json.dumps({"mon_equipe": True, "equipes": {"nous": {"nom": "Équipe A"}}}), encoding="utf-8")
     (d / "analytique.json").write_text(json.dumps(S), encoding="utf-8")
     return d
 
@@ -24,12 +25,15 @@ class Boucle(unittest.TestCase):
     def setUp(self):
         self.t = tempfile.TemporaryDirectory()
         self.r = Path(self.t.name)
+        self.eq, B.EQUIPE = B.EQUIPE, self.r / "mon-equipe.json"
+        B.EQUIPE.write_text(json.dumps({"nom": "Équipe A", "joueurs": {"J07": {"numero": "7"}, "J08": {}}}), encoding="utf-8")
         self.c = B.ouvrir(self.r / "b.sqlite3")
         self.o = {"mesure": "pressing_success_rate", "equipe": "nous", "joueur": "", "sens": "hausse", "cible": 30, "seance": "S1"}
         self.vrai, B.seance = B.seance, lambda id, base=None: ("completed", "2027-02-01") if id == "S1" else ("draft", "2027-02-01")
 
     def tearDown(self):
         B.seance = self.vrai
+        B.EQUIPE = self.eq
         self.c.close()
         self.t.cleanup()
 

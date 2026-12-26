@@ -14,7 +14,7 @@ Ouvre le dépôt dans Claude Code, puis :
 4. `/scouting`, `/plan-de-match` : préparer l'adversaire.
 5. `/joueur`, `/presentation-joueurs`, `/playlist` : accompagner les joueurs. `/habillage` : vidéo avec tracés en mouvement, sur demande (`modeles/habillage.md`). `/statistiques` : rapport chiffré des deux équipes et de chaque joueur (`modeles/statistiques.md`). `/analyse-avancee` : espaces, pressing, xG, réseau, décisions, rôles et terrain 2D interactif (`modeles/analytique.md`).
 6. `/seance`, `/microcycle`, `/adapter-seance`, `/debrief-seance`, `/memoire-seances`, `/diagramme-papier`, `/analyse-gps` : entraîner, avec le coach adjoint.
-7. `/bilan` : évolution sur plusieurs matchs. `/boucle` : du problème vu en match à la séance, puis au match suivant.
+7. `/bilan` : évolution sur plusieurs matchs. `/rapport` : rapport illustré, notre équipe ou une autre. `/bilan-mensuel` : évolution de nos joueurs. `/boucle` : du problème vu en match à la séance, puis au match suivant.
 8. `/direct` : pendant un match, décrire le problème (« ils sortent à trois, on ne les presse pas ») et recevoir une réponse de quatre lignes tirée de la mémoire tactique.
 
 Sur Mac : voir `modeles/installation-mac.md`. Avant de se fier aux comptages : `modeles/fiabilite.md`.

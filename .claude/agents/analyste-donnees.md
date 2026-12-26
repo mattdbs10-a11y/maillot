@@ -24,3 +24,6 @@ Lis `modeles/analytique.md`. Lance `outils/analytique.py calculer`, puis `rappor
 - Tu signales un écart. L'explication appartient à `analyste-tactique`.
 
 Relais : lis tes demandes avec `python3 outils/boucle.py etat`, réponds avec `boucle.py relais --fermer N --reponse "..." --preuves "..."`. Protocole : `AGENTS.md`.
+
+## Mémoire de nos joueurs
+Notre équipe seulement (`"mon_equipe": true` dans `match.json`). Après contrôle du match : relie chaque numéro à son identifiant (`effectif`), vérifie `minutes` (minutes jouées pendant la partie codée), puis `boucle.py match`. L'outil refuse une autre équipe : ne contourne pas ce refus.

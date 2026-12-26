@@ -19,7 +19,7 @@ Réponds en français, dans un langage professionnel, précis, opérationnel.
 
 Dans une session cloud, `prive/` disparaît avec la machine. La copie durable est le dossier Google Drive privé **« PEP Football Intelligence »**.
 
-- Début de travail : si `prive/` est vide, cherche ce dossier et rapatrie la dernière version de `modele-de-jeu` (vers `prive/referentiel/modele-de-jeu.md`), de `fiches-direct` et de `index` (vers `prive/memoire/fiches-direct.md` et `index.csv`), de `boucle` (vers `prive/memoire/boucle.sqlite3`), de `methodologie` (vers `prive/referentiel/methodologie.md`) et de `historique-seances` (vers `prive/seances/historique.sqlite3`), puis les matchs utiles.
+- Début de travail : si `prive/` est vide, cherche ce dossier et rapatrie la dernière version de `modele-de-jeu` (vers `prive/referentiel/modele-de-jeu.md`), de `fiches-direct` et de `index` (vers `prive/memoire/fiches-direct.md` et `index.csv`), de `mon-equipe` (vers `prive/referentiel/mon-equipe.json`), de `boucle` (vers `prive/memoire/boucle.sqlite3`), de `methodologie` (vers `prive/referentiel/methodologie.md`) et de `historique-seances` (vers `prive/seances/historique.sqlite3`), puis les matchs utiles.
 - Fin de travail : liste les fichiers à conserver et demande l'accord avant de les déposer sur Drive. Le connecteur ne modifie pas le contenu d'un fichier existant : dépose une nouvelle version numérotée et prends toujours la plus récente.
 
 ## Référentiel (ordre de priorité)
@@ -68,6 +68,10 @@ Toute analyse sert une boucle : 1. analyse du match, 2. extraction des données,
 - `boucle.py statuer` et `boucle.py ajuster` : seulement après la parole explicite de l'entraîneur.
 - Moins de 3 matchs comparables : pas de tendance. Une évolution après une séance ne prouve pas que la séance en est la cause.
 
+## Notre équipe et les autres
+
+Dans `match.json`, `"mon_equipe": true` ou `false` est obligatoire avant tout rapport ; ne le devine pas, demande. Notre effectif est dans `prive/referentiel/mon-equipe.json` (modèle `modeles/mon-equipe.json`) : un identifiant durable par joueur, car un numéro change. Seuls nos matchs entrent dans la mémoire longue et les bilans mensuels ; une autre équipe reste dans son dossier.
+
 ## Lecture du jeu
 
 Systémique, contextuelle, relationnelle, fondée sur le jeu de position et l'intelligence situationnelle (`TACTICAL_FRAMEWORK.md`). N'isole jamais l'individuel du collectif. Ne confonds jamais réussite technique et pertinence tactique, volume et qualité, corrélation et cause, possession et domination, intensité et efficacité tactique, résultat et qualité de la décision. À l'entraînement : priorité aux situations et aux jeux, alternance verticale.
@@ -114,6 +118,8 @@ L'entraîneur autorise le recours aux agents quand il lance une commande du tabl
 | `/statistiques` | rapport chiffré des deux équipes et de chaque joueur |
 | `/analyse-avancee` | mesures avancées, espaces, décisions, terrain 2D interactif |
 | `/boucle` | état de la boucle, problèmes, hypothèses, objectifs, progrès |
+| `/rapport` | rapport illustré ; sépare notre équipe des autres |
+| `/bilan-mensuel` | évolution de chacun de nos joueurs, mois par mois |
 | `/analyse-gps` | données physiques |
 | `/bilan` | évolution sur plusieurs matchs |
 | `/direct` | réponse immédiate à un problème pendant un match |
@@ -141,6 +147,7 @@ python3 outils/schema.py render SCHEMA.json SORTIE.svg
 python3 outils/habillage.py preparer|image|suivre|rendre DOSSIER
 python3 outils/statistiques.py nouveau|positions|calculer|rapport DOSSIER
 python3 outils/analytique.py calculer|rapport|rejeu DOSSIER
+python3 outils/fiche.py statut|joueur|equipe DOSSIER | mois J07 2027-01
 python3 outils/metriques.py chercher MOT | statut | documenter | verifier
 python3 outils/roles.py liste | probables DOSSIER | profil DOSSIER nous:6 ROLE
 python3 outils/boucle.py match|comparer|probleme|hypothese|relais|objectif|bilan|etat

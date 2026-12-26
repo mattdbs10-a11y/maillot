@@ -12,4 +12,6 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
 
 Ne publie jamais ce rapport sur le site du dépôt.
 
-**Données avancées.** Si `analytique.json` existe : `outils/roles.py profil`, trame `modeles/rapports/joueur-avance.md`. Objectif retenu avec l'entraîneur : `outils/boucle.py objectif ... --joueur nous:6`.
+**Données avancées.** Si `analytique.json` existe : `outils/roles.py profil`, trame `modeles/rapports/joueur-avance.md`. Objectif retenu avec l'entraîneur : `outils/boucle.py objectif ... --joueur nous:J06`.
+
+**Fiche illustrée.** `outils/fiche.py joueur DOSSIER nous:6`, textes par `redacteur` (`/rapport`). Évolution d'un de nos joueurs : `/bilan-mensuel`.

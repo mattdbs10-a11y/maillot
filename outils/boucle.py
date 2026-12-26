@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Mémoire longue et boucle d'amélioration continue. Base : prive/memoire/boucle.sqlite3 (jamais dans Git).
 
+Réservée à NOTRE équipe : le match doit porter "mon_equipe": true et relier chaque numéro à un joueur de mon-equipe.json
+("effectif": {"7": "J07", "14": null}). Le joueur garde le même identifiant même si son numéro change.
+
   match DOSSIER --id 2027-01-16-x --date 2027-01-16 --adversaire X [--competition C --saison S --score 2-1]
-  comparer MESURE [--joueur nous:6 --saison S --du DATE --au DATE]
+  comparer MESURE [--joueur nous:J06 --saison S --du DATE --au DATE]
   probleme "texte" --matchs ID,ID --preuves "O3,O7" [--principe P --priorite 1]
   hypothese PROBLEME "texte" [--contredit "autre explication"]
   relais --de AGENT --a AGENT --sur H3 "demande" | relais --fermer N --reponse "..." --preuves "O12"
   statuer H3 validee|invalidee|ouverte --par NOM --raison "..."     (parole de l'entraîneur)
-  objectif PROBLEME "texte" --mesure CLE --sens hausse|baisse [--cible N --joueur nous:6 --seance ID]
+  objectif PROBLEME "texte" --mesure CLE --sens hausse|baisse [--cible N --joueur nous:J06 --seance ID]
   bilan        évolution des mesures visées avant et après les séances réalisées
   etat         où en est la boucle
 """
@@ -22,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 RACINE = Path(__file__).resolve().parent.parent
 BASE = RACINE / "prive/memoire/boucle.sqlite3"
 SEANCES = RACINE / "prive/seances/historique.sqlite3"
+EQUIPE = RACINE / "prive/referentiel/mon-equipe.json"
 MINI = 3  # matchs comparables de chaque côté avant de parler d'évolution
 ETAPES = ["Analyse du match", "Extraction des données", "Analyse collective", "Analyse individuelle", "Identification des problèmes", "Hypothèses tactiques", "Vérification par la vidéo", "Hiérarchisation", "Transmission au coach adjoint", "Conception des séances",
           "Mise en place des situations et jeux", "Enregistrement des séances", "Analyse du match suivant", "Évaluation des progrès", "Ajustement des objectifs"]
@@ -63,10 +67,55 @@ def date(s):
         raise Erreur(f"date attendue AAAA-MM-JJ : {s!r}")
 
 
+def effectif():
+    exiger(EQUIPE.exists(), f"{EQUIPE.name} absent de prive/referentiel : l'entraîneur doit d'abord donner son équipe et ses joueurs")
+    q = json.loads(EQUIPE.read_text(encoding="utf-8"))
+    exiger(q.get("nom") and isinstance(q.get("joueurs"), dict), f"{EQUIPE.name} : clés attendues « nom » et « joueurs »")
+    return q
+
+
+def mon_equipe(dossier):
+    """Vrai si « nous » est l'équipe de l'entraîneur dans ce match. Jamais deviné : la clé est obligatoire."""
+    f = Path(dossier) / "match.json"
+    exiger(f.exists(), f"{f} absent")
+    m = json.loads(f.read_text(encoding="utf-8"))
+    exiger(isinstance(m.get("mon_equipe"), bool), 'match.json : ajouter "mon_equipe": true (notre équipe, côté « nous ») ou false (autre équipe)')
+    if m["mon_equipe"]:
+        n, nom = m["equipes"]["nous"]["nom"], effectif()["nom"]
+        exiger(n.strip().casefold() == nom.strip().casefold(), f"mon_equipe vaut true, mais « nous » s'appelle {n!r} et notre équipe {nom!r}")
+    return m["mon_equipe"]
+
+
+def identites(dossier, numeros):
+    """{numéro du match: identifiant durable, ou None si le joueur ne doit pas être suivi}."""
+    m, J = json.loads((Path(dossier) / "match.json").read_text(encoding="utf-8")), effectif()["joueurs"]
+    q = {str(k).split(":")[-1]: v for k, v in m.get("effectif", {}).items()}
+    absents = sorted(n for n in numeros if n not in q)
+    exiger(not absents, f"match.json, clé effectif : joueur(s) non relié(s) : {', '.join(absents)}. Écrire null pour ne pas suivre un joueur.")
+    v = [i for n, i in q.items() if i is not None]
+    exiger(all(i in J for i in v), "identifiant absent de mon-equipe.json : " + ", ".join(str(i) for i in v if i not in J))
+    exiger(len(v) == len(set(v)), "un même joueur est relié à deux numéros dans ce match")
+    couv = sum(b - a for a, b in m.get("evenements_couverts") or []) / 60
+    trop = [k for k, t in m.get("minutes", {}).items() if couv and float(t) > couv + 1]
+    exiger(not trop, f"minutes : {', '.join(trop)} dépasse(nt) les {couv:.0f} min codées. Indiquer les minutes jouées pendant la partie codée, sinon les valeurs pour 90 minutes sont fausses.")
+    return q
+
+
+def distinct(A, Z):
+    """1 ou -1 si la moyenne de Z s'écarte de celle de A plus que les variations d'un match à l'autre, sinon 0."""
+    m = lambda q: sum(q) / len(q)
+    d = m(Z) - m(A)
+    sig = (sum((x - m(q)) ** 2 for q in (A, Z) for x in q) / max(len(A) + len(Z) - 2, 1)) ** .5
+    return 0 if abs(d) <= 2 * sig * (1 / len(A) + 1 / len(Z)) ** .5 else 1 if d > 0 else -1
+
+
 def ajouter_match(c, dossier, id, quand, adversaire="", competition="", saison="", score=""):
     f = Path(dossier) / "analytique.json"
     exiger(f.exists(), f"{f} absent : lancer analytique.py calculer")
     S = json.loads(f.read_text(encoding="utf-8"))
+    exiger(mon_equipe(dossier), "match d'une autre équipe : il reste isolé et n'entre pas dans la mémoire de nos joueurs")
+    qui_est = identites(dossier, {o["joueur"] for o in S["mesures"] if o["equipe"] == "nous" and o["joueur"]})
+    nom = lambda o: qui_est[o["joueur"]] if o["equipe"] == "nous" and o["joueur"] else o["joueur"]
     quand = date(quand)
     if not saison:
         a = int(quand[:4]) - (quand[5:7] < "07")
@@ -75,7 +124,7 @@ def ajouter_match(c, dossier, id, quand, adversaire="", competition="", saison="
         c.execute("DELETE FROM matchs WHERE id=?", (id,))
         c.execute("DELETE FROM mesures WHERE match=?", (id,))
         c.execute("INSERT INTO matchs VALUES (?,?,?,?,?,?,?,?,?,?,?)", (id, quand, adversaire, competition, saison, score, S["couverture"]["duree_positions_s"], S["couverture"]["actions"], S["version"], json.dumps(S["regles"], sort_keys=True), jour()))
-        L = [(id, o["cle"], o["equipe"], o["joueur"], o["valeur"] if isinstance(o["valeur"], (int, float)) else None, o["valeur"] if isinstance(o["valeur"], str) else None, o["nature"], o["n"]) for o in S["mesures"] if o["valeur"] is not None]
+        L = [(id, o["cle"], o["equipe"], nom(o), o["valeur"] if isinstance(o["valeur"], (int, float)) else None, o["valeur"] if isinstance(o["valeur"], str) else None, o["nature"], o["n"]) for o in S["mesures"] if o["valeur"] is not None and nom(o) is not None]
         c.executemany("INSERT INTO mesures VALUES (?,?,?,?,?,?,?,?)", L)
     return len(L)
 
@@ -107,7 +156,7 @@ def ecarts(L):
 
 def qui(s):
     e, _, j = (s or "nous").partition(":")
-    exiger(e in ("nous", "adverse"), "joueur : écrire nous:6")
+    exiger(e in ("nous", "adverse"), "joueur : écrire nous:J06")
     return e, j
 
 
@@ -140,9 +189,8 @@ def evaluer(c, o, base=SEANCES):
     r = ecarts(A + B)
     if r:
         return "comparaison refusée : " + " ; ".join(r), m(A), m(B)
-    d = (m(B) - m(A)) * (1 if o["sens"] == "hausse" else -1)
-    sig = (sum((x["valeur"] - m(Z)) ** 2 for Z in (A, B) for x in Z) / max(len(A) + len(B) - 2, 1)) ** .5
-    if abs(d) <= sig * (1 / len(A) + 1 / len(B)) ** .5 * 2:
+    d = distinct([x["valeur"] for x in A], [x["valeur"] for x in B]) * (1 if o["sens"] == "hausse" else -1)
+    if not d:
         return "pas d'évolution distincte des variations d'un match à l'autre", m(A), m(B)
     t = "évolution dans le sens voulu" if d > 0 else "évolution dans le sens contraire"
     if d > 0 and o["cible"] is not None and (m(B) - o["cible"]) * (1 if o["sens"] == "hausse" else -1) >= 0:

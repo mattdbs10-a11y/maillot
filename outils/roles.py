@@ -4,7 +4,7 @@
   liste [FAMILLE]
   profil DOSSIER nous:6 ROLE      indicateurs du rôle, valeurs, poids, ce qui manque ; un score seulement s'il a un sens
   probables DOSSIER               famille de poste probable d'après la place moyenne, avec un niveau de confiance
-  similaires nous:6               joueurs au profil proche dans la mémoire longue
+  similaires nous:J06             joueurs au profil proche dans la mémoire longue
 """
 import argparse
 import json
@@ -133,7 +133,9 @@ def main(argv=None):
             S = json.loads((Path(a.dossier) / "analytique.json").read_text(encoding="utf-8"))
             e, j = a.joueur.split(":")
             ref = memoire(boucle.BASE)
-            R = profil(S["mesures"], e, j, a.role, [v for k, v in ref.items() if k != (e, j)], B)
+            m = json.loads((Path(a.dossier) / "match.json").read_text(encoding="utf-8"))
+            moi = {str(k).split(":")[-1]: v for k, v in m.get("effectif", {}).items()}.get(j, j)
+            R = profil(S["mesures"], e, j, a.role, [v for k, v in ref.items() if k != (e, moi)], B)
             print(f"{B['roles'][a.role]['nom']}, {a.joueur}")
             for x in sorted(R["indicateurs"], key=lambda x: -x["poids"]):
                 l = dico[x["cle"]]

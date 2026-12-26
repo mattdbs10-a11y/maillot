@@ -11,6 +11,9 @@ python3 outils/roles.py      liste | probables DOSSIER | profil DOSSIER nous:6 R
 python3 outils/boucle.py     etat
 ```
 
+## Fiches illustrées
+`outils/fiche.py joueur|equipe|mois` produit des pages PDF à schémas. Dans la fiche d'un match, le bord du cercle est la plus haute valeur de l'équipe ce jour-là, pas un percentile. Dans le bilan du mois, c'est le meilleur match du joueur lui-même. « Face à quel bloc » : bloc haut si le centre de l'équipe adverse est à 45 m ou plus de son but, bas sous 35 m, convention proposée à valider.
+
 ## Nature de chaque valeur
 
 | Nature | Sens | Comment l'écrire |
