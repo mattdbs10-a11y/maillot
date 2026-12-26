@@ -1,0 +1,35 @@
+{
+ "version": "1.0",
+ "attendu": 6,
+ "echelle_ecart_type": 2,
+ "minutes_min": 45,
+ "ballons_min": 20,
+ "part_min": 0.7,
+ "reference_interne_min": 20,
+ "preuves_min": 3,
+ "dimensions": {
+  "TPI": {"nom": "Technique", "indicateurs": {"passe_vs_attendu": 2, "pertes": 1, "passe_longue": 1, "dribbles": 1}},
+  "OII": {"nom": "Offensive", "indicateurs": {"xt": 1.5, "progressives": 1, "passes_avant_tir": 1, "xg": 1.5, "surface": 1, "decisif": 1}},
+  "DII": {"nom": "Défensive", "indicateurs": {"ballons_gagnes": 2, "degagements": 0.5, "fautes": 0.5}},
+  "CCI": {"nom": "Collective", "indicateurs": {"disponibilite": 1, "xt_recu": 1, "xg_chaine": 1}},
+  "API": {"nom": "Athlétique", "indicateurs": {"distance_min": 1, "haute_vitesse_min": 1, "sprints": 1}},
+  "TII": {"nom": "Tactique", "indicateurs": {"solution_offerte": 1, "equilibre": 1, "entre_lignes": 1}, "jugement": true},
+  "DQI": {"nom": "Décision", "indicateurs": {"ecart_meilleure_option": 1}, "jugement": true}
+ },
+ "exceptions": {
+  "GB": {"DII": {"arrets": 1, "buts_evites": 2}, "TPI": {"passe_vs_attendu": 2, "passe_longue": 1, "pertes": 1}, "OII": {"xt": 1, "progressives": 1}},
+  "DC": {"DII": {"ballons_gagnes": 2, "degagements": 1, "fautes": 0.5}, "OII": {"xt": 1.5, "progressives": 2, "passes_avant_tir": 0.5}},
+  "BU": {"OII": {"xt": 0.5, "progressives": 0.5, "passes_avant_tir": 1, "xg": 2.5, "surface": 1.5, "decisif": 1.5}}
+ },
+ "postes": {
+  "GB": {"nom": "Gardien", "poids": [25, 5, 50, 10, 0, 5, 5], "essentielles": ["TPI", "DII"]},
+  "DC": {"nom": "Défenseur central", "poids": [25, 10, 40, 10, 5, 5, 5], "essentielles": ["TPI", "OII", "DII"]},
+  "LAT": {"nom": "Latéral", "poids": [25, 20, 25, 10, 10, 5, 5], "essentielles": ["TPI", "OII", "DII"]},
+  "MDC": {"nom": "Milieu défensif", "poids": [30, 15, 25, 15, 5, 5, 5], "essentielles": ["TPI", "OII", "DII"]},
+  "MC": {"nom": "Milieu central", "poids": [30, 20, 15, 20, 5, 5, 5], "essentielles": ["TPI", "OII", "DII"]},
+  "MOC": {"nom": "Milieu offensif", "poids": [30, 35, 10, 10, 5, 5, 5], "essentielles": ["TPI", "OII", "DII"]},
+  "AIL": {"nom": "Ailier", "poids": [30, 35, 10, 10, 5, 5, 5], "essentielles": ["TPI", "OII", "DII"]},
+  "BU": {"nom": "Buteur", "poids": [25, 45, 5, 10, 5, 5, 5], "essentielles": ["TPI", "OII", "DII"]}
+ },
+ "mentions": [[9, "Exceptionnelle"], [8, "Excellente"], [7, "Bonne"], [6, "Satisfaisante"], [5, "Moyenne"], [4, "Insuffisante"], [0, "Très insuffisante"]]
+}

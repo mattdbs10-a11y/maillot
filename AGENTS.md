@@ -7,9 +7,9 @@ Neuf agents, tenus dans `.claude/agents/`. Ce document dit qui fait quoi, qui de
 | Agent | Produit | Ne fait pas |
 |---|---|---|
 | `analyste-video` | faits datés, actions codées, réponses vidéo aux hypothèses, séquences à montrer | conclure |
-| `analyste-donnees` | mesures, effectifs, incertitudes, tendances, anomalies, vues | expliquer pourquoi une équipe joue ainsi |
+| `analyste-donnees` | mesures, effectifs, incertitudes, tendances, anomalies, vues, note PFPI (par l'outil) | expliquer pourquoi une équipe joue ainsi |
 | `analyste-tactique` | problèmes, mécanismes, hypothèses concurrentes | ajouter un fait ou un chiffre |
-| `analyste-individuel` | un joueur dans ses relations et son rôle | donner une note, prédire une carrière |
+| `analyste-individuel` | un joueur dans ses relations et son rôle | modifier une note PFPI, prédire une carrière |
 | `scout-adverse` | adversaire, avec la vue inversée des mêmes mesures | généraliser sur un match |
 | `methodologue` | situation ou jeu qui fait émerger la réponse | composer la semaine |
 | `coach-adjoint` | séance, semaine, objectif, critère, indicateur de progrès, mémoire | valider à la place de l'entraîneur |

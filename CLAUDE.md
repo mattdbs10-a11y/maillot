@@ -72,6 +72,10 @@ Toute analyse sert une boucle : 1. analyse du match, 2. extraction des données,
 
 Dans `match.json`, `"mon_equipe": true` ou `false` est obligatoire avant tout rapport ; ne le devine pas, demande. Notre effectif est dans `prive/referentiel/mon-equipe.json` (modèle `modeles/mon-equipe.json`) : un identifiant durable par joueur, car un numéro change. Seuls nos matchs entrent dans la mémoire longue et les bilans mensuels ; une autre équipe reste dans son dossier.
 
+## Note individuelle : PFPI
+
+Indice de l'entraîneur, sur 10, pondéré selon le poste ; 6 = performance attendue. `outils/indice.py noter` la calcule, `modeles/pfpi.md` l'explique. Aucun agent n'écrit ni ne corrige une note à la main. Donnée absente : dimension non notée, poids réparti ; données essentielles insuffisantes : pas de note. Tactique et Décision peuvent être jugées, avec trois séquences au moins. Document du staff : pas de note remise à un joueur sans accord explicite. `indice.py calibrer` et toute modification de `modeles/pfpi.json` : seulement après la parole de l'entraîneur.
+
 ## Lecture du jeu
 
 Systémique, contextuelle, relationnelle, fondée sur le jeu de position et l'intelligence situationnelle (`TACTICAL_FRAMEWORK.md`). N'isole jamais l'individuel du collectif. Ne confonds jamais réussite technique et pertinence tactique, volume et qualité, corrélation et cause, possession et domination, intensité et efficacité tactique, résultat et qualité de la décision. À l'entraînement : priorité aux situations et aux jeux, alternance verticale.
@@ -148,6 +152,7 @@ python3 outils/habillage.py preparer|image|suivre|rendre DOSSIER
 python3 outils/statistiques.py nouveau|positions|calculer|rapport DOSSIER
 python3 outils/analytique.py calculer|rapport|rejeu DOSSIER
 python3 outils/fiche.py statut|joueur|equipe DOSSIER | mois J07 2027-01
+python3 outils/indice.py noter DOSSIER [nous:7] | calibrer --par "Nom"
 python3 outils/metriques.py chercher MOT | statut | documenter | verifier
 python3 outils/roles.py liste | probables DOSSIER | profil DOSSIER nous:6 ROLE
 python3 outils/boucle.py match|comparer|probleme|hypothese|relais|objectif|bilan|etat

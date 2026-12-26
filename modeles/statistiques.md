@@ -27,6 +27,7 @@ Sans la seconde, les mesures de position sont « non mesurables ». Sans la prem
 - Hauteur : distance à son propre but. Bloc : moyenne des joueurs de champ, avec au moins 8 joueurs suivis.
 - Hauteur de possession : point de départ des passes, centres et tirs.
 - Sprint : au moins 25 km/h pendant 1 s.
+- Ballon gagné : une seule ligne par ballon. Passe adverse coupée : `interception`. Ballon pris dans les pieds : `tacle`. Autre ballon récupéré : `recuperation`. Deux lignes pour un même ballon gonflent la note défensive.
 - Duel : deux adversaires au contact, ballon jouable par les deux. Une pression sans contact n'en est pas un. Gagné : le joueur garde ou prend le ballon, ou son équipe en a le contrôle juste après. Définition proposée, à valider par l'entraîneur.
 - Perte : l'adversaire prend un contrôle établi. Un ballon simplement disputé n'est pas une perte.
 - Possession : elle dure jusqu'au contact adverse, passe ratée comprise.

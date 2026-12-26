@@ -33,7 +33,7 @@ Une caméra qui suit le ballon ne montre pas toujours les 22 joueurs. Les mesure
 
 **`mesures_annotees.csv`** (`cle,equipe,joueur,valeur,n,note`) : uniquement les mesures de statut « annotation » du dictionnaire. `n` est le nombre de séquences vues ; `note` cite les preuves.
 
-**`match.json`**, clés facultatives : `gardiens` (`["nous:1"]`), `minutes` (`{"nous:7": 90}`, minutes jouées pendant la partie codée du match), `roles` (`{"nous:6": "holding_midfielder"}`), `analytique` (seuils propres au match).
+**`match.json`**, clés facultatives : `postes` (`{"nous:7": "AIL"}`, pour le PFPI : GB, DC, LAT, MDC, MC, MOC, AIL, BU), `gardiens` (`["nous:1"]`), `minutes` (`{"nous:7": 90}`, minutes jouées pendant la partie codée du match), `roles` (`{"nous:6": "holding_midfielder"}`), `analytique` (seuils propres au match).
 
 **Notre équipe** : `mon_equipe` (`true` ou `false`) et `effectif` (`{"7": "J07", "14": null}`, `null` pour un joueur non suivi) dans `match.json` ; liste des joueurs dans `prive/referentiel/mon-equipe.json`, modèle `modeles/mon-equipe.json`. Sans ces clés, le match n'entre pas dans la mémoire des joueurs.
 

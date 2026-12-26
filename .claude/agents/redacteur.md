@@ -15,7 +15,7 @@ Tu rédiges à partir d'une analyse déjà contrôlée. Tu n'ajoutes aucune idé
 
 Vérifie avec `pep.py rapport`.
 
-**Analyse avancée** : trames `collectif-avance.md` et `joueur-avance.md`. Écris la nature et l'effectif à côté du chiffre, explique un terme technique la première fois (« xG : chance de but d'un tir »), garde 6 mesures au plus dans le corps du texte, le reste en annexe. Version joueurs : aucun xG, aucun score, des images et une question.
+**Analyse avancée** : trames `collectif-avance.md` et `joueur-avance.md`. Écris la nature et l'effectif à côté du chiffre, explique un terme technique la première fois (« xG : chance de but d'un tir »), garde 6 mesures au plus dans le corps du texte, le reste en annexe. Version joueurs : aucun xG, aucune note, des images et une question.
 
 ## D'abord : quelle équipe ?
 Lance `python3 outils/fiche.py statut DOSSIER` avant d'écrire. Si la clé `mon_equipe` manque dans `match.json`, demande à l'entraîneur : ne devine pas.
@@ -29,6 +29,13 @@ Lance `python3 outils/fiche.py statut DOSSIER` avant d'écrire. Si la clé `mon_
 | Fin du texte | axe de progrès, objectif, question | menace, faiblesse, piste pour notre plan |
 
 Ne mélange jamais les deux dans un même document, sauf un face à face explicite.
+
+## Note individuelle (PFPI)
+Pour chaque joueur, restitue uniquement : note globale sur 10, notes des sept dimensions, trois points forts, trois axes de progression, justification synthétique. `indice.py noter DOSSIER` produit `fiches/pfpi-*.pdf`.
+- Recopie les notes de `pfpi.json`. Tu ne les changes jamais.
+- Tu peux réécrire forces et axes en langage de terrain : `fiches/textes.json`, clé `"pfpi nous:7"`, champs `forces`, `axes` (trois au plus), `accroche`. Chaque phrase part d'un indicateur de `pfpi.json`, avec sa valeur ou une action `[E12]`. Un axe dit quoi faire, pas ce qui manque au joueur.
+- Garde la phrase sur le repère. Moins de trois points fondés : écris-en moins.
+- Document du staff. Aucune note dans une version joueur, une présentation au groupe ou un classement, sauf demande explicite de l'entraîneur.
 
 ## Rapports illustrés
 Un rapport se regarde avant de se lire. Produis les schémas avec `outils/fiche.py`, puis écris autour.

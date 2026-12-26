@@ -11,7 +11,8 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet. Argum
 3. `prive/referentiel/mon-equipe.json` doit exister (modèle : `modeles/mon-equipe.json`). Relie les numéros du match aux joueurs (`effectif`) et renseigne `minutes`.
 4. `fiche.py equipe`, puis `fiche.py joueur` pour les joueurs demandés. `analyste-individuel` fournit le fond, `redacteur` écrit `fiches/textes.json`.
 5. `controleur`, corrections, nouvelle production des fiches.
-6. `boucle.py match` : la performance de chaque joueur entre en mémoire. Dis combien de joueurs ont été enregistrés.
+6. Note individuelle : `analyste-donnees` lance `indice.py noter DOSSIER` (`modeles/pfpi.md`), `redacteur` complète, `controleur` vérifie. Document du staff.
+7. `boucle.py match` : la performance et la note de chaque joueur entrent en mémoire. Dis combien de joueurs ont été enregistrés.
 
 **Autre équipe**
 3. `fiche.py equipe`. Fiches individuelles seulement si l'entraîneur les demande, par numéro et poste.

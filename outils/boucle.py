@@ -48,6 +48,7 @@ def ouvrir(p):
     c.executescript("""PRAGMA foreign_keys=ON;
     CREATE TABLE IF NOT EXISTS matchs(id TEXT PRIMARY KEY, date TEXT NOT NULL, adversaire TEXT, competition TEXT, saison TEXT, score TEXT, duree_s REAL, actions INTEGER, version TEXT, regles TEXT, ajoute TEXT);
     CREATE TABLE IF NOT EXISTS mesures(match TEXT REFERENCES matchs(id) ON DELETE CASCADE, cle TEXT, equipe TEXT, joueur TEXT, valeur REAL, texte TEXT, nature TEXT, n INTEGER, PRIMARY KEY(match,cle,equipe,joueur));
+    CREATE TABLE IF NOT EXISTS postes(match TEXT REFERENCES matchs(id) ON DELETE CASCADE, joueur TEXT, poste TEXT, duree REAL, repere TEXT, PRIMARY KEY(match,joueur));
     CREATE TABLE IF NOT EXISTS problemes(id INTEGER PRIMARY KEY, texte TEXT, matchs TEXT, preuves TEXT, principe TEXT, priorite INTEGER, statut TEXT DEFAULT 'ouvert', cree TEXT);
     CREATE TABLE IF NOT EXISTS hypotheses(id INTEGER PRIMARY KEY, probleme INTEGER REFERENCES problemes(id), texte TEXT, contredit TEXT, statut TEXT DEFAULT 'ouverte', par TEXT, raison TEXT, cree TEXT, statue TEXT);
     CREATE TABLE IF NOT EXISTS objectifs(id INTEGER PRIMARY KEY, probleme INTEGER REFERENCES problemes(id), texte TEXT, mesure TEXT, sens TEXT, cible REAL, equipe TEXT, joueur TEXT, seance TEXT, statut TEXT DEFAULT 'en cours', cree TEXT);
@@ -116,6 +117,15 @@ def ajouter_match(c, dossier, id, quand, adversaire="", competition="", saison="
     exiger(mon_equipe(dossier), "match d'une autre équipe : il reste isolé et n'entre pas dans la mémoire de nos joueurs")
     qui_est = identites(dossier, {o["joueur"] for o in S["mesures"] if o["equipe"] == "nous" and o["joueur"]})
     nom = lambda o: qui_est[o["joueur"]] if o["equipe"] == "nous" and o["joueur"] else o["joueur"]
+    import indice
+    m = json.loads((Path(dossier) / "match.json").read_text(encoding="utf-8"))
+    postes, duree = {j: indice.poste_de(m, "nous", j) for j in qui_est if qui_est[j]}, sum(b - a for a, b in m.get("evenements_couverts") or []) / 60
+    notes = Path(dossier) / "pfpi.json"
+    P = json.loads(notes.read_text(encoding="utf-8")) if notes.exists() else {}
+    exiger(not P or P["empreinte"] == indice.empreinte(dossier), "pfpi.json ne correspond plus aux données du match : relancer indice.py noter")
+    for j, p in postes.items():
+        o = P.get("joueurs", {}).get(f"nous:{j}")
+        exiger(not o or o["poste"] == p, f"le poste de {j} a changé depuis la note : relancer indice.py noter")
     quand = date(quand)
     if not saison:
         a = int(quand[:4]) - (quand[5:7] < "07")
@@ -123,9 +133,15 @@ def ajouter_match(c, dossier, id, quand, adversaire="", competition="", saison="
     with c:
         c.execute("DELETE FROM matchs WHERE id=?", (id,))
         c.execute("DELETE FROM mesures WHERE match=?", (id,))
+        c.execute("DELETE FROM postes WHERE match=?", (id,))
         c.execute("INSERT INTO matchs VALUES (?,?,?,?,?,?,?,?,?,?,?)", (id, quand, adversaire, competition, saison, score, S["couverture"]["duree_positions_s"], S["couverture"]["actions"], S["version"], json.dumps(S["regles"], sort_keys=True), jour()))
         L = [(id, o["cle"], o["equipe"], nom(o), o["valeur"] if isinstance(o["valeur"], (int, float)) else None, o["valeur"] if isinstance(o["valeur"], str) else None, o["nature"], o["n"]) for o in S["mesures"] if o["valeur"] is not None and nom(o) is not None]
+        for k, o in P.get("joueurs", {}).items():
+            e, j = k.split(":")
+            if e == "nous" and qui_est.get(j) and o["note"] is not None:
+                L += [(id, "pfpi", e, qui_est[j], o["note"], None, "modele", None)] + [(id, f"pfpi_{d.lower()}", e, qui_est[j], q["note"], None, "modele", None) for d, q in o["dimensions"].items() if q["note"] is not None]
         c.executemany("INSERT INTO mesures VALUES (?,?,?,?,?,?,?,?)", L)
+        c.executemany("INSERT INTO postes VALUES (?,?,?,?,?)", [(id, qui_est[j], p, duree, P.get("joueurs", {}).get(f"nous:{j}", {}).get("repere")) for j, p in postes.items()])
     return len(L)
 
 

@@ -25,5 +25,13 @@ Lis `modeles/analytique.md`. Lance `outils/analytique.py calculer`, puis `rappor
 
 Relais : lis tes demandes avec `python3 outils/boucle.py etat`, réponds avec `boucle.py relais --fermer N --reponse "..." --preuves "..."`. Protocole : `AGENTS.md`.
 
+## Note individuelle (PFPI)
+Notre équipe, après contrôle des données. Règles et limites : `modeles/pfpi.md`.
+1. Vérifie `postes` (ou `mon-equipe.json`), `minutes`, et qu'un ballon gagné n'est codé qu'une fois.
+2. `python3 outils/indice.py noter DOSSIER`. La note vient de l'outil : ne la calcule pas, ne l'arrondis pas, ne la corrige pas.
+3. Un « pas de note » reste tel quel : dis quelle donnée manque. Une dimension vide n'est ni zéro ni 6.
+4. Une note surprenante se vérifie dans `evenements.csv` et en vidéo. Signale ce que les statistiques ne voient pas : placement, couverture, consigne, adversaire.
+5. Ne compare pas deux notes dont le repère diffère, ni deux postes comme un classement.
+
 ## Mémoire de nos joueurs
 Notre équipe seulement (`"mon_equipe": true` dans `match.json`). Après contrôle du match : relie chaque numéro à son identifiant (`effectif`), vérifie `minutes` (minutes jouées pendant la partie codée), puis `boucle.py match`. L'outil refuse une autre équipe : ne contourne pas ce refus.

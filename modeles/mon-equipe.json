@@ -2,7 +2,7 @@
  "nom": "Nom exact de notre équipe, comme dans match.json",
  "couleur": "#1f4f8f",
  "joueurs": {
-  "J01": {"nom": "", "numero": "1", "poste": "Gardien"},
-  "J07": {"nom": "", "numero": "7", "poste": "Milieu"}
+  "J01": {"nom": "", "numero": "1", "poste": "GB"},
+  "J07": {"nom": "", "numero": "7", "poste": "MC"}
  }
 }

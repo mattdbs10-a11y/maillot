@@ -252,6 +252,8 @@ def lire_mois(c, id, mois):
         mn = m.get("minutes_played")
         r = "minutes jouées non renseignées" if not mn else "moins de 45 minutes codées" if mn < 45 else "règles ou version de calcul différentes" if (q["regles"], q["version"]) != (ref["regles"], ref["version"]) else ""
         o = {"id": q["id"], "date": q["date"], "adversaire": q["adversaire"] or "", "score": q["score"] or "", "minutes": mn, "mois": q["date"][:7] == mois, "ecarte": r}
+        z = c.execute("SELECT repere FROM postes WHERE match=? AND joueur=?", (q["id"], id)).fetchone()
+        o["pfpi"], o["repere"] = m.get("pfpi"), z["repere"] if z else None
         o["v"] = [None if r else valeur(m, mode, ks, mn) for _, mode, ks, _ in SUIVI]
         (ecartes if r else out).append(o)
     return out, ecartes
@@ -278,6 +280,14 @@ def mois(c, id, m, public="staff", sortie=None):
         t, g = verdict(a, b, sens)
         S.append({"nom": nom, "mode": mode, "points": P, "avant": moy(a), "mois": moy(b), "etat": t if b else "non mesuré ce mois-ci", "sens": g, "na": len(a), "nb": len(b), "max": max([p[1] for p in P], default=0)})
     F = {"suivi": S, "polaire": [{"nom": s["nom"], "fam": f, "val": None if s["mois"] is None else nb(s["mois"]), "q": None if s["mois"] is None or s["max"] <= 0 else 100 * s["mois"] / s["max"]} for s, f in zip(S, ["Avec ballon", "Avec ballon", "Progression", "Progression", "Défense", None, "Défense", "Attaque", None]) if f]}
+    N = [q for q in R if q["pfpi"] is not None]
+    if N and public == "staff":  # la note reste au staff ; seules les notes calculées avec le même repère se comparent
+        N = [q for q in N if q["repere"] == N[-1]["repere"]]
+        a, b = [q["pfpi"] for q in N if not q["mois"]], [q["pfpi"] for q in N if q["mois"]]
+        t, g = verdict(a, b, 1)
+        if g and abs(moy(b) - moy(a)) < 1:  # deux moyennes de trois matchs diffèrent d'environ un point par le seul hasard
+            t, g = "écart sous un point", 0
+        F["suivi"] = [{"nom": "PFPI, note sur 10", "mode": "brut", "points": [[q["date"], q["pfpi"], q["mois"], q["adversaire"]] for q in N], "avant": moy(a), "mois": moy(b), "etat": t if b else "pas de note ce mois-ci", "sens": g, "na": len(a), "nb": len(b), "max": 10}] + S
     a, k = m.split("-")
     dossier = Path(sortie) if sortie else RACINE / "prive/joueurs" / id
     T = textes(dossier / f"mois-{m}.json")

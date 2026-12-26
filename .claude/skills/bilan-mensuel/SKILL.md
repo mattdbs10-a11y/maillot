@@ -12,4 +12,6 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet. Rése
 6. `controleur` ouvre chaque PDF. Corrige.
 7. Remets à l'entraîneur. Rien n'est envoyé aux joueurs ou aux parents sans son accord. Propose le dépôt sur Drive.
 
+La version staff montre la note PFPI de chaque match, seulement entre matchs notés avec le même repère. La version joueur ne la montre pas.
+
 Moins de 3 matchs comparables ce mois-ci ou avant : le bilan décrit, il ne parle pas d'évolution.

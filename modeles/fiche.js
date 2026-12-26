@@ -60,6 +60,10 @@ const C = {
   places(e) { return `<p>${esc(D.eq[e])}</p>` + T.moyennes({}, e, "").replace(/^<p>.*?<\/p>/, ""); },
   lignes(e) { return `<p>${esc(D.eq[e])}</p>` + T.actions({ f: "casse reussi" }, e, "").replace(/^<p>.*?<\/p>/, ""); },
   reseaux(e) { return `<p>${esc(D.eq[e])}</p>` + T.reseau({}, e, "").replace(/^<p>(\d+ passes).*?<\/p>/, "<p>$1</p>"); },
+  indice() {
+    const L = F.indice, h = 17, x0 = 74, w = 112, x = v => x0 + w * v / 10;
+    return `<svg viewBox="0 0 210 ${L.length * h + 4}" role="img" aria-label="Notes des sept dimensions">` + L.map(([n, v, p], i) => { const y = i * h + 3; return `<text x="0" y="${y + 6}" font-size="7.2" font-weight="650" fill="${G.encre}">${esc(n)}</text><text x="0" y="${y + 12.5}" font-size="5.4" fill="${G.gris}">poids ${p} %</text><rect x="${x0}" y="${y + 1}" width="${w}" height="7" rx="2" fill="#f0f2f5"/>` + (v == null ? `<text x="${x0 + 3}" y="${y + 6.6}" font-size="5.6" fill="${G.gris}">non mesurée, sans effet sur la note</text>` : `<rect x="${x0}" y="${y + 1}" width="${Math.max(1, w * v / 10)}" height="7" rx="2" fill="${p ? "var(--c)" : "#b9c1cb"}"/><text x="${x0 + w + 4}" y="${y + 7}" font-size="8" font-weight="700" fill="${G.encre}">${v.toFixed(1).replace(".", ",")}</text>`); }).join("") + `<line x1="${x(6)}" x2="${x(6)}" y1="1" y2="${L.length * h - 4}" stroke="${G.encre}" stroke-width=".8"/></svg>`;
+  },
   suivi() {
     return F.suivi.map(s => {
       const P = s.points, c = s.sens > 0 ? "#1f7a4f" : s.sens < 0 ? "#a8501c" : G.gris, t = `<h2>${esc(s.nom)}</h2>`; if (!P.length) return `<div class=fig>${t}${vide("Non mesuré")}</div>`;
