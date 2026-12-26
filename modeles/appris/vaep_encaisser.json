@@ -1,0 +1,216 @@
+{
+ "modele": "vaep_encaisser",
+ "version": "1.0",
+ "source": "StatsBomb Open Data (github.com/statsbomb/open-data), usage non commercial. Coefficients agrégés, aucune donnée brute.",
+ "type": "régression logistique",
+ "variables": [
+  "x",
+  "x2",
+  "ecart_axe",
+  "distance_but",
+  "angle",
+  "pression",
+  "avance_action_precedente",
+  "vitesse_du_jeu",
+  "meme_equipe_avant"
+ ],
+ "constante": -6.726138946345277,
+ "poids": [
+  -0.402896,
+  0.325166,
+  -0.083176,
+  0.280842,
+  0.044368,
+  0.311678,
+  0.01479,
+  -0.024544,
+  -0.081089
+ ],
+ "moyenne": [
+  51.984697,
+  32.632003,
+  17.855233,
+  57.949797,
+  0.123907,
+  0.252662,
+  1.284872,
+  0.791231,
+  0.906317
+ ],
+ "ecart": [
+  23.68104,
+  25.600101,
+  9.867532,
+  20.722273,
+  0.055927,
+  0.434539,
+  11.535045,
+  5.730355,
+  0.291387
+ ],
+ "appris_sur": {
+  "n": 828463,
+  "taux": 0.0014
+ },
+ "evaluation": {
+  "championnats, matchs non vus": {
+   "n": 138428,
+   "taux_reel": 0.0015,
+   "prediction_moyenne": 0.0014,
+   "auc": 0.612,
+   "brier": 0.0015,
+   "brier_sans_modele": 0.0015,
+   "log_loss": 0.0113,
+   "log_loss_sans_modele": 0.0114,
+   "calibration": [
+    [
+     0.0006,
+     0.0009
+    ],
+    [
+     0.0007,
+     0.0009
+    ],
+    [
+     0.0008,
+     0.0011
+    ],
+    [
+     0.0009,
+     0.0011
+    ],
+    [
+     0.0011,
+     0.0017
+    ],
+    [
+     0.0012,
+     0.0011
+    ],
+    [
+     0.0014,
+     0.0013
+    ],
+    [
+     0.0016,
+     0.0017
+    ],
+    [
+     0.0021,
+     0.0023
+    ],
+    [
+     0.0032,
+     0.0031
+    ]
+   ]
+  },
+  "Coupe du monde H 2022": {
+   "n": 123636,
+   "taux_reel": 0.0011,
+   "prediction_moyenne": 0.0013,
+   "auc": 0.655,
+   "brier": 0.0011,
+   "brier_sans_modele": 0.0011,
+   "log_loss": 0.0082,
+   "log_loss_sans_modele": 0.0085,
+   "calibration": [
+    [
+     0.0006,
+     0.0003
+    ],
+    [
+     0.0007,
+     0.0007
+    ],
+    [
+     0.0008,
+     0.0007
+    ],
+    [
+     0.0009,
+     0.0011
+    ],
+    [
+     0.001,
+     0.0006
+    ],
+    [
+     0.0012,
+     0.0008
+    ],
+    [
+     0.0014,
+     0.0003
+    ],
+    [
+     0.0016,
+     0.0017
+    ],
+    [
+     0.002,
+     0.0012
+    ],
+    [
+     0.0031,
+     0.0032
+    ]
+   ]
+  },
+  "Coupe du monde F 2023": {
+   "n": 66241,
+   "taux_reel": 0.001,
+   "prediction_moyenne": 0.0014,
+   "auc": 0.631,
+   "brier": 0.001,
+   "brier_sans_modele": 0.001,
+   "log_loss": 0.0077,
+   "log_loss_sans_modele": 0.0078,
+   "calibration": [
+    [
+     0.0006,
+     0.0
+    ],
+    [
+     0.0007,
+     0.0006
+    ],
+    [
+     0.0008,
+     0.0012
+    ],
+    [
+     0.001,
+     0.0011
+    ],
+    [
+     0.0012,
+     0.0011
+    ],
+    [
+     0.0013,
+     0.0003
+    ],
+    [
+     0.0015,
+     0.0003
+    ],
+    [
+     0.0017,
+     0.0014
+    ],
+    [
+     0.0022,
+     0.0015
+    ],
+    [
+     0.0033,
+     0.0024
+    ]
+   ]
+  }
+ },
+ "horizon": "10 actions",
+ "matchs_appris": 480,
+ "competitions": "Liga, Premier League, Serie A, Ligue 1, 2015-2016, hommes, professionnels"
+}

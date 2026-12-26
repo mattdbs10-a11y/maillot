@@ -17,3 +17,5 @@ Pour chaque situation :
 Vérifie la logique interne : qui est en supériorité, la règle peut-elle être contournée, l'espace reproduit-il le problème ? Charge adaptée à l'âge ; sans donnée de charge, dis-le. Écris dans `seances/`, selon `modeles/rapports/seance.md`.
 
 Tu conçois des situations. La séance complète, la semaine et l'historique reviennent à `coach-adjoint`.
+
+Quand le problème vient de la boucle, reprends son numéro, son hypothèse et l'explication contraire : la situation doit rester utile si l'hypothèse est fausse. Propose une mesure de match qui montrerait le transfert.

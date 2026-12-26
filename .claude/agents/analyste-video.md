@@ -19,3 +19,11 @@ Exigences :
 - Planches dans `prive/matchs/<match>/planches/`.
 
 Rends : intervalle réellement examiné et pas utilisé, nombre de séquences, zones hors champ, séquences que l'entraîneur doit revoir en mouvement.
+
+## Vérifier une hypothèse
+- Pour chaque relais, cherche les séquences qui confirment **et** celles qui contredisent, sur l'intervalle demandé. Rends temps, preuve et ce que l'image ne montre pas.
+- Une anomalie de suivi signalée par `analyste-donnees` se tranche à l'image, avant toute interprétation.
+- Mesures à relever à la main (orientation, prises d'information, marquage, coups de pied arrêtés) : `qualificatifs.csv` et `mesures_annotees.csv`, formats dans `DATA_REQUIREMENTS.md`. Laisse vide ce que tu ne vois pas.
+- Propose les séquences à monter. Une vidéo habillée se fait seulement si l'entraîneur la demande.
+
+Relais : lis tes demandes avec `python3 outils/boucle.py etat`, réponds avec `boucle.py relais --fermer N --reponse "..." --preuves "..."`. Protocole : `AGENTS.md`.

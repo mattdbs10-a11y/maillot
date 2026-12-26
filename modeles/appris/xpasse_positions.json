@@ -1,0 +1,124 @@
+{
+ "modele": "xpasse_positions",
+ "version": "1.0",
+ "source": "StatsBomb Open Data (github.com/statsbomb/open-data), usage non commercial. Coefficients agrégés, aucune donnée brute.",
+ "type": "régression logistique",
+ "variables": [
+  "longueur",
+  "longueur2",
+  "vers_l_avant",
+  "depart_x",
+  "arrivee_x",
+  "arrivee_x2",
+  "ecart_axe_arrivee",
+  "arrivee_dans_surface",
+  "adversaires_sur_la_ligne",
+  "marge_sur_la_ligne",
+  "adversaire_du_receveur",
+  "adversaire_du_passeur"
+ ],
+ "constante": 3.4756464653655232,
+ "poids": [
+  0.641421,
+  -0.871679,
+  -0.061395,
+  1.588637,
+  -0.509832,
+  -1.217837,
+  -0.029296,
+  -0.175934,
+  -0.166114,
+  -0.014049,
+  1.063794,
+  0.782388
+ ],
+ "moyenne": [
+  14.311477,
+  2.609949,
+  0.086845,
+  55.056541,
+  56.391245,
+  36.615078,
+  17.326796,
+  0.041364,
+  0.240843,
+  3.922289,
+  7.73784,
+  4.220402
+ ],
+ "ecart": [
+  7.4951,
+  2.879663,
+  0.666206,
+  20.662162,
+  21.943914,
+  24.868012,
+  9.616253,
+  0.199131,
+  0.488022,
+  3.806379,
+  2.718929,
+  2.735935
+ ],
+ "appris_sur": {
+  "n": 72188,
+  "taux": 0.8991
+ },
+ "evaluation": {
+  "Euro H 2021, matchs non vus": {
+   "n": 17831,
+   "taux_reel": 0.8936,
+   "prediction_moyenne": 0.8935,
+   "auc": 0.896,
+   "brier": 0.066,
+   "brier_sans_modele": 0.0951,
+   "log_loss": 0.2214,
+   "log_loss_sans_modele": 0.3392,
+   "calibration": [
+    [
+     0.4399,
+     0.4383
+    ],
+    [
+     0.7584,
+     0.7807
+    ],
+    [
+     0.8804,
+     0.8766
+    ],
+    [
+     0.9359,
+     0.926
+    ],
+    [
+     0.9644,
+     0.9462
+    ],
+    [
+     0.9804,
+     0.986
+    ],
+    [
+     0.9889,
+     0.9888
+    ],
+    [
+     0.9933,
+     0.9966
+    ],
+    [
+     0.996,
+     0.9972
+    ],
+    [
+     0.998,
+     0.9994
+    ]
+   ]
+  }
+ },
+ "note": "Passes à terre ou à mi-hauteur, au moins 6 adversaires visibles",
+ "matchs_appris": 115,
+ "competitions": "Coupe du monde 2022 et Euro 2024, hommes, positions StatsBomb 360"
+}

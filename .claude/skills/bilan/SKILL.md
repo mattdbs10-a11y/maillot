@@ -9,3 +9,5 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
 3. `analyste-tactique` : ce qui s'installe, ce qui recule, ce qui dépend de l'adversaire. Relie aux séances réalisées sans affirmer de cause.
 4. Confronte aux hypothèses des analyses passées : lesquelles étaient fausses ?
 5. Trame `modeles/rapports/bilan.md`, `controleur`, `redacteur`. Termine par une décision proposée pour le cycle suivant.
+
+**Boucle.** `outils/boucle.py bilan` donne l'évolution des mesures visées avant et après les séances réalisées ; `boucle.py comparer MESURE` suit une mesure. Reprends les refus tels quels. Demande à l'entraîneur de statuer sur les hypothèses et les objectifs, puis inscris sa réponse.

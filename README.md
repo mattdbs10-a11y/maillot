@@ -12,9 +12,9 @@ Ouvre le dépôt dans Claude Code, puis :
 2. `/analyse-match` : avec une vidéo et la fiche du match.
 3. `/analyse-relance`, `/analyse-pressing`, `/analyse-transitions` : un thème précis.
 4. `/scouting`, `/plan-de-match` : préparer l'adversaire.
-5. `/joueur`, `/presentation-joueurs`, `/playlist` : accompagner les joueurs. `/habillage` : vidéo avec tracés en mouvement, sur demande (`modeles/habillage.md`). `/statistiques` : rapport chiffré des deux équipes et de chaque joueur (`modeles/statistiques.md`).
+5. `/joueur`, `/presentation-joueurs`, `/playlist` : accompagner les joueurs. `/habillage` : vidéo avec tracés en mouvement, sur demande (`modeles/habillage.md`). `/statistiques` : rapport chiffré des deux équipes et de chaque joueur (`modeles/statistiques.md`). `/analyse-avancee` : espaces, pressing, xG, réseau, décisions, rôles et terrain 2D interactif (`modeles/analytique.md`).
 6. `/seance`, `/microcycle`, `/adapter-seance`, `/debrief-seance`, `/memoire-seances`, `/diagramme-papier`, `/analyse-gps` : entraîner, avec le coach adjoint.
-7. `/bilan` : évolution sur plusieurs matchs.
+7. `/bilan` : évolution sur plusieurs matchs. `/boucle` : du problème vu en match à la séance, puis au match suivant.
 8. `/direct` : pendant un match, décrire le problème (« ils sortent à trois, on ne les presse pas ») et recevoir une réponse de quatre lignes tirée de la mémoire tactique.
 
 Sur Mac : voir `modeles/installation-mac.md`. Avant de se fier aux comptages : `modeles/fiabilite.md`.
@@ -27,6 +27,12 @@ Sur Mac : voir `modeles/installation-mac.md`. Avant de se fier aux comptages : `
 - Un agent contradicteur relit tout avant remise.
 
 Limite principale : les agents voient des images fixes, pas le mouvement. Les séquences décisives doivent être revues en vidéo par l'entraîneur.
+
+## Documents
+
+`AGENTS.md`, `METRICS_DICTIONARY.md`, `FOOTBALL_DATA_MODELS.md`, `DATA_REQUIREMENTS.md`, `TACTICAL_FRAMEWORK.md`, `IMPLEMENTATION_STATUS.md`, `ROADMAP.md`.
+
+Les modèles (xG, xT, xPass) sont appris sur [StatsBomb Open Data](https://github.com/statsbomb/open-data), pour un usage non commercial. Ils viennent du football professionnel adulte et n'ont pas été vérifiés à d'autres niveaux.
 
 ## Technique
 

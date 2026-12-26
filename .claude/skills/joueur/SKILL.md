@@ -11,3 +11,5 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
 5. Playlist individuelle avec `pep.py playlist --ids`.
 
 Ne publie jamais ce rapport sur le site du dépôt.
+
+**Données avancées.** Si `analytique.json` existe : `outils/roles.py profil`, trame `modeles/rapports/joueur-avance.md`. Objectif retenu avec l'entraîneur : `outils/boucle.py objectif ... --joueur nous:6`.

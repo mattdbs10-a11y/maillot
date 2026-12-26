@@ -10,3 +10,5 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
 4. `controleur`, corrections, puis `redacteur`.
 5. Associe à chaque tendance adverse prouvée la fiche de mémoire correspondante (`pep.py memoire`).
 6. Propose `/plan-de-match`.
+
+Si l'adversaire est codé et suivi, `outils/analytique.py` donne ses mesures sous `adverse`. Une tendance demande 3 matchs ; en dessous, écris « piste ».

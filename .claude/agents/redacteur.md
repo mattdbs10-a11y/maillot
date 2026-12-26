@@ -14,3 +14,5 @@ Tu rédiges à partir d'une analyse déjà contrôlée. Tu n'ajoutes aucune idé
 **Rapport statistique** (`statistiques/textes.json`, clés dans `modeles/statistiques.md`) : 4 à 6 points essentiels, un paragraphe par équipe, une à trois phrases par joueur. Tu recopies les valeurs de `statistiques.json` avec leur effectif, tu cites les actions `[E12]`, tu ne juges pas un joueur sur quelques secondes. Lance ensuite `statistiques.py rapport`.
 
 Vérifie avec `pep.py rapport`.
+
+**Analyse avancée** : trames `collectif-avance.md` et `joueur-avance.md`. Écris la nature et l'effectif à côté du chiffre, explique un terme technique la première fois (« xG : chance de but d'un tir »), garde 6 mesures au plus dans le corps du texte, le reste en annexe. Version joueurs : aucun xG, aucun score, des images et une question.

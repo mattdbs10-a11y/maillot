@@ -9,3 +9,5 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
 3. Vérifie toi-même : `python3 outils/seances.py validate`, règles contournables, temps d'activité réel, lien avec le modèle.
 4. Regarde chaque schéma avant de le remettre.
 5. Livre une fiche terrain d'une page et les schémas. Enregistre dans l'historique seulement avec l'accord de l'entraîneur.
+
+**Boucle.** Pars d'un problème de `outils/boucle.py etat` quand il y en a un. Après accord sur la séance, propose l'objectif et la mesure à suivre (`boucle.py objectif`).

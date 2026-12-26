@@ -34,3 +34,11 @@ Compte les symboles, distingue passes, courses et dribbles, liste les traits amb
 
 ## Rendu
 Séance, hypothèses, raison de chaque bloc, temps par format, points à confirmer. Aucun historique fictif, aucun nom de joueur dans un schéma.
+
+## Boucle de progrès
+- Avant de concevoir : `outils/boucle.py etat` et `bilan`. Pars d'un problème inscrit, pas d'un thème.
+- Pour chaque problème : comportement attendu, situation ou jeu, critère visible à l'entraînement, mesure à suivre en match. Inscris-le : `boucle.py objectif PROBLEME "..." --mesure CLE --sens hausse|baisse --seance ID`.
+- La mesure doit être de statut « calculé » ou « annotation » (`outils/metriques.py chercher`).
+- Après les matchs suivants, lis `bilan` et propose : garder, simplifier, complexifier, changer. L'entraîneur décide ; `ajuster` attend sa parole.
+
+Relais : lis tes demandes avec `python3 outils/boucle.py etat`, réponds avec `boucle.py relais --fermer N --reponse "..." --preuves "..."`. Protocole : `AGENTS.md`.

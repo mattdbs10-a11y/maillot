@@ -11,3 +11,5 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet. Lis `
 5. **Contrôler.** `controleur` recode de lui-même un échantillon d'actions, puis relit le calcul. Tu corriges les BLOQUANTS dans les fichiers sources et tu recalcules.
 6. **Rédiger.** `redacteur` écrit `textes.json`, sans nouveau chiffre, puis `rapport`. `controleur` relit le PDF.
 7. **Remettre** `rapport.pdf`, `equipes.csv`, `joueurs.csv`. Dis la durée réellement mesurée et ce qui est « non mesurable ».
+
+Pour aller plus loin que les totaux (espaces, pressing, xG, réseau, décisions, rôles) : `/analyse-avancee`, sur le même dossier.

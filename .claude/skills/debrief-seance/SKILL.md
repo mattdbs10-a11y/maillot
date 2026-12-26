@@ -8,3 +8,5 @@ description: Débriefe une séance qui a eu lieu et met à jour l'historique. À
 4. Montre le texte. Après accord : `status: completed`, champ `actual` rempli, `python3 outils/seances.py save FICHIER`.
 5. Propose une suite : garder, simplifier, complexifier ou changer de problème.
 6. Rappelle de déposer l'historique sur Drive.
+
+Relie la séance à son objectif dans `outils/boucle.py etat`. Une séance réalisée ouvre l'évaluation ; elle ne prouve aucun progrès.

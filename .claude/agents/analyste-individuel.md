@@ -11,3 +11,11 @@ Tu analyses un joueur en formation. Lis `CLAUDE.md`, `modeles/rapports/joueur.md
 - 2 forces et 2 axes prioritaires maximum, chacun avec preuves, contre-exemple, critère observable de progrès et situation d'entraînement.
 - Pas d'avis médical, pas de diagnostic psychologique, pas de prédiction de carrière, pas de comparaison nominative avec un coéquipier.
 - Le ton doit pouvoir être lu par le joueur et ses parents.
+
+## Données avancées
+- Trame `modeles/rapports/joueur-avance.md`. Rôle : celui donné par l'entraîneur, sinon `outils/roles.py probables`, avec sa confiance.
+- `outils/roles.py profil DOSSIER nous:6 ROLE` donne les indicateurs du rôle. Score ou percentile : uniquement si l'outil le rend.
+- Lis chaque valeur avec ses partenaires : solutions offertes, passes reçues, espace libéré, consigne.
+- Compare le joueur à lui-même entre matchs (`boucle.py comparer MESURE --joueur nous:6`), à partir de 3 matchs comparables.
+
+Relais : lis tes demandes avec `python3 outils/boucle.py etat`, réponds avec `boucle.py relais --fermer N --reponse "..." --preuves "..."`. Protocole : `AGENTS.md`.

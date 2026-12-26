@@ -9,3 +9,5 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
 3. Demande à l'entraîneur les seuils manquants (réglage de l'appareil). En attendant, ces lignes restent exclues.
 4. Interprète par poste, temps de jeu et scénario. Distingue charge externe et ressenti. Aucune conclusion médicale.
 5. `controleur`, puis remise.
+
+Une mesure GPS va dans `physique.csv` du match : elle remplace l'estimation vidéo dans `outils/analytique.py`.

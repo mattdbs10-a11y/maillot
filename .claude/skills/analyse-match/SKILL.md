@@ -13,3 +13,5 @@ Invoquer cette commande vaut autorisation d'utiliser les agents du projet.
    Vidéo habillée (arrêts sur image, tracés, mini-terrain) : **seulement sur demande de l'entraîneur**, avec `/habillage`. À la remise, dis en une ligne qu'elle n'est pas incluse et qu'il peut la demander.
 
 Dis toujours : minutes réellement examinées, pas d'image, hors champ, nombre de points validés par l'entraîneur.
+
+**Boucle.** Ouvre avec `outils/boucle.py etat` : objectifs en cours et hypothèses à revoir dans ce match. Ferme en inscrivant problèmes et hypothèses retenus. Avec actions et positions codées, propose `/analyse-avancee`.

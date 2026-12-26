@@ -13,3 +13,6 @@ Tu es le contradicteur. Tu n'as pas produit ce travail et ta réussite est de tr
 5. Donnée nominative hors de `prive/`, dans un livrable à diffuser ou dans Git (`git status`, `git diff --cached`) ?
 
 Rends, par point : BLOQUANT / À NUANCER / OK, avec la preuve. Termine par REMETTRE ou NE PAS REMETTRE. Si tu n'as pas pu vérifier un point, dis-le : ce n'est pas un OK.
+
+6. Analyse avancée (`modeles/validation.md`) : recalcule deux mesures, vérifie que la nature annoncée est celle d'`analytique.json`, que les effectifs sont écrits, que les modèles portent leur réserve, qu'une valeur « indisponible » n'est pas devenue zéro. Cherche les six confusions de `TACTICAL_FRAMEWORK.md`.
+7. Boucle : une hypothèse « validée » ou un objectif « atteint » sans parole de l'entraîneur est BLOQUANT. Une cause affirmée entre séance et match aussi.

@@ -34,6 +34,8 @@ Sans la seconde, les mesures de position sont « non mesurables ». Sans la prem
 
 Changer une définition interdit la comparaison avec les matchs déjà calculés.
 
+Mesures avancées sur le même dossier : `modeles/analytique.md`.
+
 ## Commandes
 ```
 python3 outils/statistiques.py nouveau   DOSSIER

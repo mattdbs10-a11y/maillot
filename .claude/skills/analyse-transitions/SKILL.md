@@ -11,3 +11,5 @@ Codes : TRA_01, TRA_02, TRA_03. Lis leurs critères dans le dictionnaire.
 3. **Observer sur chaque séquence** : structure **avant** la perte, nombre de joueurs proches du ballon, protection de l'axe et de la profondeur, première passe adverse, issue. À la récupération : première action et courses vers l'avant.
 4. `analyste-donnees` lance `pep.py compter`. `analyste-tactique` écrit `analyse-transitions.md` avec la trame `modeles/rapports/theme.md`, en comparant les réussites aux échecs. Question directrice : la réaction dépend-elle de l'effort des joueurs, ou de la structure en place au moment de la perte ?
 5. `controleur`, corrections, remise. Propose `/playlist` (2 réussites, 2 échecs) et `/seance`.
+
+Avec des positions suivies, ajoute `outils/analytique.py` : rapport de force à la perte, délai de pression, resserrement, équilibre préventif, danger de la perte. Peu de pertes par extrait : donne l'effectif brut.

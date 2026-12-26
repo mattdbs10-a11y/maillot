@@ -11,3 +11,5 @@ Codes : OFF_01, OFF_03, OFF_05, OFF_07, OFF_08. Lis leurs critères dans le dict
 3. **Observer sur chaque séquence** : nombre de joueurs adverses engagés, notre structure de départ, homme libre visible, partenaires proches et entre les lignes, jeu long choisi ou subi si l'image permet de trancher.
 4. `analyste-donnees` lance `pep.py compter`. `analyste-tactique` écrit `analyse-relance.md` avec la trame `modeles/rapports/theme.md`, en comparant les réussites aux échecs. Question directrice : quand la sortie échoue, le problème est-il la structure, l'accès au joueur libre, le choix ou l'exécution ?
 5. `controleur`, corrections, remise. Propose `/playlist` (2 réussites, 2 échecs) et `/seance`.
+
+Avec des positions suivies, ajoute `outils/analytique.py` : solutions disponibles, lignes cassées, supériorité autour du ballon, réseau de passes. Vues utiles dans `rejeu.html` : options au moment de la passe, contrôle du terrain.

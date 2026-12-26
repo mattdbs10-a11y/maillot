@@ -23,8 +23,11 @@ PS = "t,equipe,joueur,x,y".split(",")
 PH = "equipe,joueur,distance_m,sprints,source".split(",")
 EQ = ("nous", "adverse")
 RESULTATS = {"passe": {"reussi", "rate", "non_visible"}, "centre": {"reussi", "rate", "non_visible"},
-             "tir": {"cadre", "non_cadre", "contre", "non_visible"}, "duel": {"gagne", "perdu", "non_visible"},
-             "recuperation": {""}, "perte": {""}}
+             "tir": {"but", "cadre", "non_cadre", "contre", "non_visible"}, "duel": {"gagne", "perdu", "non_visible"},
+             "recuperation": {""}, "perte": {""},
+             # facultatifs, lus par outils/analytique.py : sans eux, les mesures qui en dépendent restent « indisponibles »
+             "conduite": {"reussi", "rate", "non_visible"}, "dribble": {"reussi", "rate", "non_visible"}, "tacle": {"gagne", "perdu", "non_visible"},
+             "interception": {""}, "degagement": {""}, "faute": {""}, "arret": {""}}
 REGLES = {"passe_longue_m": 25, "sens_passe_m": 2, "sprint_kmh": 25, "sprint_s": 1, "bloc_min_joueurs": 8,
           "duree_min_s": 5, "pourcentage_min": 10}
 NM = None
@@ -228,7 +231,7 @@ def compter(ev, eq, joueur, pos, m):
     s["passes_arriere"] = sum(x < -r["sens_passe_m"] for x in sens)
     s["passes_laterales"] = len(sens) - s["passes_avant"] - s["passes_arriere"]
     t = [e["resultat"] for e in ev if moi(e) and e["type"] == "tir"]
-    s.update(tirs=len(t), tirs_cadres=t.count("cadre"), tirs_non_cadres=t.count("non_cadre"), tirs_contres=t.count("contre"), tirs_inconnus=t.count("non_visible"))
+    s.update(tirs=len(t), buts=t.count("but"), tirs_cadres=t.count("cadre") + t.count("but"), tirs_non_cadres=t.count("non_cadre"), tirs_contres=t.count("contre"), tirs_inconnus=t.count("non_visible"))
     c = [e["resultat"] for e in ev if moi(e) and e["type"] == "centre"]
     s.update(centres=len(c), centres_reussis=c.count("reussi"))
     g = j = inc = 0

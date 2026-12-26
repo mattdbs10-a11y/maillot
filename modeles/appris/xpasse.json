@@ -1,0 +1,224 @@
+{
+ "modele": "xpasse",
+ "version": "1.0",
+ "source": "StatsBomb Open Data (github.com/statsbomb/open-data), usage non commercial. Coefficients agrégés, aucune donnée brute.",
+ "type": "régression logistique",
+ "variables": [
+  "longueur",
+  "longueur2",
+  "vers_l_avant",
+  "depart_x",
+  "arrivee_x",
+  "arrivee_x2",
+  "ecart_axe_arrivee",
+  "arrivee_dans_surface",
+  "haute",
+  "pression",
+  "haute_x_longueur"
+ ],
+ "constante": 1.7793026609576286,
+ "poids": [
+  1.448115,
+  -0.979803,
+  -0.308074,
+  1.218733,
+  -0.755783,
+  -0.884478,
+  0.099229,
+  -0.271253,
+  -0.706366,
+  -0.245914,
+  0.076796
+ ],
+ "moyenne": [
+  17.780166,
+  4.593714,
+  0.25439,
+  51.213006,
+  57.496492,
+  38.459736,
+  17.238086,
+  0.071205,
+  0.204288,
+  0.174779,
+  6.122115
+ ],
+ "ecart": [
+  11.968169,
+  6.885054,
+  0.661839,
+  22.787167,
+  23.240634,
+  27.172104,
+  9.712201,
+  0.257167,
+  0.40318,
+  0.379778,
+  14.166805
+ ],
+ "appris_sur": {
+  "n": 411742,
+  "taux": 0.7786
+ },
+ "evaluation": {
+  "championnats, matchs non vus": {
+   "n": 68938,
+   "taux_reel": 0.7783,
+   "prediction_moyenne": 0.7783,
+   "auc": 0.852,
+   "brier": 0.1225,
+   "brier_sans_modele": 0.1725,
+   "log_loss": 0.3845,
+   "log_loss_sans_modele": 0.529,
+   "calibration": [
+    [
+     0.2432,
+     0.3209
+    ],
+    [
+     0.4988,
+     0.455
+    ],
+    [
+     0.6919,
+     0.6137
+    ],
+    [
+     0.7962,
+     0.7636
+    ],
+    [
+     0.8479,
+     0.8568
+    ],
+    [
+     0.8851,
+     0.8993
+    ],
+    [
+     0.9195,
+     0.9447
+    ],
+    [
+     0.9465,
+     0.9632
+    ],
+    [
+     0.9675,
+     0.9777
+    ],
+    [
+     0.9859,
+     0.9884
+    ]
+   ]
+  },
+  "Coupe du monde H 2022": {
+   "n": 61902,
+   "taux_reel": 0.8322,
+   "prediction_moyenne": 0.8157,
+   "auc": 0.872,
+   "brier": 0.0971,
+   "brier_sans_modele": 0.1425,
+   "log_loss": 0.3166,
+   "log_loss_sans_modele": 0.4613,
+   "calibration": [
+    [
+     0.2862,
+     0.3578
+    ],
+    [
+     0.6066,
+     0.5355
+    ],
+    [
+     0.7756,
+     0.7722
+    ],
+    [
+     0.8398,
+     0.8703
+    ],
+    [
+     0.8772,
+     0.9084
+    ],
+    [
+     0.9114,
+     0.9481
+    ],
+    [
+     0.9385,
+     0.969
+    ],
+    [
+     0.9591,
+     0.9829
+    ],
+    [
+     0.9746,
+     0.9868
+    ],
+    [
+     0.9883,
+     0.9911
+    ]
+   ]
+  },
+  "Coupe du monde F 2023": {
+   "n": 31980,
+   "taux_reel": 0.7453,
+   "prediction_moyenne": 0.7761,
+   "auc": 0.836,
+   "brier": 0.1407,
+   "brier_sans_modele": 0.1909,
+   "log_loss": 0.4309,
+   "log_loss_sans_modele": 0.5705,
+   "calibration": [
+    [
+     0.2525,
+     0.3168
+    ],
+    [
+     0.4978,
+     0.429
+    ],
+    [
+     0.6756,
+     0.5503
+    ],
+    [
+     0.7862,
+     0.6873
+    ],
+    [
+     0.8433,
+     0.7777
+    ],
+    [
+     0.8829,
+     0.8602
+    ],
+    [
+     0.9196,
+     0.9215
+    ],
+    [
+     0.9481,
+     0.9503
+    ],
+    [
+     0.9689,
+     0.9737
+    ],
+    [
+     0.9858,
+     0.9862
+    ]
+   ]
+  }
+ },
+ "note": "Arrivée d'une passe ratée = endroit où elle est coupée, pas la cible visée : biais connu",
+ "matchs_appris": 480,
+ "competitions": "Liga, Premier League, Serie A, Ligue 1, 2015-2016, hommes, professionnels"
+}

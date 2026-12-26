@@ -1,0 +1,753 @@
+{
+ "note": "Poids proposés, à régler par l'entraîneur dans prive/referentiel/roles.json. place : [hauteur relative 0 à 1, écart à l'axe 0 à 1] du joueur dans l'équipe.",
+ "score": {
+  "actif": true,
+  "reference_min": 10,
+  "part_min": 0.7,
+  "poids_famille": 1
+ },
+ "familles": {
+  "gardiens": {
+   "indicateurs": [
+    "saves",
+    "save_percentage",
+    "post_shot_xg_against",
+    "post_shot_xg_minus_goals_conceded",
+    "shot_stopping_efficiency",
+    "positioning_before_shot",
+    "goal_coverage",
+    "crosses_claimed",
+    "cross_interception_rate",
+    "sweeping_actions",
+    "actions_outside_penalty_area",
+    "depth_coverage",
+    "pass_completion_above_expected",
+    "progressive_passes",
+    "line_breaking_passes",
+    "long_pass_accuracy",
+    "short_pass_accuracy",
+    "press_escape_rate",
+    "xg_buildup",
+    "decision_under_pressure"
+   ],
+   "place": null
+  },
+  "defenseurs_centraux": {
+   "indicateurs": [
+    "defensive_duels",
+    "aerial_duels",
+    "interceptions",
+    "defensive_anticipation",
+    "defensive_line_height",
+    "defensive_coverage",
+    "defensive_line_coordination",
+    "individual_pitch_control",
+    "pressures",
+    "progressive_passes",
+    "progressive_carries",
+    "line_breaking_passes",
+    "packing_rate",
+    "xg_buildup",
+    "press_escape_rate",
+    "rest_defence_contribution",
+    "xt_prevented",
+    "defensive_errors"
+   ],
+   "place": [
+    0.08,
+    0.3
+   ]
+  },
+  "lateraux": {
+   "indicateurs": [
+    "overlapping_runs",
+    "underlapping_runs",
+    "width_contribution",
+    "half_space_occupation",
+    "progressive_passes",
+    "progressive_carries",
+    "final_third_entries",
+    "box_entries",
+    "crosses",
+    "cutbacks",
+    "expected_assists_xa",
+    "space_creation",
+    "defensive_duel_success",
+    "defensive_coverage",
+    "recovery_runs",
+    "recovery_sprint_distance",
+    "rest_defence_contribution",
+    "high_speed_running_distance"
+   ],
+   "place": [
+    0.35,
+    0.95
+   ]
+  },
+  "milieux_defensifs": {
+   "indicateurs": [
+    "time_spent_available",
+    "press_escape_rate",
+    "betweenness_centrality",
+    "progressive_passes",
+    "line_breaking_passes",
+    "packing_rate",
+    "switches_of_play",
+    "receiving_orientation",
+    "scanning_frequency",
+    "decision_regret",
+    "decision_time",
+    "ball_retention",
+    "individual_pitch_control",
+    "central_corridor_protection",
+    "interceptions",
+    "rest_defence_contribution",
+    "rest_defence_at_loss",
+    "xt_added",
+    "xt_prevented"
+   ],
+   "place": [
+    0.4,
+    0.15
+   ]
+  },
+  "milieux_centraux": {
+   "indicateurs": [
+    "between_lines_availability",
+    "between_lines_receptions",
+    "progressive_passes",
+    "progressive_carries",
+    "third_man_runs",
+    "support_runs",
+    "packing_rate",
+    "xt_added",
+    "expected_assists_xa",
+    "shot_creating_actions",
+    "box_entries",
+    "transition_sprint",
+    "counterpressures",
+    "space_creation",
+    "high_speed_running_count",
+    "degree_centrality"
+   ],
+   "place": [
+    0.55,
+    0.35
+   ]
+  },
+  "milieux_offensifs": {
+   "indicateurs": [
+    "between_lines_receptions",
+    "zone_14_receptions",
+    "half_space_receptions",
+    "receiving_orientation",
+    "xt_added",
+    "expected_assists_xa",
+    "key_passes",
+    "through_balls",
+    "shot_creating_actions",
+    "goal_creating_actions",
+    "decision_regret",
+    "space_creation",
+    "defensive_line_disruption",
+    "box_entries",
+    "press_escape_rate",
+    "degree_centrality"
+   ],
+   "place": [
+    0.78,
+    0.25
+   ]
+  },
+  "ailiers": {
+   "indicateurs": [
+    "dribble_success",
+    "progressive_carries",
+    "progressive_distance",
+    "runs_in_behind",
+    "blind_side_runs",
+    "opponent_fixation",
+    "space_creation",
+    "width_contribution",
+    "half_space_occupation",
+    "box_entries",
+    "cutbacks",
+    "crosses",
+    "expected_assists_xa",
+    "expected_goals_xg",
+    "xt_added",
+    "shot_creating_actions",
+    "high_speed_running_distance",
+    "pressures",
+    "recovery_runs"
+   ],
+   "place": [
+    0.88,
+    0.9
+   ]
+  },
+  "avants_centres": {
+   "indicateurs": [
+    "non_penalty_xg",
+    "goals_per_90",
+    "xg_per_shot",
+    "goals_minus_xg",
+    "box_occupation",
+    "box_touches",
+    "runs_in_behind",
+    "blind_side_runs",
+    "decoy_runs",
+    "opponent_fixation",
+    "defensive_line_pinning",
+    "preferred_passing_partners",
+    "hold_up_play",
+    "lay_off_passes",
+    "third_man_combinations",
+    "space_creation",
+    "offensive_duels",
+    "aerial_duels",
+    "pressing_triggers",
+    "successful_pressures",
+    "counterpressures",
+    "xt_received"
+   ],
+   "place": [
+    1,
+    0.15
+   ]
+  }
+ },
+ "roles": {
+  "traditional_goalkeeper": {
+   "nom": "Gardien de ligne",
+   "famille": "gardiens",
+   "poids": {
+    "saves": 3,
+    "save_percentage": 3,
+    "post_shot_xg_minus_goals_conceded": 3
+   }
+  },
+  "shot_stopper": {
+   "nom": "Gardien d'arrêts",
+   "famille": "gardiens",
+   "poids": {
+    "post_shot_xg_minus_goals_conceded": 3,
+    "shot_stopping_efficiency": 3,
+    "save_percentage": 3
+   }
+  },
+  "sweeper_keeper": {
+   "nom": "Gardien libéro",
+   "famille": "gardiens",
+   "poids": {
+    "sweeping_actions": 3,
+    "actions_outside_penalty_area": 3,
+    "depth_coverage": 3
+   }
+  },
+  "ball_playing_goalkeeper": {
+   "nom": "Gardien joueur",
+   "famille": "gardiens",
+   "poids": {
+    "pass_completion_above_expected": 3,
+    "long_pass_accuracy": 3,
+    "decision_under_pressure": 3
+   }
+  },
+  "build_up_goalkeeper": {
+   "nom": "Gardien de relance",
+   "famille": "gardiens",
+   "poids": {
+    "short_pass_accuracy": 3,
+    "xg_buildup": 3,
+    "decision_under_pressure": 3
+   }
+  },
+  "high_line_goalkeeper": {
+   "nom": "Gardien de bloc haut",
+   "famille": "gardiens",
+   "poids": {
+    "depth_coverage": 3,
+    "sweeping_actions": 3,
+    "actions_outside_penalty_area": 3
+   }
+  },
+  "stopper": {
+   "nom": "Stoppeur",
+   "famille": "defenseurs_centraux",
+   "poids": {
+    "defensive_duel_success": 3,
+    "pressures": 3,
+    "interceptions": 3
+   }
+  },
+  "cover_defender": {
+   "nom": "Défenseur en couverture",
+   "famille": "defenseurs_centraux",
+   "poids": {
+    "defensive_balance": 3,
+    "interceptions": 3,
+    "recovery_runs": 3
+   }
+  },
+  "ball_playing_defender": {
+   "nom": "Défenseur relanceur",
+   "famille": "defenseurs_centraux",
+   "poids": {
+    "pass_completion_above_expected": 3,
+    "line_breaking_passes": 3,
+    "xt_added": 3
+   }
+  },
+  "progressive_centre_back": {
+   "nom": "Défenseur progressif",
+   "famille": "defenseurs_centraux",
+   "poids": {
+    "progressive_passes": 3,
+    "progressive_carries": 3,
+    "line_breaking_passes": 3
+   }
+  },
+  "wide_centre_back": {
+   "nom": "Défenseur excentré",
+   "famille": "defenseurs_centraux",
+   "poids": {
+    "progressive_carries": 3,
+    "defensive_duel_success": 3,
+    "recovery_runs": 3
+   }
+  },
+  "libero": {
+   "nom": "Libéro",
+   "famille": "defenseurs_centraux",
+   "poids": {
+    "progressive_carries": 3,
+    "line_breaking_passes": 3,
+    "rest_defence_contribution": 3
+   }
+  },
+  "aggressive_centre_back": {
+   "nom": "Défenseur qui sort",
+   "famille": "defenseurs_centraux",
+   "poids": {
+    "pressures": 3,
+    "interceptions": 3,
+    "defensive_duel_success": 3
+   }
+  },
+  "defensive_full_back": {
+   "nom": "Latéral défensif",
+   "famille": "lateraux",
+   "poids": {
+    "defensive_duel_success": 3,
+    "defensive_balance": 3,
+    "interceptions": 3
+   }
+  },
+  "attacking_full_back": {
+   "nom": "Latéral offensif",
+   "famille": "lateraux",
+   "poids": {
+    "crosses": 3,
+    "overlapping_runs": 3,
+    "xt_added": 3
+   }
+  },
+  "inverted_full_back": {
+   "nom": "Latéral inversé",
+   "famille": "lateraux",
+   "poids": {
+    "half_space_receptions": 3,
+    "rest_defence_contribution": 3,
+    "pass_completion_above_expected": 3
+   }
+  },
+  "wing_back": {
+   "nom": "Piston",
+   "famille": "lateraux",
+   "poids": {
+    "width_contribution": 3,
+    "crosses": 3,
+    "recovery_runs": 3
+   }
+  },
+  "inverted_wing_back": {
+   "nom": "Piston inversé",
+   "famille": "lateraux",
+   "poids": {
+    "half_space_receptions": 3,
+    "progressive_carries": 3,
+    "shot_creating_actions": 3
+   }
+  },
+  "overlapping_full_back": {
+   "nom": "Latéral qui dédouble à l'extérieur",
+   "famille": "lateraux",
+   "poids": {
+    "overlapping_runs": 3,
+    "crosses": 3,
+    "width_contribution": 3
+   }
+  },
+  "underlapping_full_back": {
+   "nom": "Latéral qui dédouble à l'intérieur",
+   "famille": "lateraux",
+   "poids": {
+    "underlapping_runs": 3,
+    "half_space_receptions": 3,
+    "box_runs": 3
+   }
+  },
+  "anchor": {
+   "nom": "Sentinelle fixe",
+   "famille": "milieux_defensifs",
+   "poids": {
+    "rest_defence_contribution": 3,
+    "central_corridor_protection": 3,
+    "interceptions": 3
+   }
+  },
+  "holding_midfielder": {
+   "nom": "Milieu d'équilibre",
+   "famille": "milieux_defensifs",
+   "poids": {
+    "rest_defence_contribution": 3,
+    "ball_retention": 3,
+    "defensive_balance": 3
+   }
+  },
+  "defensive_midfielder": {
+   "nom": "Milieu défensif",
+   "famille": "milieux_defensifs",
+   "poids": {
+    "interceptions": 3,
+    "defensive_duel_success": 3,
+    "central_corridor_protection": 3
+   }
+  },
+  "ball_winning_midfielder": {
+   "nom": "Récupérateur",
+   "famille": "milieux_defensifs",
+   "poids": {
+    "ball_recoveries": 3,
+    "defensive_duel_success": 3,
+    "pressures": 3
+   }
+  },
+  "deep_lying_playmaker": {
+   "nom": "Meneur reculé",
+   "famille": "milieux_defensifs",
+   "poids": {
+    "progressive_passes": 3,
+    "line_breaking_passes": 3,
+    "betweenness_centrality": 3
+   }
+  },
+  "regista": {
+   "nom": "Regista",
+   "famille": "milieux_defensifs",
+   "poids": {
+    "xt_added": 3,
+    "betweenness_centrality": 3,
+    "switches_of_play": 3
+   }
+  },
+  "half_back": {
+   "nom": "Milieu qui descend entre les centraux",
+   "famille": "milieux_defensifs",
+   "poids": {
+    "time_spent_available": 3,
+    "rest_defence_contribution": 3,
+    "pass_completion_above_expected": 3
+   }
+  },
+  "single_pivot": {
+   "nom": "Pivot seul",
+   "famille": "milieux_defensifs",
+   "poids": {
+    "betweenness_centrality": 3,
+    "time_spent_available": 3,
+    "central_corridor_protection": 3
+   }
+  },
+  "double_pivot": {
+   "nom": "Double pivot",
+   "famille": "milieux_defensifs",
+   "poids": {
+    "time_spent_available": 3,
+    "ball_recoveries": 3,
+    "defensive_balance": 3
+   }
+  },
+  "box_to_box": {
+   "nom": "Milieu d'une surface à l'autre",
+   "famille": "milieux_centraux",
+   "poids": {
+    "total_distance": 3,
+    "box_runs": 3,
+    "ball_recoveries": 3
+   }
+  },
+  "central_midfielder": {
+   "nom": "Milieu central",
+   "famille": "milieux_centraux",
+   "poids": {
+    "pass_completion_above_expected": 3,
+    "progressive_passes": 3,
+    "ball_recoveries": 3
+   }
+  },
+  "advanced_playmaker": {
+   "nom": "Meneur avancé",
+   "famille": "milieux_centraux",
+   "poids": {
+    "expected_assists_xa": 3,
+    "xt_added": 3,
+    "between_lines_receptions": 3
+   }
+  },
+  "mezzala": {
+   "nom": "Mezzala",
+   "famille": "milieux_centraux",
+   "poids": {
+    "half_space_receptions": 3,
+    "progressive_carries": 3,
+    "box_runs": 3
+   }
+  },
+  "carrilero": {
+   "nom": "Carrilero",
+   "famille": "milieux_centraux",
+   "poids": {
+    "defensive_support": 3,
+    "recovery_runs": 3,
+    "ball_retention": 3
+   }
+  },
+  "progressive_midfielder": {
+   "nom": "Milieu progressif",
+   "famille": "milieux_centraux",
+   "poids": {
+    "progressive_passes": 3,
+    "progressive_carries": 3,
+    "line_breaking_passes": 3
+   }
+  },
+  "supporting_midfielder": {
+   "nom": "Milieu de soutien",
+   "famille": "milieux_centraux",
+   "poids": {
+    "time_spent_available": 3,
+    "support_distance": 3,
+    "ball_retention": 3
+   }
+  },
+  "half_space_midfielder": {
+   "nom": "Milieu de demi-espace",
+   "famille": "milieux_centraux",
+   "poids": {
+    "half_space_receptions": 3,
+    "between_lines_receptions": 3,
+    "xt_added": 3
+   }
+  },
+  "classic_number_10": {
+   "nom": "Numéro 10",
+   "famille": "milieux_offensifs",
+   "poids": {
+    "expected_assists_xa": 3,
+    "key_passes": 3,
+    "between_lines_receptions": 3
+   }
+  },
+  "enganche": {
+   "nom": "Enganche",
+   "famille": "milieux_offensifs",
+   "poids": {
+    "key_passes": 3,
+    "xt_added": 3,
+    "touches": 3
+   }
+  },
+  "trequartista": {
+   "nom": "Trequartista",
+   "famille": "milieux_offensifs",
+   "poids": {
+    "xt_added": 3,
+    "shot_creating_actions": 3,
+    "zone_14_receptions": 3
+   }
+  },
+  "shadow_striker": {
+   "nom": "Second attaquant",
+   "famille": "milieux_offensifs",
+   "poids": {
+    "box_runs": 3,
+    "expected_goals_xg": 3,
+    "runs_in_behind": 3
+   }
+  },
+  "free_roaming_playmaker": {
+   "nom": "Meneur libre",
+   "famille": "milieux_offensifs",
+   "poids": {
+    "touches": 3,
+    "xt_added": 3,
+    "betweenness_centrality": 3
+   }
+  },
+  "half_space_creator": {
+   "nom": "Créateur de demi-espace",
+   "famille": "milieux_offensifs",
+   "poids": {
+    "half_space_receptions": 3,
+    "expected_assists_xa": 3,
+    "line_breaking_passes": 3
+   }
+  },
+  "traditional_winger": {
+   "nom": "Ailier de débordement",
+   "famille": "ailiers",
+   "poids": {
+    "crosses": 3,
+    "dribble_success": 3,
+    "width_contribution": 3
+   }
+  },
+  "inverted_winger": {
+   "nom": "Ailier inversé",
+   "famille": "ailiers",
+   "poids": {
+    "expected_goals_xg": 3,
+    "progressive_carries": 3,
+    "shot_creating_actions": 3
+   }
+  },
+  "inside_forward": {
+   "nom": "Attaquant intérieur",
+   "famille": "ailiers",
+   "poids": {
+    "box_runs": 3,
+    "expected_goals_xg": 3,
+    "runs_in_behind": 3
+   }
+  },
+  "wide_playmaker": {
+   "nom": "Meneur excentré",
+   "famille": "ailiers",
+   "poids": {
+    "expected_assists_xa": 3,
+    "xt_added": 3,
+    "switches_of_play": 3
+   }
+  },
+  "wide_target_forward": {
+   "nom": "Point d'appui excentré",
+   "famille": "ailiers",
+   "poids": {
+    "aerial_duel_success": 3,
+    "hold_up_play": 3,
+    "box_touches": 3
+   }
+  },
+  "touchline_winger": {
+   "nom": "Ailier collé à la ligne",
+   "famille": "ailiers",
+   "poids": {
+    "width_contribution": 3,
+    "dribble_success": 3,
+    "crosses": 3
+   }
+  },
+  "half_space_winger": {
+   "nom": "Ailier de demi-espace",
+   "famille": "ailiers",
+   "poids": {
+    "half_space_receptions": 3,
+    "between_lines_receptions": 3,
+    "xt_added": 3
+   }
+  },
+  "target_forward": {
+   "nom": "Point d'appui",
+   "famille": "avants_centres",
+   "poids": {
+    "hold_up_play": 3,
+    "aerial_duel_success": 3,
+    "lay_off_passes": 3
+   }
+  },
+  "advanced_forward": {
+   "nom": "Attaquant de pointe",
+   "famille": "avants_centres",
+   "poids": {
+    "runs_in_behind": 3,
+    "expected_goals_xg": 3,
+    "depth_contribution": 3
+   }
+  },
+  "poacher": {
+   "nom": "Renard des surfaces",
+   "famille": "avants_centres",
+   "poids": {
+    "expected_goals_xg": 3,
+    "xg_per_shot": 3,
+    "box_touches": 3
+   }
+  },
+  "false_nine": {
+   "nom": "Faux 9",
+   "famille": "avants_centres",
+   "poids": {
+    "between_lines_receptions": 3,
+    "checking_runs": 3,
+    "expected_assists_xa": 3
+   }
+  },
+  "complete_forward": {
+   "nom": "Attaquant complet",
+   "famille": "avants_centres",
+   "poids": {
+    "expected_goals_xg": 3,
+    "hold_up_play": 3,
+    "runs_in_behind": 3
+   }
+  },
+  "pressing_forward": {
+   "nom": "Attaquant de pressing",
+   "famille": "avants_centres",
+   "poids": {
+    "pressures": 3,
+    "successful_pressures": 3,
+    "counterpressures": 3
+   }
+  },
+  "deep_lying_forward": {
+   "nom": "Attaquant en retrait",
+   "famille": "avants_centres",
+   "poids": {
+    "between_lines_receptions": 3,
+    "shot_creating_actions": 3,
+    "lay_off_passes": 3
+   }
+  },
+  "mobile_striker": {
+   "nom": "Attaquant mobile",
+   "famille": "avants_centres",
+   "poids": {
+    "diagonal_runs": 3,
+    "runs_in_behind": 3,
+    "off_ball_value": 3
+   }
+  },
+  "channel_runner": {
+   "nom": "Attaquant de couloir",
+   "famille": "avants_centres",
+   "poids": {
+    "runs_in_behind": 3,
+    "high_speed_running_distance": 3,
+    "diagonal_runs": 3
+   }
+  }
+ }
+}
