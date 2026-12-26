@@ -74,6 +74,8 @@ class Match:
     def note(self, cle, eq, valeur, nature, n=None, joueur="", note=""):
         if valeur is None or (isinstance(valeur, float) and not math.isfinite(valeur)):
             return
+        if joueur and not st.montre(self.m, eq, joueur):
+            return
         st.exiger((cle, eq, joueur) not in self.vus, f"mesure en double : {cle} {eq} {joueur}")
         self.vus.add((cle, eq, joueur))
         if isinstance(valeur, (float, np.floating)):
@@ -1124,6 +1126,10 @@ def lisible(v, u=""):
 def cmd_calculer(a):
     import metriques
     x = Match(a.dossier).tout()
+    if "individuel" in x.m:  # équipe sans détail par joueur : ni liste, ni réseau nominatif, ni décision attribuée
+        x.liste = [l for l in x.liste if st.montre(x.m, l[0], l[1])]
+        x.D = [q for q in x.D if st.montre(x.m, q["equipe"], q["joueur"])]
+        x.R = {e: r for e, r in x.R.items() if e in x.m["individuel"]}
     dico = metriques.lire()
     x.annotees(dico)
     inconnues = {o["cle"] for o in x.out} - set(dico)

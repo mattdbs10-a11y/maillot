@@ -108,6 +108,18 @@ class Statistiques(unittest.TestCase):
         with self.assertRaises(st.Erreur):
             self.calc()
 
+    def test_adversaire_sans_detail_individuel(self):
+        self.ev += ["E11,34,35,nous,?,passe,rate,,,50,30,55,30,partielle,"]
+        avant = self.calc()
+        m = json.loads((self.d / "match.json").read_text())
+        (self.d / "match.json").write_text(json.dumps({**m, "individuel": ["nous"]}))
+        S = self.calc()
+        self.assertEqual({(j["equipe"], j["joueur"]) for j in S["joueurs"]}, {("nous", "6"), ("nous", "8"), ("nous", "9")})
+        self.assertEqual(S["equipes"], avant["equipes"])  # le collectif des deux équipes ne change pas
+        (self.d / "match.json").write_text(json.dumps({**m, "individuel": "nous"}))
+        with self.assertRaises(st.Erreur):
+            self.calc()
+
     def test_rapport_refuse_une_action_inventee(self):
         self.calc()
         (self.d / "textes.json").write_text(json.dumps({"essentiel": ["Une passe [E99]"]}))

@@ -127,6 +127,14 @@ def charger(d):
     return d, m, ev, po, pos, ph
 
 
+def montre(m, eq, j):
+    """« individuel » dans match.json : équipes dont on sort les joueurs. Alors, seuls les numéros lus sont détaillés."""
+    if "individuel" not in m:
+        return True
+    exiger(isinstance(m["individuel"], list) and set(m["individuel"]) <= set(EQ), "match.json : individuel est une liste, par exemple [\"nous\"]")
+    return eq in m["individuel"] and j.isdigit()
+
+
 def periode(m, t):
     return next((p for p in m["periodes"] if p["debut"] - 1e-6 <= t <= p["fin"] + 1e-6), None)
 
@@ -335,6 +343,7 @@ def calculer(d):
     for eq in EQ:
         for c in ("passes", "tirs", "centres", "recuperations"):
             exiger(sum(j[c] for j in S["joueurs"] if j["equipe"] == eq) <= S["equipes"][eq][c], f"incohérence interne : {c}")
+    S["joueurs"] = [j for j in S["joueurs"] if montre(m, j["equipe"], j["joueur"])]
     return d, m, ev, po, pos, S
 
 

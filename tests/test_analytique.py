@@ -72,6 +72,18 @@ class Analytique(unittest.TestCase):
             else:
                 self.assertAlmostEqual(u, o["valeur"], delta=max(.02 * abs(u), .02), msg=f"{c} {e} {j}")
 
+    def test_adversaire_sans_detail_individuel(self):
+        d = self.tmp / "individuel"
+        shutil.copytree(self.d, d)
+        m = json.loads((d / "match.json").read_text(encoding="utf-8"))
+        (d / "match.json").write_text(json.dumps({**m, "individuel": ["nous"]}), encoding="utf-8")
+        self.assertEqual(A.main(["calculer", str(d)]), 0)
+        T = json.loads((d / "analytique.json").read_text(encoding="utf-8"))
+        self.assertFalse([o for o in T["mesures"] + T["joueurs"] + T["decisions"] if o["joueur"] and o["equipe"] == "adverse"])
+        self.assertEqual(set(T["reseau"]), {"nous"})
+        vus = {(o["cle"], o["equipe"]) for o in T["mesures"] if not o["joueur"] and o["valeur"] is not None}
+        self.assertEqual(vus, {(c, e) for c, e, j in self.v if not j})
+
     def test_accord_avec_les_statistiques(self):
         """Les deux outils comptent les mêmes passes, tirs et buts."""
         for e in st.EQ:
