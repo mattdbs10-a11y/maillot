@@ -15,7 +15,7 @@ function terrain(corps, fond = "") {
 }
 const filtre = (e, j) => D.E.filter(x => x.e === e && (!j || x.j === j) && x.t >= etat.a && x.t <= etat.b);
 const a_tout = (x, f) => f.split(" ").every(c => x.f.includes(c));
-const nomj = (e, j) => { const q = D.joueurs.find(p => p[0] === e && p[1] === j); return j ? `${/^\d+$/.test(j) ? "n° " : ""}${j}${q && q[2] ? " (" + q[2] + ")" : ""}` : ""; };
+const nomj = (e, j) => { const q = D.joueurs.find(p => p[0] === e && p[1] === j); return j ? (D.qui || {})[`${e}:${j}`] ? `${D.qui[`${e}:${j}`]} (${j})` : `${/^\d+$/.test(j) ? "n° " : ""}${j}${q && q[2] ? " (" + q[2] + ")" : ""}` : ""; };
 const bulleE = x => `${mmss(x.t)} ${nomj(x.e, x.j)}${x.d ? " › " + x.d : ""}${x.genre ? " · " + x.genre : ""}${x.xt != null ? " · xT " + nf(x.xt, 3) : ""}${x.xp != null ? " · xPass " + Math.round(100 * x.xp) + " %" : ""}${x.xg != null ? " · xG " + nf(x.xg, 2) : ""}${x.pack != null ? " · " + x.pack + " éliminés" : ""}`;
 
 function fleche(x, c, w) {

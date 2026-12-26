@@ -34,8 +34,8 @@ const C = {
   },
   reseau() {
     const L = F.partenaires; if (!L.length) return vide("Aucune passe réussie avec un partenaire identifié.");
-    const m = Math.max(...L.flatMap(q => [q[1], q[2]])), h = 15, c = D.coul[F.e], n = q => (/^\d+$/.test(q) ? "n° " : "") + q;
-    return legende([[c, "donne le ballon"], [clair(c, .4), "reçoit le ballon"]]) + `<svg viewBox="0 0 200 ${L.length * h + 2}" role="img">` + L.map((q, i) => { const y = i * h; return `<text x="34" y="${y + 9}" text-anchor="end" font-size="8" font-weight="600">${esc(n(q[0]))}</text>` + [[q[1], c, 0], [q[2], clair(c, .4), 5.8]].map(([v, f, d]) => `<rect x="38" y="${y + 1 + d}" width="${Math.max(.6, 142 * v / m)}" height="5" rx="1" fill="${f}"/><text x="${41 + 142 * v / m}" y="${y + 5.6 + d}" font-size="6.2" fill="${G.encre}">${v}</text>`).join(""); }).join("") + "</svg>";
+    const m = Math.max(...L.flatMap(q => [q[1], q[2]])), h = 15, c = D.coul[F.e], n = q => (D.qui || {})[`${F.e}:${q}`] || (/^\d+$/.test(q) ? "n° " : "") + q, g = L.some(q => (D.qui || {})[`${F.e}:${q[0]}`]) ? 58 : 34;
+    return legende([[c, "donne le ballon"], [clair(c, .4), "reçoit le ballon"]]) + `<svg viewBox="0 0 200 ${L.length * h + 2}" role="img">` + L.map((q, i) => { const y = i * h; return `<text x="${g}" y="${y + 9}" text-anchor="end" font-size="8" font-weight="600">${esc(n(q[0]))}</text>` + [[q[1], c, 0], [q[2], clair(c, .4), 5.8]].map(([v, f, d]) => `<rect x="${g + 4}" y="${y + 1 + d}" width="${Math.max(.6, (176 - g) * v / m)}" height="5" rx="1" fill="${f}"/><text x="${g + 7 + (176 - g) * v / m}" y="${y + 5.6 + d}" font-size="6.2" fill="${G.encre}">${v}</text>`).join(""); }).join("") + "</svg>";
   },
   rythme() {
     const E = filtre(F.e, F.j).filter(x => x.f.includes("touche") && !x.f.includes("reception")), a = F.couv[0][0], z = F.couv[F.couv.length - 1][1], d = z - a, pas = d > 2400 ? 300 : d > 600 ? 120 : d > 180 ? 30 : 10, n = Math.ceil(d / pas), N = Array(n).fill(0);

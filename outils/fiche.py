@@ -152,7 +152,8 @@ def joueur(d, qui, public="staff"):
     num = v.get("successful_passes"), v.get("total_passes")
     C = [(nb(v.get("touches")), "actions et réceptions", "relevé"), (f"{nb(num[0])} / {nb(num[1])}", "passes réussies", "relevé"), (nb(v.get("line_breaking_passes")), "lignes cassées", "estimé"), (nb(v.get("ball_recoveries")), "récupérations", "relevé"), (nb(v.get("distance_per_minute"), 0), "mètres par minute", "estimé")]
     peu = n < PEU
-    corps = tete(j, ("N° " if j.isdigit() else "") + j + (f", {role}" if role else ""), D["eq"][e], x.m.get("titre", ""), f"{nb(minutes[j], 0)} min jouées et codées" if minutes.get(j) else f"{suivi / 60:.1f} min suivies à l'image".replace(".", ","))
+    import statistiques as st
+    corps = tete(j, st.noms(x.m).get(f"{e}:{j}", (("N° " if j.isdigit() else "") + j,))[0] + (f", {role}" if role else ""), D["eq"][e], x.m.get("titre", ""), f"{nb(minutes[j], 0)} min jouées et codées" if minutes.get(j) else f"{suivi / 60:.1f} min suivies à l'image".replace(".", ","))
     corps += "<div class=corps>"
     if peu:
         corps += f"<div class=alerte><b>Premières observations.</b> {nb(n)} ballons joués dans l'extrait : assez pour décrire, pas pour évaluer.</div>"
@@ -224,8 +225,11 @@ def equipe(d):
         corps += f"<p class=accroche>{html.escape(T['accroche'])}</p>"
     corps += "<div class=g2>" + fig("miroir", "Face à face") + fig("phases", "Le ballon, face à quel bloc ?", f"Part du temps de possession, estimée. {note}. Bloc haut : centre à {BLOC[1]:.0f} m ou plus de son but ; bas : moins de {BLOC[0]:.0f} m.") + "</div>"
     corps += blocs(T, ["essentiel", "axes"])
+    import statistiques as st
+    vus = [(int(k.split(":")[1]), v[1]) for k, v in st.noms(x.m).items() if k.split(":")[0] in ind and k.split(":")[1].isdigit()]
+    legende_noms = f"<p>{' · '.join(f'{n} {html.escape(v)}' for n, v in sorted(vus))}</p>" if vus else ""
     for id, t, s in (("places", "Places moyennes", "Place moyenne de chaque joueur suivi, estimée par la vidéo. « ? » : numéro non lu ; un même joueur peut alors apparaître deux fois."), ("zones", "Où se jouent les ballons", "Part des actions par zone. L'équipe attaque vers la droite."), ("lignes", "Passes qui cassent une ligne", "Estimé par les positions adverses."), ("reseaux", "Réseau de passes", "")):
-        corps += f"<section class=fig><h2>{t}</h2>{f'<p>{s}</p>' if s else ''}<div class=g2>{''.join(f"<div data-f='{id}' data-e={e}></div>" for e in B_EQ if e in ind or id not in ('places', 'reseaux'))}</div></section>"
+        corps += f"<section class=fig><h2>{t}</h2>{f'<p>{s}</p>' if s else ''}<div class=g2>{''.join(f"<div data-f='{id}' data-e={e}></div>" for e in B_EQ if e in ind or id not in ('places', 'reseaux'))}</div>{legende_noms if id in ('places', 'reseaux') else ''}</section>"
     corps += blocs(T, ["forces", "objectif", "limites"]) + f"<div class=pied><p>{NOTE}{SOURCE if any(q[0] == 'xG' for q in miroir) else ''}</p></div></div>"
     page(d / "fiches/equipes", x.m.get("titre", "Équipes"), "#1b2330", f"<div class=page>{corps}</div>", F, D)
     return F

@@ -343,12 +343,12 @@ def calculer(d):
         else:
             s.update(tiers=NM, distance_m=NM, sprints=NM, joueurs_suivis=0, joueurs_mesures=0, duree_joueurs_s=0, source_physique=NM)
         S["equipes"][eq] = s
-    noms = m.get("roles", {})
+    roles_, complets = m.get("roles", {}), noms(m)
     cles = {k for k in pos} | {(e["equipe"], e["joueur"]) for e in ev if e["joueur"]} | {("adverse" if e["equipe"] == "nous" else "nous", e["adversaire"]) for e in ev if e["type"] == "duel" and e["adversaire"]} | set(ph)
     vide = {"duree_suivie_s": 0, "tiers": NM, "hauteur_moyenne": NM, "distance_m": NM, "distance_par_min": NM, "sprints": NM, "vitesse_max_kmh": NM,
             "source_physique": NM, "hauteur_avec_ballon": NM, "hauteur_sans_ballon": NM}
     for k in sorted(cles, key=lambda k: (EQ.index(k[0]), not k[1].isdigit(), int(k[1]) if k[1].isdigit() else 0, k[1])):
-        s = {"equipe": k[0], "joueur": k[1], "identifie": k[1].isdigit(), "role": noms.get(f"{k[0]}:{k[1]}", "")}
+        s = {"equipe": k[0], "joueur": k[1], "identifie": k[1].isdigit(), "role": roles_.get(f"{k[0]}:{k[1]}", ""), "nom": complets.get(f"{k[0]}:{k[1]}", ("", ""))[0]}
         s.update(compter(ev, k[0], k[1], pos, m))
         s.update(mesurer_joueur(m, k, pos[k], po, ph) if k in pos else vide)
         S["joueurs"].append(s)
@@ -414,8 +414,15 @@ def milliers(x):
     return f"{x:,.0f}".replace(",", " ")
 
 
+def noms(m):
+    """Noms de match.json, clé noms ({"nous:7": "Prénom Nom"}) : nom complet et nom court, avec l'initiale si deux joueurs partagent le nom."""
+    N = {k: str(v).strip() for k, v in m.get("noms", {}).items() if str(v or "").strip()}
+    fin = [(k.split(":")[0], v.split()[-1]) for k, v in N.items()]
+    return {k: (v, v.split()[-1] if fin.count((k.split(":")[0], v.split()[-1])) == 1 else f"{v[0]}. {v.split()[-1]}") for k, v in N.items()}
+
+
 def nom_joueur(j):
-    n = f"N° {j['joueur']}" if j["identifie"] else "Numéro non lu"
+    n = f"{j['nom']} ({j['joueur']})" if j.get("nom") else f"N° {j['joueur']}" if j["identifie"] else "Numéro non lu"
     return n + (f", {j['role']}" if j["role"] else "" if j["identifie"] else f" ({j['joueur']})")
 
 

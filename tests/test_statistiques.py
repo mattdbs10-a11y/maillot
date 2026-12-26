@@ -108,6 +108,11 @@ class Statistiques(unittest.TestCase):
         with self.assertRaises(st.Erreur):
             self.calc()
 
+    def test_noms_courts(self):
+        n = st.noms({"noms": {"nous:7": "Ana Test", "nous:8": "Bob Test", "nous:9": "Léo Essai", "nous:10": None}})
+        self.assertEqual({k: v[1] for k, v in n.items()}, {"nous:7": "A. Test", "nous:8": "B. Test", "nous:9": "Essai"})
+        self.assertEqual(st.nom_joueur({"joueur": "9", "identifie": True, "role": "", "nom": n["nous:9"][0]}), "Léo Essai (9)")
+
     def test_couleur_du_maillot(self):
         self.calc()
         f = self.d / "match.json"

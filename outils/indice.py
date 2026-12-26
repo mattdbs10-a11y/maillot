@@ -338,7 +338,9 @@ def fiche(d, c, o, m):
             ids = {r["id"] for r in csv.DictReader(h)}
     X = F.textes(Path(d) / "fiches/textes.json", f"pfpi {c}", ids)
     exiger(set(X) <= {"forces", "axes", "accroche"} and all(len(X.get(k, [])) <= 3 for k in ("forces", "axes")), f"textes « pfpi {c} » : forces et axes (trois au plus) et accroche seulement")
-    corps = F.tete(j, f"PFPI, {'n° ' if j.isdigit() else ''}{j}", m["equipes"][e]["nom"], m.get("titre", ""), reglage()["postes"].get(o["poste"], {}).get("nom", "")) + "<div class=corps>"
+    import statistiques as st
+    nom = st.noms(m).get(f"{e}:{j}", (("n° " if j.isdigit() else "") + j,))[0]
+    corps = F.tete(j, f"PFPI, {nom}", m["equipes"][e]["nom"], m.get("titre", ""), reglage()["postes"].get(o["poste"], {}).get("nom", "")) + "<div class=corps>"
     if n is not None:
         corps += f"<div class=g2 style='grid-template-columns:62mm 1fr;align-items:center'><div style='text-align:center'><div style='font-size:92px;font-weight:800;line-height:1'>{v(n)}</div><div style='font-size:14px;color:#4d5766'>sur 10</div><div style='font-size:19px;font-weight:700;margin-top:4px'>{html.escape(o['mention'])}</div></div>" + F.fig("indice", "Les sept dimensions", "Trait vertical : 6, la performance attendue au poste.") + "</div>"
         L = lambda t, Q: f"<section class=txt><h2>{t}</h2><ul>" + "".join(f"<li>{html.escape(q)}</li>" for q in X.get("axes" if "axes" in t else "forces") or [z["texte"] for z in Q]) + "</ul></section>"
